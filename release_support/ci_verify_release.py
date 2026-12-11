@@ -49,6 +49,7 @@ def download(name,folder):
         while chunk:=response.read(4*1024*1024):
             out.write(chunk);h.update(chunk);size+=len(chunk)
     assert size==asset['size'],(name,size,asset['size'])
+    assert asset.get('digest')=='sha256:'+h.hexdigest(),(name,'GitHub asset digest mismatch')
     results.append({'name':name,'size':size,'sha256':h.hexdigest()})
     return dest
 
@@ -62,8 +63,19 @@ with tempfile.TemporaryDirectory(prefix='q8b-ci-') as tmp:
     full=download('q8b-openpilot-20261211-aarch64.tar.gz',tmp)
     extracted=tmp/'complete'
     extracted.mkdir()
+    recorded_links={e['path']:e['target'] for e in manifest['files'] if e['type']=='symlink'}
+    def checked_data_filter(member,destination):
+        safe=tarfile.data_filter(member,destination)
+        if safe is not None and member.issym():
+            # Recent Python normalizes trailing slashes in link text. Preserve
+            # the recorded bytes only after both safety and target checks.
+            assert recorded_links.get(member.name)==member.linkname,member.name
+            original_target=(Path(destination)/member.name).parent/member.linkname
+            assert original_target.resolve().is_relative_to(Path(destination).resolve()),member.name
+            safe=safe.replace(linkname=member.linkname)
+        return safe
     with tarfile.open(full,'r:gz') as tar:
-        tar.extractall(extracted,filter='data')
+        tar.extractall(extracted,filter=checked_data_filter)
     run([str(extracted/'release_support/verify.py'),'--root',str(extracted)],extracted)
     # A byte changed after download must fail before any replacement is allowed.
     with runtime.open('r+b') as stream:

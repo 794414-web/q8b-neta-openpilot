@@ -9787,8 +9787,8 @@
       "path": "release_support/ci_verify_release.py",
       "type": "file",
       "mode": 420,
-      "size": 3545,
-      "sha256": "e0b57a16df4f1d605319468557b88b4de406d510ac7633a92923dcd2b0a1e7cf",
+      "size": 4390,
+      "sha256": "b852d00137177d210816365c6afd6127d5f6d23f18d4913f38ad1f285bf60f51",
       "asset": false
     },
     {
