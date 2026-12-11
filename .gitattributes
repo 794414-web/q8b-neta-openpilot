@@ -1,0 +1,2 @@
+# Preserve original snapshot bytes; hashes bind the exact files.
+* -text

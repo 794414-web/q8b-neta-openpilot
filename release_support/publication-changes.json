@@ -1,0 +1,300 @@
+{
+  "changes": [
+    {
+      "path": "selfdrive/carrot/carrot_man.py",
+      "reason": "Disable legacy 7710 remote shell and automatic terminal/parameter FTP upload; remove embedded credential",
+      "before_sha256": "f08552d4c621baf68c2fd99308502e7bb54d9e745a5466ed464ec2ebd1e3edf2",
+      "after_sha256": "6652a1b92ca88fce30d24c2bd70f864af67332522ce4d34dbeab25987960a266"
+    },
+    {
+      "path": "selfdrive/frogpilot/fleetmanager/fleet_manager.py",
+      "reason": "Disable legacy FleetManager FTP uploader and remove embedded credential",
+      "before_sha256": "40ece6e00c3d94a4bc0671660739229cc45a7d809414239aae7c64281143fe3b",
+      "after_sha256": "12769799b16a9fcc62b15f036266413cac84f528ab0796e19428d0dfbd6b5519"
+    },
+    {
+      "path": "selfdrive/carrot/carrot_server.py",
+      "reason": "Disable automatic third-party device/IP heartbeat",
+      "before_sha256": "f643e3f8c00a625e19ce85a1faad0e47eb0f1b3a3326d744c0644405c797fc8b",
+      "after_sha256": "3ba8d3fc5b0e24ece80e5788f7d0d2d1edc6e8d4627affbb2e426edec24f17d2"
+    },
+    {
+      "path": "selfdrive/carrot/config.py",
+      "reason": "Resolve the installer user home instead of the device owner home",
+      "before_sha256": "d8e7862690c707938c7dc06fc1c5f0c6b2bac5f7ce6cacbdca15472f90ff7aeb",
+      "after_sha256": "657a4c54e78e83576ae84e508354898266406258292370ae37c6c955ca25c428"
+    },
+    {
+      "path": "selfdrive/carrot/nav_params.json",
+      "reason": "Reset device-specific mutable navigation preferences",
+      "before_sha256": "659a5801b153929c7a2b0fadb7ee4b11935249940f1fff98161075f137f54ced",
+      "after_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "excluded_from_public": [
+    {
+      "path": "tools/analysis_08e_fix24_28_20261130.md",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/analysis_0b1_torque_fix29_20261201.md",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/analysis_20261130.md",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_accel_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_accel_override_fix47.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_anglereq_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_bus2_fix49.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_bus2_off_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_driveoff_accel_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_driveoff_off_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_idle_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_latreq_fix50.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_oem_20261130.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_08e_txlog.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_193_burst_fix46.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_193_bus0_fix52.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_193_bus2_fix45.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_193_lon_enable_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_193_lon_ring_fix44.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_193_off_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_193_safety_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_acc_off_deadlock_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_carrot_fix39_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_carrot_xs_debug.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_carrot_zmq_ftp_guard.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_carrot_zmq_guard.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_cruise_mismatch_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_cruise_speed_reset_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_dbc_0b1_torque_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_dbc_loader_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_dxs_chain.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_dxs_extras.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_dxs_lcc_fields.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_fix54.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_lat_enable_20261130.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_lat_lon_20261130.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_lat_pure_angle_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_logger_e08.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_params_keys_fix44.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_radar_noise_20261201.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_register_dxs.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_safety_fwd.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_stocklc_sysstate.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "tools/patch_testgate_lon.py",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/auto_pr_review.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/badges.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/ci_weekly_report.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/ci_weekly_run.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/docs.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/jenkins-pr-trigger.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/prebuilt.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/release.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/repo-maintenance.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/selfdrive_tests.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/stale.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/ui_preview.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/auto-cache/action.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/compile-openpilot/action.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/setup/action.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": ".github/workflows/setup-with-retry/action.yaml",
+      "reason": "Historical deployment/analysis artifact or upstream CI workflow; retained locally, not required by the installed runtime"
+    },
+    {
+      "path": "selfdrive/carrot/dxs.py.tmp_patchc",
+      "reason": "Inert temporary patch text; preserved in private source snapshot"
+    }
+  ],
+  "upstream_public_debug_key_sha256": "1fed3b8f41912267c77a9179a35ce50045dcc5b0474dc6965fb8bc5752639e14",
+  "link_repairs": [
+    {
+      "path": "selfdrive/modeld/models/big_driving_policy.onnx",
+      "reason": "Restore flattened 19-byte target-text alias as a relative Linux symlink",
+      "target": "driving_policy.onnx"
+    },
+    {
+      "path": "selfdrive/modeld/models/big_driving_vision.onnx",
+      "reason": "Restore flattened 19-byte target-text alias as a relative Linux symlink",
+      "target": "driving_vision.onnx"
+    }
+  ],
+  "publication_additions": [
+    "Chinese README/INSTALL/KNOWN_ISSUES/THIRD_PARTY",
+    "Exact external Python requirements and system/native inventories",
+    "Standard-library verifier and pinned asset installer",
+    "Preflight/manual-start wrappers; no service installation",
+    "Hash manifest and release-integrity workflows"
+  ]
+}

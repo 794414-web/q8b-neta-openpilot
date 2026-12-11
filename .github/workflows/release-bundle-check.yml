@@ -1,0 +1,22 @@
+name: Published archive verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  published-archives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check download and extraction on Linux
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python release_support/ci_verify_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q8b-bundle-validation
+          path: ${{ runner.temp }}/q8b-bundle-validation.json

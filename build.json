@@ -1,0 +1,11 @@
+{
+  "channel": "pc-local",
+  "openpilot": {
+    "version": "0.9.9-neta",
+    "release_notes": "local build",
+    "git_commit": "ce355250be726f9bc8f0ac165a6cde41586a983d",
+    "git_origin": "local",
+    "git_commit_date": "2025-03-07",
+    "build_style": "local"
+  }
+}

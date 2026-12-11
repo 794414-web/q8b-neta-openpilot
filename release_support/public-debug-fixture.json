@@ -1,0 +1,9 @@
+{
+  "public_fixture": true,
+  "url": "https://raw.githubusercontent.com/commaai/panda/011d3db269d5ceccdd2ffbcb3214469f7e042dfd/certs/debug",
+  "sha256": "43edcfcd80ecf0be818d46be9c04320b2584f31b46bbec5d93f7f74d9c34569c",
+  "local_sha256": "1fed3b8f41912267c77a9179a35ce50045dcc5b0474dc6965fb8bc5752639e14",
+  "upstream_size": 887,
+  "local_size": 902,
+  "same_ignoring_line_endings": true
+}

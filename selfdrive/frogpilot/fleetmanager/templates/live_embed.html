@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Live</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #000; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; }
+  video { width: 100%; height: 100%; object-fit: contain; background: #000; display: none; }
+  #st {
+    position: fixed; left: 8px; bottom: 6px; color: #9aa0a6;
+    font: 12px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif;
+    text-shadow: 0 1px 2px #000; pointer-events: none; z-index: 10;
+  }
+  #st.hide { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><video id="v" autoplay muted playsinline webkit-playsinline></video></div>
+<div id="st">connecting...</div>
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+
+  // op 助手传的是 src=0/1/2，本地调试也可以用 ?cam=road|driver|wideRoad
+  var cam = qs.get("cam");
+  if (!cam) {
+    var src = qs.get("src");
+    cam = (src === "1") ? "wideRoad" : (src === "2") ? "driver" : "road";
+  }
+
+  var v = document.getElementById("v");
+  var st = document.getElementById("st");
+  var pc = null, retryTimer = null, trackTimer = null, started = false;
+
+  function setStatus(s, hide) {
+    if (!st) return;
+    st.textContent = s;
+    st.className = hide ? "hide" : "";
+  }
+
+  function disconnect() {
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+    if (trackTimer) { clearTimeout(trackTimer); trackTimer = null; }
+    try { v.srcObject = null; } catch (e) {}
+    v.style.display = "none";
+    if (pc) { try { pc.close(); } catch (e) {} pc = null; }
+  }
+
+  function scheduleRetry(ms) {
+    if (retryTimer) clearTimeout(retryTimer);
+    retryTimer = setTimeout(function () { retryTimer = null; connect(); }, ms);
+  }
+
+  function waitIceComplete(peer, ms) {
+    return new Promise(function (resolve) {
+      if (peer.iceGatheringState === "complete") return resolve();
+      var done = false;
+      function finish() { if (!done) { done = true; resolve(); } }
+      var t = setTimeout(finish, ms);
+      peer.addEventListener("icegatheringstatechange", function () {
+        if (peer.iceGatheringState === "complete") { clearTimeout(t); finish(); }
+      });
+    });
+  }
+
+  function connect() {
+    if (pc && (pc.connectionState === "connected" || pc.connectionState === "connecting")) return;
+    started = true;
+    setStatus("connecting...");
+
+    disconnect();
+    var peer = new RTCPeerConnection({ iceServers: [], iceCandidatePoolSize: 1 });
+    pc = peer;
+    peer.addTransceiver("video", { direction: "recvonly" });
+
+    peer.ontrack = function (ev) {
+      var stream = (ev.streams && ev.streams[0]) || new MediaStream([ev.track]);
+      v.srcObject = stream;
+      v.style.display = "block";
+      var p = v.play();
+      if (p && p.catch) p.catch(function (e) { setStatus("play blocked"); });
+      setStatus("ok", true);
+      if (trackTimer) { clearTimeout(trackTimer); trackTimer = null; }
+    };
+
+    peer.onconnectionstatechange = function () {
+      var s = peer.connectionState;
+      if (s === "failed" || s === "disconnected" || s === "closed") {
+        disconnect();
+        scheduleRetry(2000);
+      }
+    };
+
+    var offer;
+    peer.createOffer()
+      .then(function (o) { offer = o; return peer.setLocalDescription(o); })
+      .then(function () { return waitIceComplete(peer, 6000); })
+      .then(function () {
+        return fetch("/stream", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sdp: peer.localDescription.sdp,
+            cameras: [cam],
+            bridge_services_in: [],
+            bridge_services_out: []
+          })
+        });
+      })
+      .then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      })
+      .then(function (ans) {
+        if (!ans || !ans.sdp) throw new Error("bad answer");
+        return peer.setRemoteDescription({ type: ans.type || "answer", sdp: ans.sdp });
+      })
+      .then(function () {
+        trackTimer = setTimeout(function () {
+          setStatus("no video, retry...");
+          disconnect();
+          scheduleRetry(1500);
+        }, 8000);
+      })
+      .catch(function (e) {
+        setStatus("error: " + e.message);
+        disconnect();
+        scheduleRetry(2500);
+      });
+  }
+
+  window.addEventListener("load", connect);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !pc) connect();
+  });
+  // 心跳：画面卡死时（WebView 长时间后台）自动重连
+  setInterval(function () {
+    if (v.style.display === "block" && v.readyState < 2) {
+      disconnect();
+      scheduleRetry(300);
+    }
+  }, 5000);
+})();
+</script>
+</body>
+</html>

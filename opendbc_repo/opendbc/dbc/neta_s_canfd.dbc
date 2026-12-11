@@ -1,0 +1,488 @@
+
+VERSION ""
+
+
+NS_ : 
+  NS_DESC_
+  CM_
+  BA_DEF_
+  BA_
+  VAL_
+  CAT_DEF_
+  CAT_
+  FILTER
+  BA_DEF_DEF_
+  EV_DATA_
+  ENVVAR_DATA_
+  SGTYPE_
+  SGTYPE_VAL_
+  BA_DEF_SGTYPE_
+  BA_SGTYPE_
+  SIG_TYPE_REF_
+  VAL_TABLE_
+  SIG_GROUP_
+  SIG_VALTYPE_
+  SIGTYPE_VALTYPE_
+  BO_TX_BU_
+  BA_DEF_REL_
+  BA_REL_
+  BA_DEF_DEF_REL_
+  BU_SG_REL_
+  BU_EV_REL_
+  BU_BO_REL_
+  SG_MUL_VAL_
+
+BS_:
+
+BU_: FLC_FD3
+
+BO_ 347 GW_Fr01_15B: 8 Vector__XXX
+ SG_ SWSM_A_CruiseDistance_Add : 0|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ SWSM_A_CruiseDistance_Minus : 1|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ SWSM_A_CruiseSpeed_Add : 3|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ SWSM_A_CruiseSpeed_Minus : 5|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ SWSM_A_SpeechInputSw : 7|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ Region_A_SwError : 8|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ SWSM_A_CD_Add_Overtime : 9|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ SWSM_A_CD_Minus_Overtime : 10|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+
+BO_ 227 VCU_Fr05_0E3: 8 Vector__XXX
+ SG_ VCU5_ActGear : 2|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ VCU5_ActGearValid : 3|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU5_READYLightSts : 4|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU5_PwrTrainFailureLevel : 7|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ VCU5_HVReady : 11|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU5_EmuEngineSts : 14|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU5_AccelPositionValid : 15|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU5_AccelPosition : 39|8@0+ (1,0) [0|100] "%" FLC_FD3
+ SG_ VCU5_AliveCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ VCU5_DriveMode_fb : 54|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ VCU5_DriverOvertakeMode : 55|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU5_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+BO_ 264 VCU_Fr0E_108: 8 Vector__XXX
+ SG_ VCU14_PAAvailable : 0|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU14_ACC_Ready : 2|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU14_PAActive : 3|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU14_PA_ParkingFnMd : 18|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ VCU14_PA_FailCode : 23|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ VCU14_Gear_PAActive : 25|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ VCU14_Gear_PAAvailable : 28|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU14_Gear_ErrorSts_M01 : 29|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU4_PA_DeceltorSts : 30|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU4_PA_TargetTrqValueValidity : 31|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ VCU14_Gear_PACtrlAbortFeedback : 44|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ VCU4_PA_TargetTrqValue : 39|11@0+ (0.5,-400) [400|400] "Nm" FLC_FD3
+ SG_ VCU14_Fr0E_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ VCU14_Fr0E_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+BO_ 600 BMS_Fr03_258: 8 Vector__XXX
+ SG_ BMS3_StateOfCharge : 7|16@0+ (0.1,0) [0|100] "NoUnit" FLC_FD3
+ SG_ BMS3_Charge_State : 59|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+
+BO_ 170 MCU_Fr01_0AA: 16 Vector__XXX
+ SG_ MCU1_MotorSpeed : 23|16@0+ (1,-20000) [-20000|45531] "Rpm" FLC_FD3
+ SG_ MCU1_ControllerTorque : 39|16@0+ (0.05,-1024) [-1024|1024] "Nm" FLC_FD3
+ SG_ MCU1_AliveCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ MCU1_presentActivityFault : 71|8@0+ (1,0) [0|128] "NoUnit" FLC_FD3
+ SG_ MCU1_CurrentTorque : 78|15@0+ (0.05,-400) [-400|400] "Nm" FLC_FD3
+ SG_ MCU1_CurrentTorqueValid : 95|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+
+BO_ 192 IDB_Fr02_0C0: 8 Vector__XXX
+ SG_ IDB2_FLWhlPulCnt : 7|16@0+ (0.5,0) [0|32767] "NoUnit" FLC_FD3
+ SG_ IDB2_FRWhlPulCnt : 23|16@0+ (0.5,0) [0|32767] "NoUnit" FLC_FD3
+ SG_ IDB2_FRWhlPulCntValid : 32|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB2_FLWhlPulCntValid : 33|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB2_Fr02_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ IDB2_Fr02_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+BO_ 197 IDB_Fr03_0C5: 8 Vector__XXX
+ SG_ IDB3_VehicleSpdValid : 6|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB3_VehicleSpd : 5|14@0+ (0.03125,0) [0|511.9375] "km/h" FLC_FD3
+ SG_ IDB3_MasterCylPressure : 39|16@0+ (0.01,-30) [0|280] "bar" FLC_FD3
+ SG_ IDB3_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ IDB3_MasterCylPressureInvalid : 55|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB3_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+BO_ 199 IDB_Fr04_0C7: 32 Vector__XXX
+ SG_ IDB4_FLWhlVelocityValid : 9|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB4_FLWhlVelocity : 7|14@0+ (0.03125,0) [0|511.9375] "km/h" FLC_FD3
+ SG_ IDB4_FRWhlVelocityValid : 25|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB4_FRWhlVelocity : 23|14@0+ (0.03125,0) [0|511.9375] "km/h" FLC_FD3
+ SG_ IDB4_RRWhlDir : 33|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ IDB4_RLWhlDir : 35|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ IDB4_FRWhlDir : 37|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ IDB4_FLWhlDir : 39|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ IDB4_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ IDB4_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+ SG_ IDB4_RRWhlVelocityValid : 72|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB4_RLWhlVelocityValid : 73|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB4_RLWhlVelocity : 71|14@0+ (0.03125,0) [0|511.9375] "km/h" FLC_FD3
+ SG_ IDB4_RLWhlPulCntValid : 88|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB4_RRWhlPulCntValid : 89|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB4_RRWhlVelocity : 87|14@0+ (0.03125,0) [0|511.9375] "km/h" FLC_FD3
+ SG_ IDB4_RLWhlPulCnt : 103|16@0+ (0.5,0) [0|32767] "NoUnit" FLC_FD3
+ SG_ IDB4_RRWhlPulCnt : 119|16@0+ (0.5,0) [0|32767] "NoUnit" FLC_FD3
+
+BO_ 201 IDB_Fr10_0C9: 16 Vector__XXX
+ SG_ IDB10_ADAS_DrvTorqueReq : 40|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB10_ADAS_RegenTorqueReq : 41|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB10_ADAS_DrvTorque : 103|16@0+ (0.5,-16000) [-16000|16000] "Nm" FLC_FD3
+ SG_ IDB10_ADAS_RegenTorque : 119|16@0+ (0.5,-16000) [-16000|16000] "Nm" FLC_FD3
+
+BO_ 229 IDB_Fr01_0E5: 8 Vector__XXX
+ SG_ IDB1_BrakePedalApplied : 0|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB1_BrakePedalAppliedV : 1|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB1_BrakPedalDisp : 15|16@0+ (0.1,-40) [-40|160] "mm" FLC_FD3
+ SG_ IDB1_BrakPedalDisp_Q : 29|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB1_CSTFail : 40|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB1_CSTAtive : 41|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB1_CSTEnabled : 42|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB1_Brakestyle_Enabled : 43|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB1_Brakestyle_Fail : 44|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB1_FailedState : 47|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ IDB1_Fr01_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ IDB1_Fr01_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+BO_ 289 IDB_Fr09_121: 8 Vector__XXX
+ SG_ IDB9_BrakePedalPosition : 43|8@0+ (1,0) [0|100] "%" FLC_FD3
+
+BO_ 297 IDB_Fr05_129: 8 Vector__XXX
+ SG_ IDB5_BrakeDiscTempSts : 0|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB5_VehicleStanstill : 2|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ IDB5_JerkActive : 3|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB5_Jerkfail : 4|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB5_ADAS_PrefillSts : 6|2@0+ (1,0) [0|3] "" FLC_FD3
+ SG_ IDB5_ACC_ReqLim : 25|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ IDB5_DBSavailable : 26|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB5_Prefillavailable : 27|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB5_ABAactive : 28|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB5_AEB_Enable : 41|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ IDB5_ACC_Enable : 43|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ IDB5_ACC_Sta : 44|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB5_ACC_ReferenceAccel : 39|11@0+ (0.01,-10.23) [-10.23|10.24] "m/s?" FLC_FD3
+ SG_ IDB5_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ IDB5_AEBactive : 52|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB5_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+BO_ 299 IDB_Fr06_12B: 8 Vector__XXX
+ SG_ IDB6_EPBStatus : 34|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ IDB6_EPBAvailable : 37|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+
+BO_ 301 IDB_Fr07_12D: 16 Vector__XXX
+ SG_ IDB7_ESCFail : 0|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_ESCActive : 1|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_ESCDisable : 2|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_ABSActive : 3|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_EBD_Fail : 4|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_EBD_Active : 5|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_HBAActive : 6|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_HBAFail : 7|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_DiagMode : 8|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_TCSActive : 9|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_TCSDisable : 10|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_TCSFail : 11|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_ROPACTIVE : 12|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_ROPFailure : 13|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_DynParkBrkByIDBActive : 21|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_DynParkBrkByIDBAvailable : 22|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_HSAActive : 23|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_HSAFail : 24|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_HDCEnabled : 25|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_HDCFail : 26|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_HDCAtive : 27|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_ABSFail : 29|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ IDB7_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ IDB7_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+
+BO_ 177 EPS_Fr01_0B1: 8 Vector__XXX
+ SG_ EPS1_SteeringAngleValid : 8|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS1_SteerAngleSpdValid : 9|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS1_HSTWCalibrated : 10|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS1_WarningLampRed : 11|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS1_TorsionBarTorqueValid : 12|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS1_TorsionBarTorque : 7|8@0+ (0.1627,-20.5002) [-20.5002|20.9883] "Nm" FLC_FD3
+ SG_ EPS1_RollCounter : 15|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ EPS1_SteeringAngle : 23|16@0+ (0.0345,-780) [-780|780.021] "degree" FLC_FD3
+ SG_ EPS1_WarningLampYellow : 41|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ EPS1_SteerAngleSpd : 39|14@0+ (0.125,-1024) [-1024|1023.75] "deg/s" FLC_FD3
+ SG_ EPS1_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ EPS1_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+BO_ 178 EPS_Fr02_0B2: 8 Vector__XXX
+ SG_ EPS2_ADAS_Available : 0|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS2_ADAS_Active : 1|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS2_AssistPraSwitchToDAS : 3|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ EPS2_ADAS_CtrlAbortFeedback : 15|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ EPS2_MotCntrl : 10|11@0+ (0.01,-8) [-8|8] "Nm" FLC_FD3
+ SG_ EPS2_PA_Available : 24|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS2_PA_Active : 25|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS2_MotCntrlValid : 31|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ EPS2_PA_CtrlAbortFeedback : 39|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ EPS2_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ EPS2_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+BO_ 142 ADCS_Fr02_08E: 16 FLC_FD3
+ SG_ ADCS2_ADAS_EPSAngleReqSt : 0|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS2_EPS_LDPState : 3|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS2_NNP_SystemFaultStatus : 6|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS_Pilot_SystemFaultStatus : 10|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS2_ADAS_EPSLateralCtrlType : 14|4@0+ (1,0) [0|15] "NoUnit" Vector__XXX
+ SG_ ADCS2_ADAS_EPSAngleReq : 29|14@0+ (0.1,-720) [-720|720] "degree" Vector__XXX
+ SG_ ADCS2_ADAS_IHBCSysState : 42|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS2_ALCDirection : 45|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS2_ACC_EpbReq : 47|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS2_MsgCounter0 : 51|4@0+ (1,0) [0|15] "NoUnit" Vector__XXX
+ SG_ ADCS2_EPS_ELKState : 54|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS2_Checksum0 : 63|8@0+ (1,0) [0|255] "NoUnit" Vector__XXX
+ SG_ ADCS2_AEBVehicleHoldReq : 73|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS2_AEBFullBrake : 74|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS2_AEBPartialBrake : 75|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS2_AEB_DBSLevel : 77|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS2_AEBPrefillReq : 78|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS2_AEB_JerkReq : 79|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS2_AEBTargetDeceleration : 87|8@0+ (0.1,-12.7) [-12.7|12.8] "m/s?" Vector__XXX
+ SG_ ADCS2_longitudCtrlType : 98|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS2_LongitudCtrlDecToStopReq : 99|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS2_LongitudCtrlDriveOff : 100|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS2_AEB_JerkLevel : 102|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS2_LongitudCtrlAccelCtrlReq : 116|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS2_LongitudCtrlTargetAccel : 111|11@0+ (0.0106875,-10.9333125) [-10.9333125|10.944] "m/s2" Vector__XXX
+
+BO_ 310 ADCS_F12_136: 16 FLC_FD3
+ SG_ ADCS12_FCWWarnAudioplay : 5|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_RCTAWarnAudioplay : 9|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS12_FCTAWarnAudioplay : 13|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS12_SpeedWarnAudioplay : 16|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_DOWWarnAudioplay : 21|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_DCLCAudioplay : 31|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS12_PilotAudioPlay : 33|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS12_HandOffAudioplay : 35|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS12_NNPCancelAudioPlay : 38|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_RCWWarnAudioplay : 39|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_MRMAudioPlay : 41|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS12_NNP_ResumeAudioplay : 43|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS12_Lcsndrequest : 45|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS12_Lcsndrconfirm : 47|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS12_DriveOffBroadcast : 50|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_EyeOffBroadcast : 53|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ ADCS12_longitudDisableInfo : 59|4@0+ (1,0) [0|15] "NoUnit" Vector__XXX
+ SG_ ADCS12_SpeedAdaptComfirm : 69|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_PayModeConfirm : 72|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_longitudCtrlSysInfo : 76|4@0+ (1,0) [0|15] "NoUnit" Vector__XXX
+ SG_ ADCS12_ADAS_DriveOffinhibition : 80|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_P2N_State_Reminder : 83|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS12_NNP_State_Reminder : 86|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS12_NNP_LightRemind : 87|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_LaneChangePendingAlert : 90|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS12_NPilotSysInfo : 95|5@0+ (1,0) [0|31] "NoUnit" Vector__XXX
+ SG_ ADCS12_LCAudioPlay : 99|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS12_NNP_Scenarios_AudioPlay : 103|4@0+ (1,0) [0|15] "NoUnit" Vector__XXX
+ SG_ ADCS12_NNP_RINO : 111|4@0+ (1,0) [0|15] "NoUnit" Vector__XXX
+ 
+BO_ 403 ADCS_Fr08_193: 64 FLC_FD3
+ SG_ ADCS8_LDWState : 2|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_LDWWarnState : 5|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_ELKMode : 7|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_LDPELKWarnState : 9|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_lateralCtrHandsEyesOffWarning : 12|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_MissingExitAlert : 15|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_LKSSetspeed : 23|8@0+ (1,0) [0|255] "km/h" Vector__XXX
+ SG_ ADCS8_ACCState : 26|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_lateralCtrtakeover : 27|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADAS8_LateralCtrHandOffReleasewarning : 28|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_LDPELKtakeoverWarningstate : 31|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_longitudCtrlSetSpeed : 39|8@0+ (1,0) [0|255] "km/h" Vector__XXX
+ SG_ ADCS8_NNP_Scenarios : 43|4@0+ (1,0) [0|15] "NoUnit" Vector__XXX
+ SG_ ADCS8_longitudCtrlTakeOverReq : 44|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_longitudCtrlSetDistance : 47|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_longitudCtrlTargetValidity : 48|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_ACCSystemFaultStatus : 50|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_AEB_SystemFaultStatus : 53|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_AEB_SystemStatus : 55|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FCWSystemFaultStatus : 57|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FCWStatus : 59|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FCWSensitiveLevel : 61|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FCW_State : 63|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FCTA_State : 65|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_AILampMode : 69|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ ADCS8_CDCS_CertificateState2 : 70|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_FCTA_SystemFaultStatus : 73|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FCTAWarnObjType : 75|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FCTARightActiveSt : 77|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FCTALeftActiveSt : 79|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_RCTA_SystemFaultStatus : 81|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_RCTARightWarnSt : 83|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_RCTALeftWarnSt : 85|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_RCTA_State : 87|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_DOW_State : 89|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_RCW_SystemFaultStatus : 91|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_RCW_WarnState : 93|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_RCW_State : 95|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_ADAS_IHBCStat : 97|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_DOW_SystemFaultStatus : 99|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_DOWRightWarnState : 101|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_DOWLeftWarnState : 103|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_LCAState : 105|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_HornReq : 106|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_DoorUnlock : 107|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_ADAS_HazardLampReq : 108|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_LKAActvSts : 111|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_LCALeftWarnSt : 117|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_LCARightWarnSt : 119|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_ACCOnOffState : 126|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_SpeedSign : 131|4@0+ (1,0) [0|15] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSRState : 133|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_LCASystemFaultStatus : 135|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_ForbiddenSign : 139|4@0+ (1,0) [0|15] "NoUnit" Vector__XXX
+ SG_ ADCS8_NNP_SOAAudioplay : 140|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_SLFStatefeedback : 142|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_SpeedWarnState : 143|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_SystemFaultStatus : 153|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_StrLightColor : 155|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_RightLightColor : 157|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_LeftLightColor : 159|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_VoiceNotifFrequency_mode : 161|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_NPilot_SystemFaultStatus : 164|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_NPilot_SysState : 167|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_NNP_AutoOnOffSet : 169|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_NNP_SystemFaultStatus : 172|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_NNPSysState : 175|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_DrvOffAlertState : 177|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_DrvOffAlertSwitch : 178|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_DrvOffAlert_SystemFaultStatus : 185|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_Lanechangeinfor : 189|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_DCLCSysState : 191|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_LaneChangeSystemFaultStatus : 194|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_LaneChangeWarning : 205|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_ADAS_DriveOffPossilbe : 211|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_SRR_FL_Fail : 215|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FRS_Fail : 217|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_SRR_RL_Fail : 219|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_DriveOffinhibitionObjType : 222|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_SVC_RL_Fail : 225|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_SVC_FL_Fail : 227|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_SRR_RR_Fail : 229|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_SRR_FR_Fail : 231|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_OverspeedOnOffSet : 233|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_RVC_Fail : 239|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_VoiceMode : 240|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_ALC_mode : 241|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_NNP_State : 242|1@0+ (1,0) [0|1] "NoUnit" Vector__XXX
+ SG_ ADCS8_FVC_120_Fail : 245|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_Lanechangedirection : 247|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_ADSDriving_mode : 249|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_FVC_30_Fail : 251|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_SVC_RR_Fail : 253|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_SVC_FR_Fail : 255|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_NNP_MRM_status : 258|3@0+ (1,0) [0|7] "NoUnit" Vector__XXX
+ SG_ ADCS8_NpilotOverride_State : 262|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_SystemFault : 271|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_LeftLidarFault : 273|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_RightlidarFault : 275|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_NNP_SpeedLimit : 287|8@0+ (1,0) [0|255] "NoUnit" Vector__XXX
+ SG_ ADCS8_TSR_LimitOverspeedSet : 295|8@0+ (1,0) [0|100] "%" Vector__XXX
+ SG_ ADCS8_FLC_LDWLKAAid_OnOff_fbk : 306|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ ADCS8_DOWVoiceWarnSt : 308|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ ADCS8_Pilot_WorkMod : 313|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_HandShakeSts : 316|3@0+ (1,0) [0|4] "NoUnit" Vector__XXX
+ SG_ ADCS8_DCLC_SubStatus : 318|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_DCLC_SystemSts : 327|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+ SG_ ADCS8_DCLC_AutChgLane : 325|4@0+ (1,0) [0|6] "NoUnit" Vector__XXX
+ SG_ ADCS8_HandsOffWarning : 321|2@0+ (1,0) [0|3] "NoUnit" Vector__XXX
+
+
+
+BO_ 196 ACU_Fr02_0C4: 8 Vector__XXX
+ SG_ ACU2_LatAccSensorValueV : 12|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ ACU2_LatAccSensorValue : 7|11@0+ (0.02,-16) [-16|16] "m/s?" FLC_FD3
+ SG_ ACU2_VehicleDynYawRateV : 24|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ ACU2_Sensorcalibration : 25|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ ACU2_LongAccSensorValueV : 28|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ ACU2_LongAccSensorValue : 23|11@0+ (0.02,-16) [-16|16] "m/s?" FLC_FD3
+ SG_ ACU2_VehicleDynYawRate : 39|16@0+ (0.01,-180) [-180|180] "deg/s" FLC_FD3
+ SG_ ACU2_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ ACU2_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+BO_ 258 ACU_Fr01_102: 8 Vector__XXX
+ SG_ ACU1_Driver_Buckle : 1|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ ACU1_Passenger_Buckle : 3|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ ACU1_Passenger_ODS : 11|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ ACU1_CrashStatus : 12|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ ACU1_warningLight : 14|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ ACU1_Rear_Right_Buckle : 23|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ ACU1_Rear_Left_Buckle : 26|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ ACU1_Rear_Middle_Buckle : 29|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ ACU1_Rear_Left_ODS : 17|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ ACU1_Rear_Middle_ODS : 31|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ ACU1_Rear_Right_ODS : 36|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ ACU1_Rear_Left_BuckleSts_Logic : 20|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ ACU1_Rear_Midlle_BuckleSts_Logic : 34|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ ACU1_Rear_Right_BuckleSts_Logic : 39|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+
+BO_ 272 BDCS_Fr01_110: 8 Vector__XXX
+ SG_ BDCS1_PowerMode : 1|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ BDCS1_PowerManageMode : 7|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ BDCS1_LowBeamSt : 11|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_HighBeamSt : 12|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_PositionLightSts : 17|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_BacklightStatus : 18|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_LeftTurnLightSt : 19|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_RightTurnLightSt : 20|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_FrontLampSt : 22|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ BDCS1_HazardLampSt : 23|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_HighBeamSW : 25|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ BDCS1_TurnLightSW : 27|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ BDCS1_HazardSwSt : 28|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_RearFogLampSt : 30|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_FrontFogLampSt : 31|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_TrunkLockSts : 35|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_HoodAjarSts : 39|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ BDCS1_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ BDCS1_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+
+BO_ 276 BDCS_Fr16_114: 8 Vector__XXX
+ SG_ CS1_FrontWiperMISTReqSt : 4|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ CS1_HighBeamFlashReqSt : 6|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ CS1_HighBeamReqSt : 7|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ CS1_TurnLightReqSt : 10|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ CS1_FrontWiperReqSt : 13|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ CS1_FrontWiperWashReqSt : 14|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ CS1_RearWiperReqSt_Reserved : 15|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ CS1_RearWiperWashReqSt_Reserved : 16|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ CS1_GearPositionReqSt : 19|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ CS1_GearPositionReqStInv : 23|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ CS1_GearPositionReqStValid : 24|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+ SG_ CS1_MsgCounter : 51|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+ SG_ CS1_Checksum : 63|8@0+ (1,0) [0|255] "NoUnit" FLC_FD3
+
+
+
+BO_ 418 DDCU_Fr01_1A2: 16 Vector__XXX
+ SG_ DDCU1_FL_WinPos : 15|8@0+ (1,0) [0|100] "%" FLC_FD3
+ SG_ DDCU1_RL_WinPos : 23|8@0+ (1,0) [0|100] "%" FLC_FD3
+ SG_ DDCU1_FLDoorAjar : 25|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ DDCU1_RLDoorAjar : 27|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ DDCU1_MirrorFoldSt : 29|1@0+ (1,0) [0|1] "NoUnit" FLC_FD3
+
+BO_ 419 PDCU_Fr01_1A3: 16 Vector__XXX
+ SG_ PDCU1_FR_WinPos : 15|8@0+ (1,0) [0|100] "%" FLC_FD3
+ SG_ PDCU1_RR_WinPos : 23|8@0+ (1,0) [0|100] "%" FLC_FD3
+ SG_ PDCU1_FRDoorAjar : 25|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ PDCU1_RRDoorAjar : 27|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+
+BO_ 320 CDCS_Fr03_140: 16 Vector__XXX
+ SG_ CDCS3_ESCOffSw : 11|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ CDCS3_HDCSw : 19|2@0+ (1,0) [0|3] "NoUnit" FLC_FD3
+ SG_ CDCS3_DriveModeSet : 50|3@0+ (1,0) [0|7] "NoUnit" FLC_FD3
+ SG_ CDCS3_Xcoordinate : 79|16@0+ (1,0) [0|65534] "NoUnit" FLC_FD3
+ SG_ CDCS3_Ycoordinate : 95|16@0+ (1,0) [0|65534] "NoUnit" FLC_FD3
+ SG_ CDCS3_XGestureSpd : 111|8@0+ (1,0) [0|254] "NoUnit" FLC_FD3
+ SG_ CDCS3_YGestureSpd : 119|8@0+ (1,0) [0|254] "NoUnit" FLC_FD3
+ SG_ CDCS3_TouchEvtTyp : 123|4@0+ (1,0) [0|15] "NoUnit" FLC_FD3
+
+VAL_ 227 VCU5_ActGear 7 "Invalid" 5 "S" 4 "Drive" 3 "Neutral" 2 "Reverse" 1 "Park" 0 "Default";
+VAL_ 227 VCU5_ActGearValid 1 "Valid" 0 "Invalid";
+ 

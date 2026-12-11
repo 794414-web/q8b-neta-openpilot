@@ -1,0 +1,31 @@
+{
+  "snapshot_date": "2026-12-11",
+  "source_role": "Current Q8B installation copied over SSH without modifying production files or services",
+  "platform": {
+    "board": "Radxa Dragon Q8B",
+    "architecture": "aarch64",
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.11-8-qcom",
+    "python": "3.12.16",
+    "gpu_icd": "libOpenCL_adreno.so.1"
+  },
+  "original_git_identity": "not a Git repository; historical build markers are not a complete source identity",
+  "release_scope": "Sanitized source snapshot with matching prebuilt/native/model assets, experimental prerelease",
+  "hardware_access_during_release_preparation": false,
+  "production_services_changed": false,
+  "vehicle_control_acceptance": false,
+  "original_private_archive_sha256": "0e0f3d00db6d83989b00f0c61bde2fd06b4644e14b31c9076adb12cff04691cb",
+  "privacy_changes": [
+    "Legacy 7710 remote command entrypoint disabled",
+    "Legacy FTP uploads disabled and credential removed",
+    "Third-party IP/device heartbeat disabled",
+    "Mutable navigation preferences reset",
+    "Vehicle logs/parameters/calibration/SSH keys/private histories excluded"
+  ],
+  "known_limitations": [
+    "Fresh operating-system image and full on-device manager startup are not certified",
+    "Panda installed firmware identity remains unknown",
+    "Original NETA safety authorization and TX/FWD contracts have known issues",
+    "Original process and CAN error findings are retained in KNOWN_ISSUES.md"
+  ]
+}

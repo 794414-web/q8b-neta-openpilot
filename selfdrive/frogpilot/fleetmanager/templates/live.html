@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Live View
+{% endblock %}
+
+{% block main %}
+    <br>
+    <h1>实时画面</h1>
+    <p class="text-muted small">
+      来源 webrtcd (127.0.0.1:5001) / cameras: road &nbsp;|&nbsp;
+      <a href="/live?cam=driver">驾驶员</a> &nbsp;|&nbsp;
+      <a href="/live?cam=wideRoad">广角</a>
+    </p>
+
+    <div id="rtcStatus" class="small text-muted mb-2">connecting...</div>
+
+    <video id="rtcVideo" autoplay muted playsinline
+           style="display:none;width:100%;max-width:1100px;background:#000;border-radius:8px;"></video>
+
+    <div class="mt-3">
+      <button class="btn btn-primary" onclick="rtcConnectOnce()">重新连接</button>
+      <button class="btn btn-secondary" onclick="rtcDisconnect();rtcStatusSet('已断开');">断开</button>
+    </div>
+
+    <script>
+      const LIVE_CAM = new URLSearchParams(location.search).get("cam") || "road";
+      let RTC_PC = null;
+      let RETRY_TIMER = null;
+      let TRACK_TIMER = null;
+
+      function rtcStatusSet(s) {
+        const el = document.getElementById("rtcStatus");
+        if (el) el.textContent = s;
+      }
+
+      async function rtcDisconnect() {
+        if (RETRY_TIMER) { clearTimeout(RETRY_TIMER); RETRY_TIMER = null; }
+        if (TRACK_TIMER) { clearTimeout(TRACK_TIMER); TRACK_TIMER = null; }
+        const v = document.getElementById("rtcVideo");
+        if (v) { try { v.srcObject = null; } catch (e) {} v.style.display = "none"; }
+        if (RTC_PC) {
+          try { RTC_PC.close(); } catch (e) {}
+          RTC_PC = null;
+        }
+      }
+
+      function rtcScheduleRetry(ms) {
+        if (RETRY_TIMER) clearTimeout(RETRY_TIMER);
+        RETRY_TIMER = setTimeout(() => { RETRY_TIMER = null; rtcConnectOnce(); }, ms);
+      }
+
+      function waitIceComplete(pc, ms) {
+        return new Promise((resolve) => {
+          if (pc.iceGatheringState === "complete") return resolve();
+          let done = false;
+          const finish = () => { if (done) return; done = true; resolve(); };
+          const t = setTimeout(finish, ms);
+          pc.addEventListener("icegatheringstatechange", () => {
+            if (pc.iceGatheringState === "complete") { clearTimeout(t); finish(); }
+          });
+        });
+      }
+
+      async function rtcConnectOnce() {
+        if (RTC_PC && (RTC_PC.connectionState === "connected" ||
+                       RTC_PC.connectionState === "connecting")) return;
+        try {
+          await rtcDisconnect();
+          rtcStatusSet("connecting...");
+
+          const pc = new RTCPeerConnection({
+            iceServers: [],
+            sdpSemantics: "unified-plan",
+            iceCandidatePoolSize: 1
+          });
+          RTC_PC = pc;
+
+          pc.addTransceiver("video", { direction: "recvonly" });
+
+          pc.ontrack = async (ev) => {
+            const v = document.getElementById("rtcVideo");
+            if (!v) return;
+            let stream = (ev.streams && ev.streams[0]) || new MediaStream([ev.track]);
+            v.srcObject = stream;
+            v.style.display = "block";
+            try { await v.play(); } catch (e) { console.log("[RTC] play failed", e); }
+            rtcStatusSet("playing: " + ev.track.kind);
+            if (TRACK_TIMER) { clearTimeout(TRACK_TIMER); TRACK_TIMER = null; }
+          };
+
+          pc.onconnectionstatechange = () => {
+            const st = pc.connectionState;
+            rtcStatusSet("conn: " + st);
+            if (st === "failed" || st === "disconnected" || st === "closed") {
+              rtcDisconnect();
+              rtcScheduleRetry(2000);
+            }
+          };
+
+          pc.oniceconnectionstatechange = () => {
+            const st = pc.iceConnectionState;
+            if (st === "failed" || st === "disconnected" || st === "closed") {
+              rtcDisconnect();
+              rtcScheduleRetry(2000);
+            }
+          };
+
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          await waitIceComplete(pc, 8000);
+
+          const body = {
+            sdp: pc.localDescription.sdp,
+            cameras: [LIVE_CAM],
+            bridge_services_in: [],
+            bridge_services_out: [],
+          };
+
+          const r = await fetch("/stream", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+
+          if (!r.ok) {
+            const t = await r.text().catch(() => "");
+            throw new Error("stream http " + r.status + " " + t);
+          }
+
+          const ans = await r.json();
+          if (!ans || !ans.sdp) throw new Error("bad answer");
+
+          await pc.setRemoteDescription({ type: ans.type || "answer", sdp: ans.sdp });
+          rtcStatusSet("已协商，等待画面...");
+
+          TRACK_TIMER = setTimeout(() => {
+            rtcStatusSet("6 秒内未收到画面，重试中...");
+            rtcDisconnect();
+            rtcScheduleRetry(1500);
+          }, 6000);
+
+        } catch (e) {
+          rtcStatusSet("error: " + e.message);
+          await rtcDisconnect();
+          rtcScheduleRetry(2500);
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => { rtcConnectOnce(); });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !RTC_PC) rtcConnectOnce();
+      });
+    </script>
+{% endblock %}

@@ -1,0 +1,35 @@
+import os
+
+Import('env', 'arch', 'messaging', 'common', 'visionipc')
+
+# C++ 版 webcam camerad（含行车记录仪），只在 PC Linux 上构建：
+# 依赖 V4L2 与系统媒体库，车机上走的是 sensord/camerad 原生通路。
+if arch in ('x86_64', 'aarch64'):
+  webcam_env = env.Clone()
+
+  # 记录仪要用 swscale/avfilter，而 comma 预编译的 ffmpeg 包没带这两个库，
+  # 所以 ffmpeg 换成系统版本；libyuv 换成 third_party 里带 MJPGToNV12 的补丁版。
+  # 其它 vendored 包（json11/capnp/kj/zmq 等）保持原样，只摘掉这两条路径。
+  # 注意 CPPPATH/LIBPATH 里 pkg 相关项是嵌套列表，必须先 Flatten 再逐条过滤。
+  drop = ('ffmpeg', 'libyuv')
+  webcam_env['CPPPATH'] = [p for p in webcam_env.Flatten(webcam_env['CPPPATH'])
+                           if not any(d in str(p) for d in drop)]
+  webcam_env['LIBPATH'] = [p for p in webcam_env.Flatten(webcam_env['LIBPATH'])
+                           if not any(d in str(p) for d in drop)]
+  webcam_env.Append(
+    CPPPATH=['#third_party/libyuv/include'],
+    LIBPATH=[f'#third_party/libyuv/{arch}/lib', '/usr/lib', f'/usr/lib/{arch}-linux-gnu', '/usr/local/lib'],
+  )
+
+  # SIMD 标志统一在根 SConstruct 的全局 env 上设置，这里不再单独追加，
+  # 否则会造成跨翻译单元的 Eigen 对齐 ABI 不一致。
+
+  # 摄像头 MJPEG 由系统 libjpeg 解码，这里显式链接系统库，
+  # 避免和 comma 预编译的 libjpeg-turbo 混用导致结构体布局不一致
+  jpeg_lib = 'jpeg'
+
+  libs = ['pthread', common, visionipc, 'OpenCL', messaging, 'yuv', jpeg_lib,
+          'avcodec', 'avformat', 'avfilter', 'avutil', 'swscale']
+
+  objs = webcam_env.Object(['camera.cc', 'camerad.cc', 'dashcam_recorder.cc'])
+  webcam_env.Program('camerad', ['main.cc', objs], LIBS=libs)

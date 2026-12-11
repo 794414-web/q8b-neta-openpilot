@@ -1,0 +1,132 @@
+{
+  "native": {
+    "common/params_pyx.so": {
+      "exit_code": 0,
+      "dynamic": [
+        "0x0000000000000001 (NEEDED)             共享库：[libzmq.so.5]",
+        "0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libm.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [<SOURCE_ROOT>/third_party/acados/aarch64/lib]"
+      ],
+      "error": ""
+    },
+    "msgq_repo/msgq/ipc_pyx.so": {
+      "exit_code": 0,
+      "dynamic": [
+        "0x0000000000000001 (NEEDED)             共享库：[libzmq.so.5]",
+        "0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libm.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [<SOURCE_ROOT>/third_party/acados/aarch64/lib]"
+      ],
+      "error": ""
+    },
+    "msgq_repo/msgq/visionipc/visionipc_pyx.so": {
+      "exit_code": 0,
+      "dynamic": [
+        "0x0000000000000001 (NEEDED)             共享库：[libzmq.so.5]",
+        "0x0000000000000001 (NEEDED)             共享库：[libOpenCL.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libm.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [<SOURCE_ROOT>/third_party/acados/aarch64/lib]"
+      ],
+      "error": ""
+    },
+    "selfdrive/modeld/models/commonmodel_pyx.so": {
+      "exit_code": 0,
+      "dynamic": [
+        "0x0000000000000001 (NEEDED)             共享库：[libcapnp-1.1.0.so]",
+        "0x0000000000000001 (NEEDED)             共享库：[libkj-1.1.0.so]",
+        "0x0000000000000001 (NEEDED)             共享库：[libzmq.so.5]",
+        "0x0000000000000001 (NEEDED)             共享库：[libOpenCL.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libm.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [<SOURCE_ROOT>/third_party/acados/aarch64/lib]"
+      ],
+      "error": ""
+    },
+    "selfdrive/locationd/models/generated/libcar.so": {
+      "exit_code": 0,
+      "dynamic": [
+        "0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [<SOURCE_ROOT>/third_party/acados/aarch64/lib]"
+      ],
+      "error": ""
+    },
+    "selfdrive/locationd/models/generated/libpose.so": {
+      "exit_code": 0,
+      "dynamic": [
+        "0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libm.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [<SOURCE_ROOT>/third_party/acados/aarch64/lib]"
+      ],
+      "error": ""
+    },
+    "selfdrive/pandad/pandad": {
+      "exit_code": 0,
+      "dynamic": [
+        "0x0000000000000001 (NEEDED)             共享库：[libusb-1.0.so.0]",
+        "0x0000000000000001 (NEEDED)             共享库：[libzmq.so.5]",
+        "0x0000000000000001 (NEEDED)             共享库：[libcapnp-1.1.0.so]",
+        "0x0000000000000001 (NEEDED)             共享库：[libkj-1.1.0.so]",
+        "0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [<SOURCE_ROOT>/third_party/acados/aarch64/lib]"
+      ],
+      "error": ""
+    },
+    "tools/webcam/camerad": {
+      "exit_code": 0,
+      "dynamic": [
+        "0x0000000000000001 (NEEDED)             共享库：[libzmq.so.5]",
+        "0x0000000000000001 (NEEDED)             共享库：[libOpenCL.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libcapnp-1.1.0.so]",
+        "0x0000000000000001 (NEEDED)             共享库：[libkj-1.1.0.so]",
+        "0x0000000000000001 (NEEDED)             共享库：[libjpeg.so.8]",
+        "0x0000000000000001 (NEEDED)             共享库：[libavcodec.so.62]",
+        "0x0000000000000001 (NEEDED)             共享库：[libavformat.so.62]",
+        "0x0000000000000001 (NEEDED)             共享库：[libavutil.so.60]",
+        "0x0000000000000001 (NEEDED)             共享库：[libswscale.so.9]",
+        "0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libm.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libc.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[ld-linux-aarch64.so.1]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [<SOURCE_ROOT>/third_party/acados/aarch64/lib]"
+      ],
+      "error": ""
+    },
+    "system/sensord/ch347t": {
+      "exit_code": 0,
+      "dynamic": [
+        "0x0000000000000001 (NEEDED)             共享库：[libcapnp-1.1.0.so]",
+        "0x0000000000000001 (NEEDED)             共享库：[libkj-1.1.0.so]",
+        "0x0000000000000001 (NEEDED)             共享库：[libzmq.so.5]",
+        "0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             共享库：[libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [<SOURCE_ROOT>/third_party/acados/aarch64/lib]"
+      ],
+      "error": ""
+    },
+    "selfdrive/ui/ui": {
+      "missing": true
+    }
+  },
+  "opencl_icds": {
+    "adrenocl.icd": "libOpenCL_adreno.so.1\n"
+  },
+  "errors": []
+}

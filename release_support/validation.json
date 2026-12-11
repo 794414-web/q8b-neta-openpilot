@@ -1,0 +1,82 @@
+{
+  "scope": "Relocated source using the original CPython 3.12.16 virtualenv; no manager startup or hardware handles",
+  "checks": {
+    "schema_roundtrip": {
+      "passed": true,
+      "detail": {
+        "safety_neta": 35,
+        "amapNavi_roundtrip_bytes": 104,
+        "schema_root": "isolated release copy"
+      }
+    },
+    "service_registry": {
+      "passed": true,
+      "detail": {
+        "services": 86
+      }
+    },
+    "native_binding_imports": {
+      "passed": true,
+      "detail": [
+        "openpilot.common.params_pyx",
+        "msgq.ipc_pyx",
+        "msgq.visionipc.visionipc_pyx",
+        "openpilot.selfdrive.modeld.models.commonmodel_pyx"
+      ]
+    },
+    "all_dbc_parse_without_device_activation": {
+      "passed": true,
+      "detail": {
+        "parsed": 100,
+        "neta": {
+          "messages": 26,
+          "signals": 389
+        },
+        "device_fingerprint_called": false
+      }
+    },
+    "public_privacy_guards": {
+      "passed": true,
+      "detail": {
+        "disabled_functions_verified": 5
+      }
+    },
+    "neta_native_safety_existing_contract": {
+      "passed": false,
+      "error": "RuntimeError: Blocked during offline verification: subprocess.Popen"
+    }
+  },
+  "prohibited_actions": [
+    "subprocess.Popen"
+  ],
+  "runtime_start": false,
+  "hardware_opened": false,
+  "acceptance": {
+    "distribution_checks_passed": true,
+    "vehicle_control_approved": false
+  },
+  "fresh_venv_used": false,
+  "fresh_install_offline": {
+    "passed": false,
+    "reason": "llvmlite==0.44.0 absent from local wheel cache"
+  },
+  "fresh_install_online": {
+    "status": "unknown",
+    "reason": "SSH reset before result delivery; subsequent read-only connection timed out"
+  },
+  "native_safety_build": {
+    "passed": false,
+    "compiler": "gcc with original safety harness, -Wall -Werror",
+    "error": "safety_hyundai_canfd.h:404: implicit declaration of putui"
+  },
+  "installation_scripts": {
+    "bash_syntax": "passed",
+    "setup_executed": false,
+    "manager_started": false
+  },
+  "public_dependency_index": {
+    "available_versions": 141,
+    "index": "https://pypi.org",
+    "note": "Availability is not an installation result; some packages require source builds"
+  }
+}
