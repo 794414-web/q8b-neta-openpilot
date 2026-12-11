@@ -95,8 +95,8 @@
       "path": ".github/workflows/release-integrity.yml",
       "type": "file",
       "mode": 420,
-      "size": 421,
-      "sha256": "1efbc9b13841497be04dad861f56486a27cfc3fc2951c0634948c889ce8022d5",
+      "size": 410,
+      "sha256": "4904d30bb1ae07fccb72547381838045770d3fd975aac3591659955e562d9b7b",
       "asset": false
     },
     {

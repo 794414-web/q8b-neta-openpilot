@@ -11,4 +11,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python release_support/verify.py --source-only
-      - run: bash -n release_support/setup_python.sh release_support/run_q8b.sh
+      - run: bash -n setup_python.sh
+      - run: bash -n run_q8b.sh
