@@ -31,6 +31,10 @@ def main():
     root, out = args.root.resolve(), args.out.resolve()
     if out.exists():
         parser.error("exclusive new output directory required; refusing overwrite")
+    # Resolve identities before copying any payload. Avoid revision suffix
+    # quoting differences in Git-for-Windows command wrappers.
+    commit = git(root, "rev-parse", "HEAD").decode().strip()
+    source_tree = git(root, "show", "-s", "--format=%T", "HEAD").decode().strip()
     spec = importlib.util.spec_from_file_location("candidate_inventory", root / "docs/optimization/verify_candidate.py")
     v = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(v)
@@ -51,7 +55,6 @@ def main():
         meta, name = line.split(b"\t", 1)
         mode, kind, oid = meta.decode().split()
         index[name.decode()] = (mode, oid)
-    commit = git(root, "rev-parse", "HEAD").decode().strip()
     inputs = v.preservation(root)
     files = [x for x in manifest["files"] if x.get("distribution", True)]
     raw_manifest = (root / v.MANIFEST).read_bytes()
@@ -97,7 +100,7 @@ def main():
                                 archive.addfile(info, stream)
         receipts.append({"name": name, "bytes": destination.stat().st_size, "sha256": v.digest(destination),
                          "members": len(selected), "logical_regular_bytes": sum(x["size"] for x in selected if x["type"] == "file")})
-    receipt = {"source_commit": commit, "source_tree": git(root, "rev-parse", "HEAD^{tree}").decode().strip(),
+    receipt = {"source_commit": commit, "source_tree": source_tree,
                "manifest_sha256": v.sha(raw_manifest), "candidate_files": len(files), "archives": receipts,
                 "format": "sorted POSIX paths; uid/gid/mtime=0; recorded modes/link text; PAX; gzip level6 mtime0 empty filename",
                 "preserved_external_paths": sum(not x.get("distribution", True) for x in manifest["files"]),

@@ -76,8 +76,8 @@ python3.12 -B docs/optimization/verify_candidate.py
 
 ## 可重复打包与外部回执
 
-稳定source commit提交后，两个全新final-build-a/final-build-b目录分别运行[打包器](<../../release_support/build_optimization_release.py>)。源码成员必须与HEAD全Git blobs/modes匹配，原资产逐文件SHA不变；仅当所有未跟踪路径都是122个发布资产之一时允许保留在Git外，其余未跟踪路径都会阻止打包。PAX路径排序、uid/gid/mtime为0，gzip时间0/空文件名/level6。同类两包必须字节SHA一致。
-外部`optimization_output/final-build-a/build.json`绑定准确source_commit、tree、manifest SHA、最新包长与SHA；这些本地新包字节不是网络实收下载。包不包含`.git`/OS/venv。首试isolated-tests.json的runner路径越界exit1、build-a缺import gzip的NameError及零字节半成品保留，first-attempt-checks.json记录首试身份，不能复用为成功证据。
+稳定source commit提交后，两个全新round3-build-a/round3-build-b目录分别运行[打包器](<../../release_support/build_optimization_release.py>)。源码成员必须与HEAD全Git blobs/modes匹配，原资产逐文件SHA不变；仅当所有未跟踪路径都是122个发布资产之一时允许保留在Git外，其余未跟踪路径都会阻止打包。PAX路径排序、uid/gid/mtime为0，gzip时间0/空文件名/level6。同类两包必须字节SHA一致。
+外部`optimization_output/round3-build-a/build.json`绑定准确source_commit、tree、manifest SHA、最新包长与SHA；这些本地新包字节不是网络实收下载。包不包含`.git`/OS/venv。首试isolated-tests.json的runner路径越界exit1、build-a缺import gzip的NameError及零字节半成品保留，first-attempt-checks.json记录首试身份；第二轮独立5测试缺输出目录和两包写回执时Git tree参数失败exit1保留于isolated-tests-final.json、final-build-a/b及second-attempt-checks.json，不复用为成功证据。第三轮先准备私有输出目录并保留5项原始observations，native隔离完整通过后才运行新打包，Git身份预先用兼容调用确认。
 独立Linux临时目录安全解包，全清单、链接文本（含尾斜杠）与权限、Git blob/mode和适用回归记录于外部archive-check.json；`--verify-only`对回执中仍存在的临时树重新执行真实候选验证，不回放旧成功。
 外部回执避免在源码内写自己的commit/hash；打包后若源码文档变化，必须新提交、新输出目录重包和重验，不能复用旧build-a/b成功。
 

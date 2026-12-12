@@ -130,7 +130,7 @@ def namespace(root, task):
         (root / "dev" / name).chmod(0o666)
     (root / "etc").mkdir()
     shutil.copyfile("/etc/ld.so.cache", root / "etc/ld.so.cache")
-    for name in ("tmp", "home", "private", "private/params", "private/logs", "private/cache", "dev/shm"):
+    for name in ("tmp", "home", "home/nobody", "private", "private/params", "private/logs", "private/cache", "dev/shm"):
         (root / name).mkdir(mode=0o777)
         (root / name).chmod(0o777)
     for path in (root / "work", *(root / "work").rglob("*")):
@@ -165,6 +165,8 @@ def inside(task):
         result["commands"].append(command(["python3", "-B", "-m", "unittest", "discover", "-s", folder, "-p", pattern], source))
     for name in ("setup_python.sh", "run_q8b.sh"):
         result["commands"].append(command(["bash", "-n", name], source))
+    independent_output = Path("/work/output/independent-observations.jsonl")
+    result["independent_observations"] = [json.loads(line) for line in independent_output.read_text().splitlines()] if independent_output.exists() else []
     if task == "native":
         repo = source / "opendbc_repo"
         lib = repo / "opendbc/safety/tests/libsafety/libsafety.so"
@@ -190,7 +192,7 @@ def inside(task):
             result["original_replay"] = command(["python", "opendbc/safety/tests/optimization/replay_original_assertions.py"], repo)
             result["actual_load"] = command(["python", "-c", "import hashlib,json; from opendbc.safety.tests.libsafety import libsafety_py as l; print(json.dumps({'loaded_path':l.libsafety_fn,'sha256':hashlib.sha256(open(l.libsafety_fn,'rb').read()).hexdigest()}))"], repo)
             result["observations"] = [json.loads(x) for x in Path("/work/observations.jsonl").read_text().splitlines()]
-    successful = all(x["exit_code"] == 0 for x in result["commands"])
+    successful = all(x["exit_code"] == 0 for x in result["commands"]) and len(result["independent_observations"]) == 5
     if task == "native":
         successful = successful and result.get("native_discover", {}).get("exit_code") == 0 and result.get("actual_load", {}).get("exit_code") == 0
         # Record the actual import/strategy failure from this COMPLETE candidate
@@ -229,6 +231,9 @@ def isolate(root, source_tree, task):
     shutil.copytree(private_deps(root), tree.parent / "deps", symlinks=True,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     shutil.copyfile(root / REL, tree.parent / "runner.py")
+    # Existing independent tests write this exact private path. Prepare it
+    # before namespace() recursively assigns /work ownership to uid/gid 65534.
+    (tree.parent / "output").mkdir(mode=0o700)
     (tree.parent / "bin").mkdir()
     (tree.parent / "bin/python").symlink_to("/usr/bin/python3")
     v = verifier(root)
@@ -308,8 +313,23 @@ def archives(root, out, verify_only, build_a=None, build_b=None):
         safe_extract(aa, destination, selected)
         result = v.verify(destination, kind == "source")
         assert result["passed"], result
+        by_path = {item["path"]: item for item in selected}
+        actual_files = v.rows(destination)
+        for item in actual_files:
+            path = destination / item["path"]
+            expected_item = by_path[item["path"]]
+            item["actual_mode"] = stat.S_IMODE(path.lstat().st_mode)
+            item["expected_mode"] = expected_item["mode"]
+            item["actual_type"] = "symlink" if path.is_symlink() else "file" if path.is_file() else "other"
+            item["expected_type"] = expected_item["type"]
+            item["metadata_matched"] = item["actual_mode"] == item["expected_mode"] and item["actual_type"] == item["expected_type"]
+            if path.is_symlink():
+                item["actual_target"] = os.readlink(path)
+                item["expected_target"] = expected_item["target"]
+                item["metadata_matched"] = item["metadata_matched"] and item["actual_target"] == item["expected_target"]
+            assert item["metadata_matched"], item["path"]
         receipt["extractions"][kind] = {"path": str(destination), "archive_sha256": expected["sha256"],
-                                         "files": v.rows(destination), "verification": result}
+                                          "files": actual_files, "verification": result}
     source = Path(receipt["extractions"]["source"]["path"])
     for line in subprocess.check_output(["git", "-C", str(root), "ls-tree", "-rz", commit]).split(b"\0")[:-1]:
         meta, raw_name = line.split(b"\t", 1)
@@ -339,13 +359,15 @@ def main():
     parser.add_argument("--verify-only", choices=("source-only", "full"))
     parser.add_argument("--task", choices=("native", "regression"), default="native")
     args = parser.parse_args()
-    # The copied runner is /work/runner.py inside the chroot, so do not evaluate
-    # a repository-depth default for the internal modes before dispatch.
-    root = (args.root or (Path("/work/source") if args.mode == "inside" else Path(__file__).resolve().parents[2])).resolve()
-    if args.mode == "namespace":
-        return namespace(root, args.task)
     if args.mode == "inside":
         return inside(args.task)
+    if args.mode == "namespace" and args.root is None:
+        parser.error("namespace requires its explicit disposable --root")
+    # Internal inside mode has no repository root argument. All host operations
+    # resolve the ordinary script layout only after that mode is dispatched.
+    root = (args.root or Path(__file__).resolve().parents[2]).resolve()
+    if args.mode == "namespace":
+        return namespace(root, args.task)
     if not args.out:
         parser.error("--out required")
     out = args.out.resolve()
