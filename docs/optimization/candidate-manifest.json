@@ -89,8 +89,8 @@
       "path": ".github/workflows/optimization-candidate.yml",
       "type": "file",
       "mode": 420,
-      "size": 1126,
-      "sha256": "7d71df42d70a49df4effa18d499137e896060adc99bf51b51d4813e1e03d44a3",
+      "size": 1253,
+      "sha256": "17068db45b98d2e886fdf903f4f71c19bff5edb5d0c348ddaed902d10c58368c",
       "asset": false
     },
     {
@@ -1476,16 +1476,16 @@
       "path": "docs/optimization/INTEGRATION.md",
       "type": "file",
       "mode": 420,
-      "size": 10719,
-      "sha256": "8eb0712f4b62453bedfb9ad50881bd7f6e69140fc84d1bb7e68ed9241b8b848a",
+      "size": 10930,
+      "sha256": "0b08cf2dfcd8c1ad067cc736acf46e4df461c2f30edf0966fbff01e84e5dde83",
       "asset": false
     },
     {
       "path": "docs/optimization/INTEGRATION_TESTS.md",
       "type": "file",
       "mode": 420,
-      "size": 4453,
-      "sha256": "11fe77aae02eb5cf52987739557a6111f7b48c06b64b4062b4bb8f514e3b4b21",
+      "size": 4879,
+      "sha256": "e5346889b1473132dddf36451f63c303c30136ce82e2a69d67203481ecbe7675",
       "asset": false
     },
     {
@@ -1756,8 +1756,8 @@
       "path": "docs/optimization/run_integration.py",
       "type": "file",
       "mode": 420,
-      "size": 19974,
-      "sha256": "f75c2c9036e5941cdda0b9ffe480930a85aabd9d5495bddcdb0056d6cc1bf499",
+      "size": 20389,
+      "sha256": "c4d09e80addd09aced9cdada0f2340b2a21c8e995a40499796866a9ff92927e4",
       "asset": false
     },
     {
@@ -10413,8 +10413,8 @@
       "path": "release_support/build_optimization_release.py",
       "type": "file",
       "mode": 420,
-      "size": 6046,
-      "sha256": "e3b566dca0588c28739bff66d2f792ff4fc1d6dd6d289031fd33153183f08c27",
+      "size": 6058,
+      "sha256": "bdcd309719f106adc7450b6cb949651de8aa835797bfbdb692208da8f221d39a",
       "asset": false
     },
     {
@@ -36705,8 +36705,8 @@
     "all": 4584,
     "assets": 122,
     "non_assets": 4462,
-    "bytes": 1017772988,
-    "regular_bytes": 1017772602,
+    "bytes": 1017774179,
+    "regular_bytes": 1017773793,
     "symlinks": 23
   }
 }

@@ -8,6 +8,7 @@ the actual source commit, avoiding commit/hash self-reference.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import importlib.util
 import io

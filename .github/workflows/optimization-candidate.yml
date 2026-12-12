@@ -8,11 +8,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Bind this checkout to the candidate source inventory
-        run: python -B docs/optimization/verify_candidate.py --source-only
+        run: |
+          git cat-file -e 339dc5db481594ba7e08dede8b62255c0f727ffc^{commit}
+          python -B docs/optimization/verify_candidate.py --source-only
       - name: Offline functionality and sampler regressions
         env:
           PYTHONDONTWRITEBYTECODE: "1"

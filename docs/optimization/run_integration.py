@@ -268,7 +268,7 @@ def isolated_tests(root, out):
     return receipt["namespace_command"]["exit_code"]
 
 
-def archives(root, out, verify_only):
+def archives(root, out, verify_only, build_a=None, build_b=None):
     v = verifier(root)
     if verify_only:
         receipt = load(out)
@@ -285,8 +285,9 @@ def archives(root, out, verify_only):
         return result["exit_code"]
     if out.exists():
         raise RuntimeError("exclusive new archive receipt required")
-    output = out.parent
-    a, b = load(output / "build-a/build.json"), load(output / "build-b/build.json")
+    build_a = (build_a or out.parent / "build-a").resolve()
+    build_b = (build_b or out.parent / "build-b").resolve()
+    a, b = load(build_a / "build.json"), load(build_b / "build.json")
     assert a == b, "reproducible build metadata differs"
     commit = checked(["git", "-C", root, "rev-parse", "HEAD"]).strip()
     assert commit == a["source_commit"]
@@ -299,7 +300,7 @@ def archives(root, out, verify_only):
                "build_a": a, "extractions": {}, "git_blob_comparison": []}
     for kind in ("source", "full"):
         name = "q8b-optimization-candidate-" + kind + "-20261212.tar.gz"
-        aa, bb = output / "build-a" / name, output / "build-b" / name
+        aa, bb = build_a / name, build_b / name
         expected = next(x for x in a["archives"] if x["name"] == name)
         assert v.digest(aa) == v.digest(bb) == expected["sha256"]
         selected = [x for x in files if kind == "full" or not x["asset"]]
@@ -331,12 +332,16 @@ def archives(root, out, verify_only):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("legacy-check", "isolated-tests", "archives", "namespace", "inside"))
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--root", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--build-a", type=Path)
+    parser.add_argument("--build-b", type=Path)
     parser.add_argument("--verify-only", choices=("source-only", "full"))
     parser.add_argument("--task", choices=("native", "regression"), default="native")
     args = parser.parse_args()
-    root = args.root.resolve()
+    # The copied runner is /work/runner.py inside the chroot, so do not evaluate
+    # a repository-depth default for the internal modes before dispatch.
+    root = (args.root or (Path("/work/source") if args.mode == "inside" else Path(__file__).resolve().parents[2])).resolve()
     if args.mode == "namespace":
         return namespace(root, args.task)
     if args.mode == "inside":
@@ -348,7 +353,7 @@ def main():
         return legacy(root, out)
     if args.mode == "isolated-tests":
         return isolated_tests(root, out)
-    return archives(root, out, args.verify_only)
+    return archives(root, out, args.verify_only, args.build_a, args.build_b)
 
 
 if __name__ == "__main__":
