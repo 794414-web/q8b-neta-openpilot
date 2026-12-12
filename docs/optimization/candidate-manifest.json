@@ -1476,8 +1476,8 @@
       "path": "docs/optimization/INTEGRATION.md",
       "type": "file",
       "mode": 420,
-      "size": 10593,
-      "sha256": "4369bcab2fd9cc37ee6ea14fedccf78de2f31dc1009c9859334f628eccae7e84",
+      "size": 10719,
+      "sha256": "8eb0712f4b62453bedfb9ad50881bd7f6e69140fc84d1bb7e68ed9241b8b848a",
       "asset": false
     },
     {
@@ -10413,8 +10413,8 @@
       "path": "release_support/build_optimization_release.py",
       "type": "file",
       "mode": 420,
-      "size": 5622,
-      "sha256": "c746ef220cf7519a18ea611a38615295dcff3ef16dd4ee10974915772315fa52",
+      "size": 6046,
+      "sha256": "e3b566dca0588c28739bff66d2f792ff4fc1d6dd6d289031fd33153183f08c27",
       "asset": false
     },
     {
@@ -36705,8 +36705,8 @@
     "all": 4584,
     "assets": 122,
     "non_assets": 4462,
-    "bytes": 1017772438,
-    "regular_bytes": 1017772052,
+    "bytes": 1017772988,
+    "regular_bytes": 1017772602,
     "symlinks": 23
   }
 }

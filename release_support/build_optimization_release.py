@@ -35,17 +35,21 @@ def main():
     spec.loader.exec_module(v)
     manifest = v.load(root / v.MANIFEST)
     tracked = git(root, "ls-files", "-z").decode().split("\0")[:-1]
-    if git(root, "status", "--porcelain=v1", "--untracked-files=all"):
-        parser.error("stable clean source commit required")
+    changed = git(root, "diff", "--name-only", "HEAD", "-z").decode().split("\0")[:-1]
+    if changed:
+        parser.error("stable committed source required; tracked source differs from HEAD")
     expected = {x["path"] for x in manifest["files"] if x.get("distribution", True) and not x["asset"]} | {v.MANIFEST}
     if set(tracked) != expected:
         raise RuntimeError("Git source membership differs from complete candidate inventory")
+    untracked = set(git(root, "ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")[:-1])
+    asset_paths = {x["path"] for x in manifest["files"] if x["asset"]}
+    if untracked - asset_paths:
+        raise RuntimeError("untracked non-asset path is not in the source commit: " + ", ".join(sorted(untracked - asset_paths)[:10]))
     index = {}
     for line in git(root, "ls-tree", "-rz", "HEAD").split(b"\0")[:-1]:
         meta, name = line.split(b"\t", 1)
         mode, kind, oid = meta.decode().split()
         index[name.decode()] = (mode, oid)
-    baseline = {x["path"]: x for x in v.load(root / "docs/optimization/evidence/baseline/git-tree.json")}
     commit = git(root, "rev-parse", "HEAD").decode().strip()
     inputs = v.preservation(root)
     files = [x for x in manifest["files"] if x.get("distribution", True)]
@@ -94,8 +98,9 @@ def main():
                          "members": len(selected), "logical_regular_bytes": sum(x["size"] for x in selected if x["type"] == "file")})
     receipt = {"source_commit": commit, "source_tree": git(root, "rev-parse", "HEAD^{tree}").decode().strip(),
                "manifest_sha256": v.sha(raw_manifest), "candidate_files": len(files), "archives": receipts,
-               "format": "sorted POSIX paths; uid/gid/mtime=0; recorded modes/link text; PAX; gzip level6 mtime0 empty filename",
-               "preserved_external_paths": sum(not x.get("distribution", True) for x in manifest["files"]),
+                "format": "sorted POSIX paths; uid/gid/mtime=0; recorded modes/link text; PAX; gzip level6 mtime0 empty filename",
+                "preserved_external_paths": sum(not x.get("distribution", True) for x in manifest["files"]),
+                "release_assets_outside_git": len(asset_paths), "visible_preserved_untracked_assets": len(untracked),
                "fresh_network_download": "not measured; these are newly built local archive bytes", "preservation": inputs}
     (out / "build.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(receipt, ensure_ascii=False, indent=2))
