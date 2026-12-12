@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "git",
+    "clone",
+    "--no-local",
+    "--no-checkout",
+    "/mnt/e/Downloads/OP (1)/q8b_publish_20261211/repo",
+    "/var/tmp/q8b-t5-independent-qxm89bd1/root/work/source"
+  ],
+  "cwd": "None",
+  "exit_code": 0,
+  "started_ns": 1797075549659899200,
+  "duration_seconds": 25.337290676,
+  "stdout": "",
+  "stderr": "Cloning into '/var/tmp/q8b-t5-independent-qxm89bd1/root/work/source'...\n"
+}

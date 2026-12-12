@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/optimization/independent_tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/work/source",
+  "exit_code": 0,
+  "started_ns": 1797075679123902631,
+  "duration_seconds": 3.541566529,
+  "stdout": "",
+  "stderr": "test_cfif_concurrent_private_read_write_and_error_visibility (test_independent.IndependentBoundaries.test_cfif_concurrent_private_read_write_and_error_visibility) ... ok\ntest_cfif_linux_symlink_permission_and_fd_lifetime (test_independent.IndependentBoundaries.test_cfif_linux_symlink_permission_and_fd_lifetime) ... ok\ntest_full_cfif_page_dynamic_html_and_response_csp (test_independent.IndependentBoundaries.test_full_cfif_page_dynamic_html_and_response_csp) ... ok\ntest_model_handoff_baseline_negative_control_and_candidate_consumer (test_independent.IndependentBoundaries.test_model_handoff_baseline_negative_control_and_candidate_consumer) ... ok\ntest_rows_seed339_wider_legal_parameter_domain (test_independent.IndependentBoundaries.test_rows_seed339_wider_legal_parameter_domain) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 3.452s\n\nOK\n"
+}

@@ -1,5 +1,11 @@
 # 安装、预检与手动入口
 
+> 2026-12-12优化候选使用[独立交付与回滚步骤](<docs/optimization/INTEGRATION.md>)。
+> 本文下述tag/Release路径仍属于2026-12-11原发布身份；候选勿将旧verify成功或旧包声明长度当候选安装/下载验收。
+> 候选先在独立Linux目录执行`python3 docs/optimization/verify_candidate.py --source-only`；补齐原122资产后执行同命令不带`--source-only`。
+> 默认`bash run_q8b.sh`仍使用旧发布manifest并会在候选树报告不匹配；不改入口绕过，也未授权`--start`。
+> 无独立aarch64 fresh venv、pip check、模型推理或驱动运行结果；这些项目仍为unknown。
+
 适用版本：[`q8b-snapshot-20261211`](https://github.com/794414-web/q8b-neta-openpilot/releases/tag/q8b-snapshot-20261211)。先阅读[已知问题](<KNOWN_ISSUES.md>)；此文档中的运行步骤是供后续人工复现的入口。**两个新 Bash 入口本次仅做语法检查，未执行安装脚本或 `--start`；独立环境探测和有限离线导入结果不等于该发布副本的运行验收。**
 
 ## 1. 保留独立副本与设备边界

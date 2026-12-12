@@ -93,10 +93,11 @@ def get_model_paths():
   vision_metadata_path = base_path / "driving_vision_metadata.pkl"
   policy_metadata_path = base_path / "driving_policy_metadata.pkl"
 
-  # 文件不存在则回退默认
+  # 文件不存在则整组回退；不能混用不同模型的 metadata 与执行文件。
   if not (vision_pkl_path.exists() and policy_pkl_path.exists()
           and vision_metadata_path.exists() and policy_metadata_path.exists()):
     print(f"[modeld] model files missing in {base_path}, fallback to default")
+    base_path = default_base
     vision_pkl_path = default_base / "driving_vision_tinygrad.pkl"
     policy_pkl_path = default_base / "driving_policy_tinygrad.pkl"
     vision_metadata_path = default_base / "driving_vision_metadata.pkl"
@@ -104,6 +105,19 @@ def get_model_paths():
 
   print(f"[modeld] modelid={modelid} base={base_path}")
   return vision_pkl_path, policy_pkl_path, vision_metadata_path, policy_metadata_path
+
+
+def load_model_pickle(path):
+  """仅在正常模型启动时加载可信发布资产；预检绝不调用此函数。"""
+  try:
+    with open(path, 'rb') as f:
+      return pickle.load(f)
+  except Exception as exc:
+    # 保留原异常类型/因果/失败策略，不把损坏或后端不匹配伪装成默认回退。
+    exc.add_note(f"modeld asset: {path}; DEV={os.environ.get('DEV', 'unset')}. "
+                 "Check the matching snapshot assets, CPython/native ABI and GPU backend; "
+                 "file preflight does not certify pickle/backend compatibility.")
+    raise
 
 
 def get_action_from_model(model_output: dict[str, np.ndarray], prev_action: log.ModelDataV2.Action,
@@ -205,19 +219,23 @@ class ModelState:
   output: np.ndarray
   prev_desire: np.ndarray  # for tracking the rising edge of the pulse
 
-  def __init__(self, context: CLContext):
-    with open(VISION_METADATA_PATH, 'rb') as f:
-      vision_metadata = pickle.load(f)
-      self.vision_input_shapes =  vision_metadata['input_shapes']
-      self.vision_input_names = list(self.vision_input_shapes.keys())
-      self.vision_output_slices = vision_metadata['output_slices']
-      vision_output_size = vision_metadata['output_shapes']['outputs'][1]
+  def __init__(self, context: CLContext, model_paths=None):
+    # 显式接收 resolver 的四路径；省略参数的旧调用仍使用模块级默认资产。
+    # 不写全局变量，避免 main 的局部绑定被加载器忽略。
+    if model_paths is None:
+      model_paths = (VISION_PKL_PATH, POLICY_PKL_PATH, VISION_METADATA_PATH, POLICY_METADATA_PATH)
+    self.model_paths = tuple(model_paths)
+    vision_pkl_path, policy_pkl_path, vision_metadata_path, policy_metadata_path = self.model_paths
+    vision_metadata = load_model_pickle(vision_metadata_path)
+    self.vision_input_shapes = vision_metadata['input_shapes']
+    self.vision_input_names = list(self.vision_input_shapes.keys())
+    self.vision_output_slices = vision_metadata['output_slices']
+    vision_output_size = vision_metadata['output_shapes']['outputs'][1]
 
-    with open(POLICY_METADATA_PATH, 'rb') as f:
-      policy_metadata = pickle.load(f)
-      self.policy_input_shapes =  policy_metadata['input_shapes']
-      self.policy_output_slices = policy_metadata['output_slices']
-      policy_output_size = policy_metadata['output_shapes']['outputs'][1]
+    policy_metadata = load_model_pickle(policy_metadata_path)
+    self.policy_input_shapes = policy_metadata['input_shapes']
+    self.policy_output_slices = policy_metadata['output_slices']
+    policy_output_size = policy_metadata['output_shapes']['outputs'][1]
 
     self.frames = {name: DrivingModelFrame(context, ModelConstants.MODEL_RUN_FREQ//ModelConstants.MODEL_CONTEXT_FREQ) for name in self.vision_input_names}
     self.prev_desire = np.zeros(ModelConstants.DESIRE_LEN, dtype=np.float32)
@@ -236,11 +254,8 @@ class ModelState:
     self.policy_output = np.zeros(policy_output_size, dtype=np.float32)
     self.parser = Parser()
 
-    with open(VISION_PKL_PATH, "rb") as f:
-      self.vision_run = pickle.load(f)
-
-    with open(POLICY_PKL_PATH, "rb") as f:
-      self.policy_run = pickle.load(f)
+    self.vision_run = load_model_pickle(vision_pkl_path)
+    self.policy_run = load_model_pickle(policy_pkl_path)
 
   def slice_outputs(self, model_outputs: np.ndarray, output_slices: dict[str, slice]) -> dict[str, np.ndarray]:
     parsed_model_outputs = {k: model_outputs[np.newaxis, v] for k,v in output_slices.items()}
@@ -289,8 +304,8 @@ class ModelState:
 def main(demo=False):
   cloudlog.warning("modeld init")
 
-  # 商家版：按 modelid 选模型（覆盖模块级默认路径）
-  VISION_PKL_PATH, POLICY_PKL_PATH, VISION_METADATA_PATH, POLICY_METADATA_PATH = get_model_paths()
+  # 商家版：四路径整组传给消费者，不覆盖/依赖模块级全局绑定。
+  model_paths = get_model_paths()
 
   sentry.set_tag("daemon", PROCESS_NAME)
   cloudlog.bind(daemon=PROCESS_NAME)
@@ -304,7 +319,7 @@ def main(demo=False):
   cloudlog.warning("setting up CL context")
   cl_context = CLContext()
   cloudlog.warning("CL context ready; loading model")
-  model = ModelState(cl_context)
+  model = ModelState(cl_context, model_paths)
   cloudlog.warning(f"models loaded in {time.monotonic() - st:.1f}s, modeld starting")
 
   # visionipc clients

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "tools/optimization/benchmark.py",
+    "--baseline-ref",
+    "339dc5db481594ba7e08dede8b62255c0f727ffc",
+    "--candidate-root",
+    ".",
+    "--output",
+    "docs/optimization/runtime-results.json"
+  ],
+  "cwd": "/work/source",
+  "exit_code": 0,
+  "started_ns": 1797083359597092000,
+  "duration_seconds": 108.095070633,
+  "stdout": "micro round 1/30 complete\nmicro round 2/30 complete\nmicro round 3/30 complete\nmicro round 4/30 complete\nmicro round 5/30 complete\nmicro round 6/30 complete\nmicro round 7/30 complete\nmicro round 8/30 complete\nmicro round 9/30 complete\nmicro round 10/30 complete\nmicro round 11/30 complete\nmicro round 12/30 complete\nmicro round 13/30 complete\nmicro round 14/30 complete\nmicro round 15/30 complete\nmicro round 16/30 complete\nmicro round 17/30 complete\nmicro round 18/30 complete\nmicro round 19/30 complete\nmicro round 20/30 complete\nmicro round 21/30 complete\nmicro round 22/30 complete\nmicro round 23/30 complete\nmicro round 24/30 complete\nmicro round 25/30 complete\nmicro round 26/30 complete\nmicro round 27/30 complete\nmicro round 28/30 complete\nmicro round 29/30 complete\nmicro round 30/30 complete\n{\"output\": \"/work/source/docs/optimization/runtime-results.json\", \"behavior_equal\": true, \"mode\": \"micro\", \"runs\": 60}\n",
+  "stderr": ""
+}

@@ -1,0 +1,34 @@
+{
+  "uname": [
+    "Linux",
+    "User-2026QJFTKW",
+    "6.18.58.1-microsoft-standard-WSL2",
+    "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "x86_64"
+  ],
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "uid": 65534,
+  "network": "Inter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n",
+  "mounts": "/dev/sdd /usr ext4 ro,relatime,discard,errors=remount-ro,data=ordered 0 0\nproc /proc proc rw,relatime 0 0\n",
+  "devices": [
+    "null",
+    "random",
+    "shm",
+    "urandom",
+    "zero"
+  ],
+  "absent_paths": {
+    "/sys": true,
+    "/data": true,
+    "/mnt": true,
+    "/root": true
+  },
+  "private_env": {
+    "HOME": "/home/t5",
+    "PARAMS_ROOT": "/private/params",
+    "CFIF_PARAM_DIR": "/private/params",
+    "LOG_ROOT": "/private/logs",
+    "OPENPILOT_PREFIX": "t5-only",
+    "XDG_CACHE_HOME": "/private/cache"
+  }
+}

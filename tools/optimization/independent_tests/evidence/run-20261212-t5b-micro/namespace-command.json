@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "unshare",
+    "--mount",
+    "--net",
+    "--pid",
+    "--fork",
+    "python3",
+    "/var/tmp/q8b-t5-micro-muwhz6kb/root/work/source/tools/optimization/independent_tests/run_micro.py",
+    "--namespace",
+    "/var/tmp/q8b-t5-micro-muwhz6kb/root"
+  ],
+  "cwd": "None",
+  "exit_code": 0,
+  "started_ns": 1797075838323841000,
+  "duration_seconds": 113.877488635,
+  "stdout": "independent collector pair 1/30\nindependent collector pair 2/30\nindependent collector pair 3/30\nindependent collector pair 4/30\nindependent collector pair 5/30\nindependent collector pair 6/30\nindependent collector pair 7/30\nindependent collector pair 8/30\nindependent collector pair 9/30\nindependent collector pair 10/30\nindependent collector pair 11/30\nindependent collector pair 12/30\nindependent collector pair 13/30\nindependent collector pair 14/30\nindependent collector pair 15/30\nindependent collector pair 16/30\nindependent collector pair 17/30\nindependent collector pair 18/30\nindependent collector pair 19/30\nindependent collector pair 20/30\nindependent collector pair 21/30\nindependent collector pair 22/30\nindependent collector pair 23/30\nindependent collector pair 24/30\nindependent collector pair 25/30\nindependent collector pair 26/30\nindependent collector pair 27/30\nindependent collector pair 28/30\nindependent collector pair 29/30\nindependent collector pair 30/30\n",
+  "stderr": ""
+}

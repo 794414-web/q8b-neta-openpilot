@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "selfdrive/carrot/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "/work/source",
+  "exit_code": 1,
+  "started_ns": 1797082696484936782,
+  "duration_seconds": 12.781694698,
+  "stdout": "",
+  "stderr": "...................F....\n======================================================================\nFAIL: test_live_linux_without_supplementary_groups (test_runtime_proc_sample.ResourceParserTests.test_live_linux_without_supplementary_groups)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/source/selfdrive/carrot/tests/test_runtime_proc_sample.py\", line 101, in test_live_linux_without_supplementary_groups\n    self.assertIn(\"Groups:\\t\\n\", Path(\"/proc/self/status\").read_text())\nAssertionError: 'Groups:\\t\\n' not found in 'Name:\\tpython3\\nUmask:\\t0022\\nState:\\tR (running)\\nTgid:\\t6\\nNgid:\\t0\\nPid:\\t6\\nPPid:\\t1\\nTracerPid:\\t0\\nUid:\\t65534\\t65534\\t65534\\t65534\\nGid:\\t65534\\t65534\\t65534\\t65534\\nFDSize:\\t64\\nGroups:\\t \\nNStgid:\\t6\\nNSpid:\\t6\\nNSpgid:\\t0\\nNSsid:\\t0\\nKthread:\\t0\\nVmPeak:\\t  411380 kB\\nVmSize:\\t  344624 kB\\nVmLck:\\t       0 kB\\nVmPin:\\t       0 kB\\nVmHWM:\\t   47848 kB\\nVmRSS:\\t   43448 kB\\nRssAnon:\\t   32048 kB\\nRssFile:\\t   11400 kB\\nRssShmem:\\t       0 kB\\nVmData:\\t   65676 kB\\nVmStk:\\t     132 kB\\nVmExe:\\t    2956 kB\\nVmLib:\\t    6760 kB\\nVmPTE:\\t     180 kB\\nVmSwap:\\t       0 kB\\nHugetlbPages:\\t       0 kB\\nCoreDumping:\\t0\\nTHP_enabled:\\t1\\nuntag_mask:\\t0xffffffffffffffff\\nThreads:\\t1\\nSigQ:\\t0/63657\\nSigPnd:\\t0000000000000000\\nShdPnd:\\t0000000000000000\\nSigBlk:\\t0000000000000000\\nSigIgn:\\t0000000001001000\\nSigCgt:\\t0000000100000002\\nCapInh:\\t0000000000000000\\nCapPrm:\\t0000000000000000\\nCapEff:\\t0000000000000000\\nCapBnd:\\t000001ffffffffff\\nCapAmb:\\t0000000000000000\\nNoNewPrivs:\\t0\\nSeccomp:\\t0\\nSeccomp_filters:\\t0\\nSpeculation_Store_Bypass:\\tthread vulnerable\\nSpeculationIndirectBranch:\\tconditional enabled\\nCpus_allowed:\\tfffff\\nCpus_allowed_list:\\t0-19\\nMems_allowed:\\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\\nMems_allowed_list:\\t0\\nvoluntary_ctxt_switches:\\t207\\nnonvoluntary_ctxt_switches:\\t6\\n'\n\n----------------------------------------------------------------------\nRan 24 tests in 12.662s\n\nFAILED (failures=1)\n"
+}

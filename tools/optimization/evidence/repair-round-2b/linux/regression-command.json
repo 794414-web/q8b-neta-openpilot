@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "selfdrive/carrot/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "/work/source",
+  "exit_code": 0,
+  "started_ns": 1797083346858810597,
+  "duration_seconds": 12.738037403,
+  "stdout": "",
+  "stderr": "........................\n----------------------------------------------------------------------\nRan 24 tests in 12.612s\n\nOK\n"
+}

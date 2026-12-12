@@ -1,0 +1,74 @@
+{
+  "scratch": "/var/tmp/q8b-t11-original-_4idm5l9",
+  "isolated_source": "/var/tmp/q8b-t11-original-_4idm5l9/root/work/source",
+  "baseline": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+  "candidate_head": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+  "candidate_diff_sha256": "bb1bfc4b2260b65b14cc9c435e802c835fc2b34d75602fda3a05c0a3573bf7a1",
+  "source_hashes": {
+    "baseline": {
+      "selfdrive/carrot/amap_navi.py": "17d9283200a4219f962985fe3ed8540bde97b4a84385cab1d381e004cb361029",
+      "selfdrive/carrot/blindspot_radar_lib.py": "9e923acda991f81352a0f11d182565ac387852f8e4c75e2e9ce4e1680afff0c4",
+      "selfdrive/carrot/carrot_serv.py": "eec05f506a26c8bf6d57aaa99c2d7f96fa801299b6e1991a6886a25c92e254dc",
+      "selfdrive/carrot/cfif.py": "ec0dbbe6f799b93d41925014f41544b0ac888fc1493b02ca6fd5c579f0965874",
+      "selfdrive/modeld/modeld.py": "11810b7b839057fe742fc69201b81939856598fef60195e99b23d5d6e0b3c7d4"
+    },
+    "candidate": {
+      "selfdrive/carrot/amap_navi.py": "17d9283200a4219f962985fe3ed8540bde97b4a84385cab1d381e004cb361029",
+      "selfdrive/carrot/blindspot_radar_lib.py": "f82268030c0a4a4efe7efe8f31d95328ec8235ed9e65146a9357539179c25a8b",
+      "selfdrive/carrot/carrot_serv.py": "eec05f506a26c8bf6d57aaa99c2d7f96fa801299b6e1991a6886a25c92e254dc",
+      "selfdrive/carrot/cfif.py": "ec0dbbe6f799b93d41925014f41544b0ac888fc1493b02ca6fd5c579f0965874",
+      "selfdrive/modeld/modeld.py": "7c2039858e42731eaf003d75326b4a8d1a5cadc5b86f2def25e7ec563a409e10"
+    }
+  },
+  "input_sha256": "d47abc4b5659a50f90879bc30773dac9d9bed354e1c98d76aedd84d9ef31153c",
+  "events_per_metric_per_run": 10080,
+  "pairs": 30,
+  "warmup_calls": 1000,
+  "seed": 339,
+  "tool_hashes": {
+    "tools/optimization/benchmark.py": "90da0f9f0e830bfa80e4fddd52cd1e7c420d7e99732a80ed95d8ff2aeffae203",
+    "tools/optimization/runtime_harness.py": "199b8c02894b7765fbf667944564075d44d6ee66ee88d5b36b47a2b9eba6874c",
+    "tools/optimization/characterize_load.py": "8e1e868a9eaa4026fa6c1851fd087ba541e204b88ff2251de83d7f53b83a5131",
+    "tools/optimization/make_runtime_inputs.py": "c7a1fd097a4644fc31cf8ab94e4640b647fb6c235c5cc29c0ad92b8761837a2d",
+    "tools/optimization/run_runtime_repair.py": "7090699ce6d473429a56de065505f96e4402d6eaf3544b1cdbb22da189a97f84",
+    "selfdrive/carrot/tests/test_runtime_characterization.py": "666d306fd5e87b2c106395e4f17a16083d362008f93eae24c263a3b4900e395f",
+    "selfdrive/carrot/tests/test_runtime_proc_sample.py": "ad84664d50c9477f84edfabe543aba793b1914d79b99969006d7a314eb70e7bf"
+  },
+  "source_copy_commands": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--no-local",
+        "--no-checkout",
+        "/mnt/e/Downloads/OP (1)/q8b_publish_20261211/repo",
+        "/var/tmp/q8b-t11-original-_4idm5l9/root/work/source"
+      ],
+      "cwd": "None",
+      "exit_code": 0,
+      "started_ns": 1797083316978961044,
+      "duration_seconds": 25.068471716,
+      "stdout": "",
+      "stderr": "Cloning into '/var/tmp/q8b-t11-original-_4idm5l9/root/work/source'...\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/var/tmp/q8b-t11-original-_4idm5l9/root/work/source",
+        "-c",
+        "core.symlinks=true",
+        "checkout",
+        "--detach",
+        "339dc5db481594ba7e08dede8b62255c0f727ffc"
+      ],
+      "cwd": "None",
+      "exit_code": 0,
+      "started_ns": 1797083342047437860,
+      "duration_seconds": 0.552508869,
+      "stdout": "",
+      "stderr": "HEAD is now at 339dc5d Preserve recorded symlink text during safe release extraction\n"
+    }
+  ],
+  "collector_replacement": false
+}

@@ -1,5 +1,14 @@
 import platform
 
+# The standalone opendbc SConstruct does not register --coverage. A parent
+# openpilot build may already provide it; preserve that value when present.
+# Default false keeps native compiler/linker inputs identical without coverage.
+try:
+  GetOption('coverage')
+except AttributeError:
+  AddOption('--coverage', action='store_true', default=False,
+            help='instrument the offline libsafety test library for coverage')
+
 CC = 'gcc'
 system = platform.system()
 if system == 'Darwin':

@@ -1,0 +1,212 @@
+{
+  "classification": "synthetic exact real-method probes; no actual socket/vehicle",
+  "equal": true,
+  "results": {
+    "baseline": {
+      "control_2s_boundary": [
+        {
+          "age": 1.999,
+          "silent_before_next_packet_call": [
+            1,
+            true
+          ],
+          "after_packet_call": [
+            1,
+            true
+          ]
+        },
+        {
+          "age": 2.0,
+          "silent_before_next_packet_call": [
+            1,
+            true
+          ],
+          "after_packet_call": [
+            1,
+            true
+          ]
+        },
+        {
+          "age": 2.001,
+          "silent_before_next_packet_call": [
+            1,
+            true
+          ],
+          "after_packet_call": [
+            0,
+            false
+          ]
+        }
+      ],
+      "client_1s_boundary": [
+        {
+          "age": 0.999,
+          "clients": 1,
+          "active": true
+        },
+        {
+          "age": 1.0,
+          "clients": 0,
+          "active": false
+        },
+        {
+          "age": 1.001,
+          "clients": 0,
+          "active": false
+        }
+      ],
+      "lane_socket_timeout_and_invalid_data": [
+        {
+          "t": 0.0,
+          "lane_online": false,
+          "left_lane": 0,
+          "right_lane": 0
+        },
+        {
+          "t": 0.0,
+          "lane_online": true,
+          "left_lane": 1,
+          "right_lane": 2
+        },
+        {
+          "t": 2.999,
+          "lane_online": true,
+          "left_lane": 1,
+          "right_lane": 2
+        },
+        {
+          "t": 5.998,
+          "lane_online": true,
+          "left_lane": 1,
+          "right_lane": 2
+        },
+        {
+          "t": 8.998,
+          "lane_online": false,
+          "left_lane": 0,
+          "right_lane": 0
+        }
+      ],
+      "lane_fake_sends": [
+        [
+          "{}",
+          [
+            "192.0.2.10",
+            4213
+          ]
+        ]
+      ],
+      "lane_note": "fake socket event timing; actual handler sets 3s recv timeout, not a valid-frame age check",
+      "side_bitmap_cases": 8192,
+      "side_trace_sha256": "534fe992d8e01c7fb7621d4fc39f6b028e261ca5befb182c7d8c458983ff06f9",
+      "source_hashes": {
+        "selfdrive/carrot/amap_navi.py": "17d9283200a4219f962985fe3ed8540bde97b4a84385cab1d381e004cb361029",
+        "selfdrive/controls/lib/desire_helper.py": "b8537945b73f63e47234412a1ccdfb5ba71c908d3b4bae70ef315c8b34674a98"
+      }
+    },
+    "candidate": {
+      "control_2s_boundary": [
+        {
+          "age": 1.999,
+          "silent_before_next_packet_call": [
+            1,
+            true
+          ],
+          "after_packet_call": [
+            1,
+            true
+          ]
+        },
+        {
+          "age": 2.0,
+          "silent_before_next_packet_call": [
+            1,
+            true
+          ],
+          "after_packet_call": [
+            1,
+            true
+          ]
+        },
+        {
+          "age": 2.001,
+          "silent_before_next_packet_call": [
+            1,
+            true
+          ],
+          "after_packet_call": [
+            0,
+            false
+          ]
+        }
+      ],
+      "client_1s_boundary": [
+        {
+          "age": 0.999,
+          "clients": 1,
+          "active": true
+        },
+        {
+          "age": 1.0,
+          "clients": 0,
+          "active": false
+        },
+        {
+          "age": 1.001,
+          "clients": 0,
+          "active": false
+        }
+      ],
+      "lane_socket_timeout_and_invalid_data": [
+        {
+          "t": 0.0,
+          "lane_online": false,
+          "left_lane": 0,
+          "right_lane": 0
+        },
+        {
+          "t": 0.0,
+          "lane_online": true,
+          "left_lane": 1,
+          "right_lane": 2
+        },
+        {
+          "t": 2.999,
+          "lane_online": true,
+          "left_lane": 1,
+          "right_lane": 2
+        },
+        {
+          "t": 5.998,
+          "lane_online": true,
+          "left_lane": 1,
+          "right_lane": 2
+        },
+        {
+          "t": 8.998,
+          "lane_online": false,
+          "left_lane": 0,
+          "right_lane": 0
+        }
+      ],
+      "lane_fake_sends": [
+        [
+          "{}",
+          [
+            "192.0.2.10",
+            4213
+          ]
+        ]
+      ],
+      "lane_note": "fake socket event timing; actual handler sets 3s recv timeout, not a valid-frame age check",
+      "side_bitmap_cases": 8192,
+      "side_trace_sha256": "534fe992d8e01c7fb7621d4fc39f6b028e261ca5befb182c7d8c458983ff06f9",
+      "source_hashes": {
+        "selfdrive/carrot/amap_navi.py": "17d9283200a4219f962985fe3ed8540bde97b4a84385cab1d381e004cb361029",
+        "selfdrive/controls/lib/desire_helper.py": "b8537945b73f63e47234412a1ccdfb5ba71c908d3b4bae70ef315c8b34674a98"
+      }
+    }
+  },
+  "uid": 65534,
+  "tool_sha256": "b6d4eb761c9faa1e510026b7f61faca5ed5150b45775617f1e3a6e53200bf716"
+}

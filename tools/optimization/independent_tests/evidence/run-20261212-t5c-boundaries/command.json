@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "unshare",
+    "--mount",
+    "--net",
+    "--pid",
+    "--fork",
+    "python3",
+    "/var/tmp/q8b-t5-independent-qxm89bd1/root/work/source/tools/optimization/independent_tests/probe_timeouts.py",
+    "--namespace",
+    "/var/tmp/q8b-t5-independent-qxm89bd1/root"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"equal\": true, \"side_cases_per_side\": 8192, \"uid\": 65534}\n",
+  "stderr": ""
+}

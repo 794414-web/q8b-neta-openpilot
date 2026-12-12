@@ -1,0 +1,277 @@
+{
+  "captured_at_utc": "2026-12-12T10:53:16.570682+00:00",
+  "scope": "t1 requirements artifacts, static identities and preserved user files only",
+  "production_logic_changed": false,
+  "new_installer_executed": false,
+  "manager_started": false,
+  "hardware_opened": false,
+  "passed": true,
+  "checks": [
+    {
+      "criterion": "head/main/optimization ref",
+      "status": "passed",
+      "evidence": "HEAD/main remain at baseline; only a new optimization branch was created"
+    },
+    {
+      "criterion": "original tracked diff unchanged",
+      "status": "passed",
+      "evidence": "All original tracked files unchanged; no stage/reset/clean operations"
+    },
+    {
+      "criterion": "all baseline tracked contents and link text retained",
+      "status": "passed",
+      "evidence": {
+        "tree_entries": 4035,
+        "drift": [],
+        "symlink_semantics": "Windows text placeholders retained; Linux actual links not claimed"
+      }
+    },
+    {
+      "criterion": "122 runtime assets retained",
+      "status": "passed",
+      "evidence": {
+        "count": 122,
+        "drift": [],
+        "all_outside_tracked_payload": true
+      }
+    },
+    {
+      "criterion": "30 original untracked files retained",
+      "status": "passed",
+      "evidence": {
+        "count": 30,
+        "drift": [],
+        "unexpected_outside_scope": []
+      }
+    },
+    {
+      "criterion": "public remote refs and Release captured",
+      "status": "passed",
+      "evidence": "Unauthenticated HTTPS GET only; main/tag exact SHA, published prerelease metadata"
+    },
+    {
+      "criterion": "asset manifest and lower bounds consistent",
+      "status": "passed",
+      "evidence": "Fixed payload 745828214 B; model floor exceeds payload/10"
+    },
+    {
+      "criterion": "global_all_tracked_python",
+      "status": "passed",
+      "evidence": "Python-only structural proxy; full-language business metric remains unknown"
+    },
+    {
+      "criterion": "first_party_all_python",
+      "status": "passed",
+      "evidence": "Python-only structural proxy; full-language business metric remains unknown"
+    },
+    {
+      "criterion": "first_party_authored_business_candidate_python",
+      "status": "passed",
+      "evidence": "Python-only structural proxy; full-language business metric remains unknown"
+    },
+    {
+      "criterion": "target_all_python",
+      "status": "passed",
+      "evidence": "Python-only structural proxy; full-language business metric remains unknown"
+    },
+    {
+      "criterion": "metric raw inputs and source hash consistent",
+      "status": "passed",
+      "evidence": {
+        "parse_failures": []
+      }
+    },
+    {
+      "criterion": "compatibility literals frozen",
+      "status": "passed",
+      "evidence": "255 parameter definitions, 9 model directories, 15 ordinal/type fields, 86 service names"
+    },
+    {
+      "criterion": "existing failures preserved",
+      "status": "passed",
+      "evidence": "Windows source/full verifier expected-Linux-link failures recorded; Bash syntax only passed"
+    },
+    {
+      "criterion": "characterization limits explicit",
+      "status": "passed",
+      "evidence": "Executed synthetic excerpts, not imported modules or native runtime"
+    },
+    {
+      "criterion": "runtime metrics unknown",
+      "status": "passed",
+      "evidence": {
+        "rss": "unknown: no workload executed; Windows census only",
+        "pss": "unknown: no workload executed; Windows census only",
+        "peak_rss": "unknown: no workload executed; Windows census only",
+        "cpu_seconds": "unknown: no workload executed; Windows census only",
+        "cpu_percent": "unknown: no workload executed; Windows census only",
+        "threads": "unknown: no workload executed; Windows census only",
+        "throughput": "unknown: no workload executed; Windows census only",
+        "p95": "unknown: no workload executed; Windows census only",
+        "p99": "unknown: no workload executed; Windows census only",
+        "allocated_disk": "unknown: no workload executed; Windows census only",
+        "full_download_bytes": "unknown: no workload executed; Windows census only"
+      }
+    },
+    {
+      "criterion": "document local links resolve",
+      "status": "passed",
+      "evidence": []
+    },
+    {
+      "criterion": "all new Python syntax valid",
+      "status": "passed",
+      "evidence": []
+    },
+    {
+      "criterion": "all evidence/specification JSON valid",
+      "status": "passed",
+      "evidence": []
+    },
+    {
+      "criterion": "20/10 objectives and W5 unknown preserved",
+      "status": "passed",
+      "evidence": {
+        "business_effective_logic": 0.05,
+        "memory": 0.1,
+        "cpu": 0.1,
+        "disk": 0.1,
+        "download": 0.1
+      }
+    },
+    {
+      "criterion": "required requirements artifacts complete",
+      "status": "passed",
+      "evidence": [
+        "README.md",
+        "BASELINE.md",
+        "CONTRACT.md",
+        "BENCHMARK.md",
+        "DIAGNOSIS.md",
+        "IMPLEMENTATION_PLAN.md"
+      ]
+    }
+  ],
+  "new_file_manifest": [
+    {
+      "path": "docs/optimization/BASELINE.md",
+      "bytes": 9464,
+      "sha256": "c37384631b58aed03ad04abdfb379951488ef218c9cbf7f0d0df424b22de788a"
+    },
+    {
+      "path": "docs/optimization/BENCHMARK.md",
+      "bytes": 12221,
+      "sha256": "2b6bd2636c417f6e74aa277075a406b8746dea2275a4dc8ccce9c5e8e369ea89"
+    },
+    {
+      "path": "docs/optimization/characterize_excerpts.py",
+      "bytes": 5791,
+      "sha256": "a5c393f4fe043396b4e8bd6c32c048015d3d2929b7837732517b1c819b47adb8"
+    },
+    {
+      "path": "docs/optimization/collect_baseline.py",
+      "bytes": 14366,
+      "sha256": "6dfc7b57f74626c51ae2ab79311ae8517ea8907a45c12c4ff9d435e022c7e96f"
+    },
+    {
+      "path": "docs/optimization/CONTRACT.md",
+      "bytes": 13202,
+      "sha256": "ca9eceb0fd0c2662a3310c5ba3d1c2445d2b139e53b8b80bf226b7558f5e8221"
+    },
+    {
+      "path": "docs/optimization/DIAGNOSIS.md",
+      "bytes": 16223,
+      "sha256": "bdc6837c3eb2da56d284f6508a674e6eed8904a0aa6e28099ba4d0396e5b7936"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/assets.json",
+      "bytes": 52947,
+      "sha256": "5b39984fecab66ed3f2b1ffe7d357b5fe4e6633911ebee1a89afe636b36876a4"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/compatibility-surfaces.json",
+      "bytes": 75056,
+      "sha256": "3585c8099936cbc252dab26e87101733c2482ce6af9e349a58a9d5a6a13c0d7b"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/contract-witnesses.json",
+      "bytes": 5837,
+      "sha256": "be41b2a0945bc8bb575d055cc8b901245087dcf62208ad68b552e097653ddb12"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/duplicate-condition-candidates.json",
+      "bytes": 2176216,
+      "sha256": "f9542daff5c45296c322a6f9be3678e98d85dca1915f77cc81f02149e4638bb3"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/existing-checks.json",
+      "bytes": 12606,
+      "sha256": "4c4da55c4f8b97c90b65b71f915a41f05908757e03c16cbc624af6e37a0ff10e"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/git-tree.json",
+      "bytes": 1121869,
+      "sha256": "230b3a8bf5caacd700b193917fa5f27987c7e9553adf6da2d5f2efc0d05dad34"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/remote-public.json",
+      "bytes": 4069,
+      "sha256": "bf81825218bc96c07f02981187e0ad4924bf13cb54d0d763541172c5db4d54e1"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/source-metrics.json",
+      "bytes": 3081685,
+      "sha256": "1d3aa08dc9b364d328884a21cca34cdf3c4d70c61039cec88b6eb32c049b4840"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/starting-tracked.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/summary.json",
+      "bytes": 399394,
+      "sha256": "b3c8dedc09b093dee6aa250ed0679648b2b1d31fddd78aa7ceab54e9b6f21fea"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/untracked-preserved.json",
+      "bytes": 6182,
+      "sha256": "7cf855855f87afabe1579e1d4ae9427ce64fde862736a8a785f9ddf61bf79586"
+    },
+    {
+      "path": "docs/optimization/freeze_surfaces.py",
+      "bytes": 2526,
+      "sha256": "a7b4130b5b8c8a6358f36c6b31928600d00c77894f0f472e85188c64cb8d8319"
+    },
+    {
+      "path": "docs/optimization/IMPLEMENTATION_PLAN.md",
+      "bytes": 11996,
+      "sha256": "425312e214b2867e76f4099185a553d5c128b06e9c80fc16b31323c3a2c54c46"
+    },
+    {
+      "path": "docs/optimization/read_public_metadata.py",
+      "bytes": 1919,
+      "sha256": "a608eaadab3c033944c65b7ebfa01d68d273c954bbfaeca59126c1b1e5ee0bc2"
+    },
+    {
+      "path": "docs/optimization/README.md",
+      "bytes": 2773,
+      "sha256": "6c35033fd19beb9d1d262e971ff3444eeb5540d5ee3e11ac79a7c2dfa2adc293"
+    },
+    {
+      "path": "docs/optimization/run_existing_checks.py",
+      "bytes": 1670,
+      "sha256": "e63812eb63352478cfbd0bf0c5d6dd6e5f63bf8c38f67ba14ab20e66fd690159"
+    },
+    {
+      "path": "docs/optimization/validate_t1.py",
+      "bytes": 9459,
+      "sha256": "6dd308d489b04263bfc1f59b5d5534c55ab32273ce4de3ea7a6deac317db967b"
+    },
+    {
+      "path": "docs/optimization/workloads.json",
+      "bytes": 5521,
+      "sha256": "d6e5187914a9c22f24b520a56681ba2a6cde741a8837714277d3dfc074e4bca4"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "strictness": "balanced",
+  "hasDiff": true,
+  "dimensions": {
+    "pr": {"status":"unassessed","reason":"整仓最终候选含集成交付工具，已有独立review只覆盖t2/t3/t4/t11及直接消费者；integration不自批自身改动"},
+    "architecture": {"status":"unassessed","reason":"已有有限依赖边界图，未完成整仓逐模块职责/导入/循环与所有权核对"},
+    "debt": {"status":"unassessed","reason":"局部稳定D01-D05账本可追踪，整仓维护义务/变化传播inventory未完整评估"},
+    "test": {"status":"unassessed","reason":"有有限真实断言/负对照与回归；完整继承安全、native/GPU/aarch64/W5和全仓测试inventory未完成"}
+  }
+}

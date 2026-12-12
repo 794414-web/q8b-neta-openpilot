@@ -1,0 +1,91 @@
+{
+  "captured_at_utc": "2026-12-12T10:35:49.125480+00:00",
+  "credential_used": false,
+  "requests": [
+    {
+      "url": "https://api.github.com/repos/794414-web/q8b-neta-openpilot/git/ref/heads/main",
+      "method": "GET",
+      "http_status": 200,
+      "etag": "W/\"bad5e348c1eb4011ee231dc6d2b74e68a1e46bce84f2ea4d53706eed72d7d602\"",
+      "data": {
+        "ref": "refs/heads/main",
+        "object": {
+          "sha": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+          "type": "commit",
+          "url": "https://api.github.com/repos/794414-web/q8b-neta-openpilot/git/commits/339dc5db481594ba7e08dede8b62255c0f727ffc"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "url": "https://api.github.com/repos/794414-web/q8b-neta-openpilot/git/ref/tags/q8b-snapshot-20261211",
+      "method": "GET",
+      "http_status": 200,
+      "etag": "W/\"7399dd1fa0b352599e8ed9ec284079bf009533b36a6569aa8a38a43055f45fe2\"",
+      "data": {
+        "ref": "refs/tags/q8b-snapshot-20261211",
+        "object": {
+          "sha": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+          "type": "commit",
+          "url": "https://api.github.com/repos/794414-web/q8b-neta-openpilot/git/commits/339dc5db481594ba7e08dede8b62255c0f727ffc"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "url": "https://api.github.com/repos/794414-web/q8b-neta-openpilot/releases/tags/q8b-snapshot-20261211",
+      "method": "GET",
+      "http_status": 200,
+      "etag": "W/\"b1d34d68c07742423b40632550a6d53513d84b1881f84308a5cb711e13448fe9\"",
+      "data": {
+        "id": 478476688,
+        "html_url": "https://github.com/794414-web/q8b-neta-openpilot/releases/tag/q8b-snapshot-20261211",
+        "tag_name": "q8b-snapshot-20261211",
+        "target_commitish": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+        "draft": false,
+        "prerelease": true,
+        "published_at": "2026-12-11T16:13:21Z",
+        "updated_at": "2026-12-11T16:48:35Z",
+        "assets": [
+          {
+            "id": 866289999,
+            "name": "DISTRIBUTION_VERIFICATION.json",
+            "size": 2769,
+            "digest": "sha256:fa896789921e8850eaaada832a9baf21b0bacebae2450d5b16fac3fd9f46a45c",
+            "browser_download_url": "https://github.com/794414-web/q8b-neta-openpilot/releases/download/q8b-snapshot-20261211/DISTRIBUTION_VERIFICATION.json",
+            "created_at": "2026-12-11T16:48:33Z",
+            "updated_at": "2026-12-11T16:48:33Z"
+          },
+          {
+            "id": 866217191,
+            "name": "q8b-openpilot-20261211-aarch64.tar.gz",
+            "size": 385703083,
+            "digest": "sha256:9be7258ea6527ee01eccde86ff1022ef73c2515b2eba27491fcf98096b930410",
+            "browser_download_url": "https://github.com/794414-web/q8b-neta-openpilot/releases/download/q8b-snapshot-20261211/q8b-openpilot-20261211-aarch64.tar.gz",
+            "created_at": "2026-12-11T16:29:30Z",
+            "updated_at": "2026-12-11T16:43:43Z"
+          },
+          {
+            "id": 866154707,
+            "name": "q8b-runtime-assets-20261211.tar.gz",
+            "size": 325586159,
+            "digest": "sha256:0e8d253b936b66c86bfc722271d4086d5ba369232c36da9f2bfc121c8b1ec89b",
+            "browser_download_url": "https://github.com/794414-web/q8b-neta-openpilot/releases/download/q8b-snapshot-20261211/q8b-runtime-assets-20261211.tar.gz",
+            "created_at": "2026-12-11T16:13:23Z",
+            "updated_at": "2026-12-11T16:17:30Z"
+          },
+          {
+            "id": 866272308,
+            "name": "SHA256SUMS",
+            "size": 205,
+            "digest": "sha256:c953a2003b66c1cd3262119c8e1621df3412ed3b386907019430310c60e723d2",
+            "browser_download_url": "https://github.com/794414-web/q8b-neta-openpilot/releases/download/q8b-snapshot-20261211/SHA256SUMS",
+            "created_at": "2026-12-11T16:43:48Z",
+            "updated_at": "2026-12-11T16:43:48Z"
+          }
+        ]
+      },
+      "status": "passed"
+    }
+  ]
+}

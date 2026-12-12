@@ -1,0 +1,182 @@
+[
+  {
+    "path": "opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so.new",
+    "bytes": 313496,
+    "sha256": "8cbca952d8ab21319a814f845d37247ca52185b7d4c45c261e6ab04e129078d4",
+    "listed_asset": true
+  },
+  {
+    "path": "opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so.old-0320",
+    "bytes": 180512,
+    "sha256": "a984d5c4733c48f9b273b399a68c225189a3bf5fa7b676a9fa951e8915b68f4a",
+    "listed_asset": true
+  },
+  {
+    "path": "opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so.precheck",
+    "bytes": 313496,
+    "sha256": "8cbca952d8ab21319a814f845d37247ca52185b7d4c45c261e6ab04e129078d4",
+    "listed_asset": true
+  },
+  {
+    "path": "opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so.rebuild",
+    "bytes": 180512,
+    "sha256": "74dfa68587f87e446e41bddbf4d1fa4131c96d6e078bdc2920d29243f1624562",
+    "listed_asset": true
+  },
+  {
+    "path": "panda/tests/hitl/known_bootstub/bootstub.panda_h7.bin",
+    "bytes": 16824,
+    "sha256": "f57c6ec0445f7f6628b4b52e2a7136049b480b1df58444df681743e0b32ebf3e",
+    "listed_asset": true
+  },
+  {
+    "path": "panda/tests/hitl/known_bootstub/bootstub_f4_first_dos_production.panda.bin",
+    "bytes": 14220,
+    "sha256": "ada0bd4ff55f1d69e34a76899210e3d0ebd19355dfc1519673646467acc3263a",
+    "listed_asset": true
+  },
+  {
+    "path": "panda/tests/hitl/known_bootstub/bootstub_f4_only_bcd.panda.bin",
+    "bytes": 14208,
+    "sha256": "3c7b172e73932599a2906c5e93c89b0eb1fa90a6038e3d3ea90979bb7a4d2f96",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/modeld/models/1-dtr/driving_policy_metadata.pkl",
+    "bytes": 401,
+    "sha256": "a06d2431e0534df80266493f590bdba283d75dacc4ec1e25513eaca3b6108dc8",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/modeld/models/1-dtr/driving_policy_tinygrad.pkl",
+    "bytes": 16286037,
+    "sha256": "f86244f76012f09736b8c249dcab2c6bf466174313cc3f74536d64c40fd5d402",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/modeld/models/1-dtr/driving_vision_metadata.pkl",
+    "bytes": 511,
+    "sha256": "4ac79339651fe5d1e1cfe4c9ff51402d87ab37746bfad41cc3f714cef4d845e4",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/modeld/models/1-dtr/driving_vision_tinygrad.pkl",
+    "bytes": 59057292,
+    "sha256": "eb52dc537fda915d8be2205c2cbc5435ef923d43c7ef37f2a25b3b27b410068c",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/modeld/models/dmonitoring_model.onnx",
+    "bytes": 6954368,
+    "sha256": "3446bf8b22e50e47669a25bf32460ae8baf8547037f346753e19ecbfcf6d4e59",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/modeld/models/driving_policy.onnx",
+    "bytes": 14060847,
+    "sha256": "78477124cbf3ffe30fa951ebada8410b43c4242c6054584d656f1d329b067e15",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/modeld/models/driving_vision.onnx",
+    "bytes": 46877473,
+    "sha256": "ee29ee5bce84d1ce23e9ff381280de9b4e4d96d2934cd751740354884e112c66",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/pandad/tests/bootstub.panda.bin",
+    "bytes": 15732,
+    "sha256": "6c3cb55c62f5d74b0a4e6e4517b5db029fb723fddeba05ad4b085c30f82d5e56",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/pandad/tests/bootstub.panda_h7.bin",
+    "bytes": 17000,
+    "sha256": "2349bae16c43e60773d763ffb342b584c9114f79123191f704a488aa5118307c",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/pandad/tests/bootstub.panda_h7_spiv0.bin",
+    "bytes": 16860,
+    "sha256": "bc770fb366f072072f6c89d3117b9e0c51695130084c4e9e529c0358d794eda8",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/ui/qt/spinner_larch64",
+    "bytes": 3821728,
+    "sha256": "81d7073d16e8ddc40d4d81fc88f8fc11c434df241593b455e2787935371383e4",
+    "listed_asset": true
+  },
+  {
+    "path": "selfdrive/ui/qt/text_larch64",
+    "bytes": 3787480,
+    "sha256": "61f539845ebfc9568c8d28867f1e5642e882f52ead8862c9b2224b7139f4a552",
+    "listed_asset": true
+  },
+  {
+    "path": "system/hardware/tici/updater",
+    "bytes": 10448792,
+    "sha256": "eba5f44e6a763e1f74d1c718993218adcc72cba4caafe99b595fa701151a4c54",
+    "listed_asset": true
+  },
+  {
+    "path": "system/sensord/ch347t",
+    "bytes": 2728704,
+    "sha256": "40b7ebd8d2c65c321bd96ae53beaa3839354584d72eabbd6790759dcce61c4be",
+    "listed_asset": true
+  },
+  {
+    "path": "system/sensord/sensord_jy62",
+    "bytes": 3254328,
+    "sha256": "59440a4aef06a92d54cebcb427df99810f4432eb3d4e6631940456d37bae4dbc",
+    "listed_asset": true
+  },
+  {
+    "path": "third_party/acados/larch64/t_renderer",
+    "bytes": 17915048,
+    "sha256": "4660fe00e03e29d90459ac2fd46a6e10982577d0ba558b9f05e5712df66814b4",
+    "listed_asset": true
+  },
+  {
+    "path": "third_party/acados/x86_64/t_renderer",
+    "bytes": 17503920,
+    "sha256": "7a360d4b53826b91ada3358156d44a14d497bdd8ace88707fd4b386ed6d194c7",
+    "listed_asset": true
+  },
+  {
+    "path": "third_party/maplibre-native-qt/larch64/lib/libQMapLibre.so.3.0.0",
+    "bytes": 10205096,
+    "sha256": "53ebf0802c8f5e581e7d99d743ea91271db531bfcdbddcf863760789f2962577",
+    "listed_asset": true
+  },
+  {
+    "path": "third_party/maplibre-native-qt/x86_64/lib/libQMapLibre.so.3.0.0",
+    "bytes": 11000296,
+    "sha256": "b718e4ea770105893dc41f64be36f806586a9471e2bb9d18d5ad97e906434548",
+    "listed_asset": true
+  },
+  {
+    "path": "third_party/qt5/larch64/bin/lrelease",
+    "bytes": 546824,
+    "sha256": "56ddfc4ead01eaf43cba41e2095ec4f52309c53a60ba9e351d8dbd900151228f",
+    "listed_asset": true
+  },
+  {
+    "path": "third_party/qt5/larch64/bin/lupdate",
+    "bytes": 1095744,
+    "sha256": "7af679aa708031f6d19baabbd48e92d23462c6ff287caccdcb5c6324168d985d",
+    "listed_asset": true
+  },
+  {
+    "path": "tools/camerastream/best.onnx",
+    "bytes": 12182534,
+    "sha256": "ac8d7a208e8889e62cb187fa2ba931db0396eeae085dcb53db54e74ac06ec906",
+    "listed_asset": true
+  },
+  {
+    "path": "tools/webcam/camerad",
+    "bytes": 5801048,
+    "sha256": "cf44caccc03982051e0b20cf45e3de966cd2cc4dc21e31a1112f1e6b7ba25278",
+    "listed_asset": true
+  }
+]

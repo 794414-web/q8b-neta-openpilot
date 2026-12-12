@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "bash",
+    "-n",
+    "setup_python.sh"
+  ],
+  "cwd": "/work/source",
+  "exit_code": 0,
+  "started_ns": 1797075682665808361,
+  "duration_seconds": 0.001825904,
+  "stdout": "",
+  "stderr": ""
+}

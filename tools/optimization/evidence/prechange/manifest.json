@@ -1,0 +1,6 @@
+{
+  "result": "tools\\optimization\\evidence\\prechange-results.json",
+  "result_sha256": "66a48ec04cb18e5f4f72e3877845c7b3a7f21592ce129b537a89c9313c9c6461",
+  "input_sha256": "d47abc4b5659a50f90879bc30773dac9d9bed354e1c98d76aedd84d9ef31153c",
+  "prechange": true
+}

@@ -1,5 +1,15 @@
 # 已知问题与验证范围
 
+## 2026-12-12 候选状态补记
+
+原发布的历史记录保留在下文；优化候选的当前结论见[交付说明](<docs/optimization/INTEGRATION.md>)及[稳定残余清单](<docs/optimization/RESIDUAL_ITEMS.json>)。
+模型四路径handoff的D02已用真实AST消费者/基线负对照关闭，真实native/GPU推理与质量仍unknown。
+原SCons调用/coverage入口问题已在离线隔离构建中修复，基线原C同flags与候选新库SHA一致；没有改`putui`、安全策略或原test_neta。
+原完整测试的导入失败、七显式方法6fail/1pass、193/授权/限幅返回冲突均保留，13项现状测试通过不表示安全认证。
+V-T3-001空Groups采集失败已由t11修复并经t12独立复审；t5原exit1与失败repair记录未重写。
+全局20倍/10倍、W5、fresh aarch64安装、冷下载和车辆验收未完成；D01/D03/D04/D05、无界FIFO和非法首包生命周期等残余保持开放。
+平台200路径审计上限、t5/t6/t8历史全局stale、t1/t10原生内容身份缺口和t10旧合同快照exit1独立保留，不声称平台Delivery gate全部通过。
+
 适用版本：[`q8b-snapshot-20261211`](https://github.com/794414-web/q8b-neta-openpilot/releases/tag/q8b-snapshot-20261211)，2026-12-11（Asia/Shanghai）。本清单基于发布副本的实际源码、设备只读环境/库存清单及既有设备观测；不表示本次重新完成了运行或车辆测试。
 
 **这次保留设备 `zuixin` 控车核心，未将工作区另一条本地修复线合入。** 问题披露不等于修复或可接受风险的证明。发布文件完整、进程存在、退出码 0 或发送 CAN 成功，都不能单独代表车辆可控、安全或获得正确执行。

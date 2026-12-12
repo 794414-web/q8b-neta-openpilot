@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "unshare",
+    "--mount",
+    "--net",
+    "--pid",
+    "--fork",
+    "python3",
+    "/var/tmp/q8b-t11-original-w0mwoykf/root/work/source/tools/optimization/run_runtime_repair.py",
+    "--namespace",
+    "/var/tmp/q8b-t11-original-w0mwoykf/root"
+  ],
+  "cwd": "None",
+  "exit_code": 1,
+  "started_ns": 1797082696358636506,
+  "duration_seconds": 12.914512957,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/source/tools/optimization/run_runtime_repair.py\", line 326, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/work/source/tools/optimization/run_runtime_repair.py\", line 299, in main\n    return inside()\n           ^^^^^^^^\n  File \"/work/source/tools/optimization/run_runtime_repair.py\", line 275, in inside\n    raise RuntimeError(\"real-parser/worker regressions failed\")\nRuntimeError: real-parser/worker regressions failed\n"
+}
