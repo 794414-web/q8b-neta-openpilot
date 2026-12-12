@@ -39,6 +39,7 @@ def main():
     v = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(v)
     manifest = v.load(root / v.MANIFEST)
+    historical = {x["path"]: x for x in v.load(root / "release_support/files.json")["files"]}
     tracked = git(root, "ls-files", "-z").decode().split("\0")[:-1]
     changed = git(root, "diff", "--name-only", "HEAD", "-z").decode().split("\0")[:-1]
     if changed:
@@ -55,6 +56,38 @@ def main():
         meta, name = line.split(b"\t", 1)
         mode, kind, oid = meta.decode().split()
         index[name.decode()] = (mode, oid)
+    # Git is the source of truth for checkout permissions.  The historical
+    # release inventory contains 0664 for some regular files, but a Git
+    # checkout and a Linux archive must use only the tracked 0644/0755 bit.
+    # Check the complete set before writing either archive so a partial package
+    # can never be mistaken for a mode-correct candidate.
+    mode_errors = []
+    for item in manifest["files"]:
+        previous = historical.get(item["path"])
+        if item.get("asset"):
+            if previous is not None and item["mode"] != previous["mode"]:
+                mode_errors.append({"path": item["path"], "candidate_asset_mode": item["mode"],
+                                    "historical_asset_mode": previous["mode"]})
+            continue
+        git_mode, _ = index[item["path"]]
+        if item["type"] == "symlink":
+            expected_mode = 0o777
+            expected_original = None
+        else:
+            if git_mode not in ("100644", "100755"):
+                mode_errors.append({"path": item["path"], "git_mode": git_mode,
+                                    "reason": "regular source file has a non-regular Git entry"})
+                continue
+            expected_mode = 0o755 if git_mode == "100755" else 0o644
+            old_mode = previous["mode"] if previous is not None and previous["type"] == "file" else None
+            expected_original = old_mode if old_mode is not None and old_mode != expected_mode else None
+        if item["mode"] != expected_mode or item.get("observed_original_mode") != expected_original:
+            mode_errors.append({"path": item["path"], "manifest_mode": item["mode"],
+                                "git_mode": git_mode, "expected_mode": expected_mode,
+                                "observed_original_mode": item.get("observed_original_mode"),
+                                "expected_original_mode": expected_original})
+    if mode_errors:
+        raise RuntimeError("candidate manifest mode mismatch: " + json.dumps(mode_errors, ensure_ascii=False))
     inputs = v.preservation(root)
     files = [x for x in manifest["files"] if x.get("distribution", True)]
     raw_manifest = (root / v.MANIFEST).read_bytes()

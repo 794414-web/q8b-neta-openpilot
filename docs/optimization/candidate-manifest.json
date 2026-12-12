@@ -1,9 +1,9 @@
 {
-  "schema": "q8b-candidate-manifest-v1",
+  "schema": "q8b-candidate-manifest-v2",
   "baseline_commit": "339dc5db481594ba7e08dede8b62255c0f727ffc",
   "candidate_head": "externally-bound-after-stable-commit",
   "self_excluded": true,
-  "scope": "candidate working tree excluding .git, __pycache__, *.pyc and this manifest; historical 122 asset paths retain their asset flag; no historical release manifest mutation",
+  "scope": "candidate working tree excluding .git, __pycache__, *.pyc and this manifest; historical 122 asset paths retain their asset mode; tracked regular source modes are canonical Git checkout modes (0644/0755), with observed_original_mode retained where historical release inventory recorded a different device mode; Git symlink entries retain link text/mode; no historical release manifest mutation",
   "files": [
     {
       "path": ".clang-tidy",
@@ -256,10 +256,11 @@
     {
       "path": "build.json",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 268,
       "sha256": "bcb96c068d7369865ed1557d80cfebdfa908ae06c0e0904e0f555bdff410a923",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/README.md",
@@ -305,66 +306,74 @@
     {
       "path": "cereal/gen/cpp/car.capnp.c++",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 489353,
       "sha256": "9f4afa425dd48c364ce707a647c161e9d3f7127bec419fcbeda8091d0ccb31de",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/gen/cpp/car.capnp.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 530622,
       "sha256": "a15e432a7932b5069f64829a2df20a0198563d136845cf6dee23825e65dd1269",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/gen/cpp/custom.capnp.c++",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 65512,
       "sha256": "80bfd571be6d6dca9735a7c808a72b64f9cd93f5281bd3ba60e029e4c9caf332",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/gen/cpp/custom.capnp.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 90272,
       "sha256": "9615fa81bbef73d18c91bff79fb85041914c1981258a017524d3a02deccbab40",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/gen/cpp/legacy.capnp.c++",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 307090,
       "sha256": "6176f8413bf628542616c602b4aa9d61c81def50e4fce52f6e4cead0a1ade232",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/gen/cpp/legacy.capnp.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 471537,
       "sha256": "87681c2f36b59546e271418752ad615a1656b8b61793108e44cd89dfc7b879aa",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/gen/cpp/log.capnp.c++",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1583765,
       "sha256": "39293bedfc9e451b73dae8c4cefeaa9b8415be2dbf3f99d3485c766bdac81b37",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/gen/cpp/log.capnp.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2629604,
       "sha256": "c599415a96aeab395c05c10cfeb599d5b59639730b387389be79b37f5be69729",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/include/c++.capnp",
@@ -497,10 +506,11 @@
     {
       "path": "cereal/services.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5009,
       "sha256": "4e9831436032e6e681ec1c7a8e79598afb0895f1b4208d0b9b28c72f2309dce6",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "cereal/services.py",
@@ -697,10 +707,11 @@
     {
       "path": "common/numpy_fast.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 219,
       "sha256": "e82d34efc88c430ee6317d756404112a74b0c34c26168148d252162a73f362d1",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "common/params.cc",
@@ -737,10 +748,11 @@
     {
       "path": "common/params_pyx.cpp",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1021997,
       "sha256": "1bda379a833382fc5bb8dcd720b4b0ce250044c0788f0e13a38ab2a076be5566",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "common/params_pyx.pyx",
@@ -1121,10 +1133,11 @@
     {
       "path": "common/transformations/transformations.cpp",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 693125,
       "sha256": "ee87d36cd636dc15300f81b9f3b34a0bfe2b70e550a16db6e826041c2702257b",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "common/transformations/transformations.pxd",
@@ -1476,16 +1489,16 @@
       "path": "docs/optimization/INTEGRATION.md",
       "type": "file",
       "mode": 420,
-      "size": 11254,
-      "sha256": "fbfbd9959eeb27ac235cb54ab8c86c850c7dbfcfc8a8d3e1fd80ec3ea7ed75e9",
+      "size": 11498,
+      "sha256": "69e632cf3ef1346301dc9f52165f03c28b115048d351f50ff89912ed63482487",
       "asset": false
     },
     {
       "path": "docs/optimization/INTEGRATION_TESTS.md",
       "type": "file",
       "mode": 420,
-      "size": 5357,
-      "sha256": "aaf9bec89250d776434201a2b7efe84faec571989ccac3f7546f9217facaf00c",
+      "size": 5790,
+      "sha256": "bc4db3abe6704a311e0ab9535e12f72cc45e425e9b25f4f19504ed66f6cee3d6",
       "asset": false
     },
     {
@@ -1756,8 +1769,8 @@
       "path": "docs/optimization/run_integration.py",
       "type": "file",
       "mode": 420,
-      "size": 21955,
-      "sha256": "7b6d3379bb9d8adeb3bd3c096a59da3adcade03ea44ea3b15c38fb700d999abf",
+      "size": 22716,
+      "sha256": "43928eae63c745281e8819884e1202539bd9867d921a9fe42ae11c52153d3587",
       "asset": false
     },
     {
@@ -2124,10 +2137,11 @@
     {
       "path": "msgq_repo/msgq/ipc_pyx.cpp",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 701175,
       "sha256": "e61704e5854b0d87c574c5d74876f392e36b44b426e0f87f295ece8b64f1ee4c",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "msgq_repo/msgq/ipc_pyx.pyx",
@@ -2332,10 +2346,11 @@
     {
       "path": "msgq_repo/msgq/visionipc/visionipc_pyx.cpp",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1685300,
       "sha256": "ea4c0049eceda2937b519d4eef1f66e1dec5fcfc9ce9b4cd9e5ff4910ea8fcc7",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "msgq_repo/msgq/visionipc/visionipc_pyx.pxd",
@@ -3461,18 +3476,20 @@
     {
       "path": "opendbc_repo/opendbc/car/neta/carcontroller.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 95013,
       "sha256": "daf78972813850584fe8414fb92c68e204801682d6b1eff4a03a1567efdd198d",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/car/neta/carstate.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 54885,
       "sha256": "45af4eea5f6ca02974681b426582f18326f08c3177eebcd788e94b273b449b99",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/car/neta/cksum_model.json",
@@ -3501,10 +3518,11 @@
     {
       "path": "opendbc_repo/opendbc/car/neta/neta_lcan.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4965,
       "sha256": "7b1342be551ec4ff2eb7cb1af71a2ba5f52b6e08c56ab26bebe636cd56c55873",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/car/neta/nezha_cksum.py",
@@ -3517,18 +3535,20 @@
     {
       "path": "opendbc_repo/opendbc/car/neta/patch_fix17_20261129_040024_neta_lcan.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 16273,
       "sha256": "08acdf541044fc8d7e00246e2f19f0be7fd519b6750c6b4422ffcd205ac42bd5",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/car/neta/patch_fix17unclamp_20261129_040108_neta_lcan.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 16306,
       "sha256": "b8c20e14c341291307de54c3e877717cecd6c432d4809d67c44ff7a4949eeecd",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/car/neta/radar_interface.py",
@@ -5245,10 +5265,11 @@
     {
       "path": "opendbc_repo/opendbc/dbc/acura_ilx_2016_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 13885,
       "sha256": "a4af53d9a2a348b5397b56e28e8d001187939bbc8506d5e8b008649edc305b0e",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/acura_ilx_2016_nidec.dbc",
@@ -5261,18 +5282,20 @@
     {
       "path": "opendbc_repo/opendbc/dbc/acura_rdx_2018_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 13638,
       "sha256": "32fbdf2ad027d9dfad67c7a958a8d56169916c77d57a2ed87243832cfacbdebf",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/acura_rdx_2020_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 21541,
       "sha256": "509fc1db942087b8a3817a21a3329084a601ff05716175859f1180e57b2093df",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/ars513_radar.dbc",
@@ -5325,10 +5348,11 @@
     {
       "path": "opendbc_repo/opendbc/dbc/chrysler_pacifica_2017_hybrid_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 16619,
       "sha256": "a3c0f44bee1df467acdff9d9869c9ca083c4f9888b8e46525988337c4bd9d486",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/chrysler_pacifica_2017_hybrid_private_fusion.dbc",
@@ -5341,18 +5365,20 @@
     {
       "path": "opendbc_repo/opendbc/dbc/chrysler_ram_dt_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 11052,
       "sha256": "66feb4d897943ee4133cc3c6189b0d86149508d08092249a7b7f7cee88290137",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/chrysler_ram_hd_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 9302,
       "sha256": "71b472025f594e536360e48d62e48f685f15dc96275680a3e39488cb6e0a90c4",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/comma_body.dbc",
@@ -5437,18 +5463,20 @@
     {
       "path": "opendbc_repo/opendbc/dbc/generator/chrysler/_stellantis_common_ram_dt_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 8570,
       "sha256": "45f1c5f3d0d15b1da6b0e17405e571ba43d08bf5d1ef4280692dd201cb12a673",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/generator/chrysler/_stellantis_common_ram_hd_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 8573,
       "sha256": "cbef0486e51691042903f7074e7c62e8e1733088cbef5d41e66982addb66981d",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/generator/chrysler/chrysler_pacifica_2017_hybrid.dbc",
@@ -5749,10 +5777,11 @@
     {
       "path": "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_kia_mando_corner_radar.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 18476,
       "sha256": "70413986ef286e679297d4bbd752f22434a988ac615c01e785879577b53b0d19",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_kia_mando_corner_radar.py",
@@ -5765,10 +5794,11 @@
     {
       "path": "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_kia_mando_front_radar.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 16888,
       "sha256": "840c0200bbbdbb4e18bf4bd568eaee30df07c32d2ef2f5a7caaccddac49a8c09",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_kia_mando_front_radar.py",
@@ -5821,10 +5851,11 @@
     {
       "path": "opendbc_repo/opendbc/dbc/generator/rivian/rivian_mando_front_radar.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 13784,
       "sha256": "939bee1f7f858503a59eac6dd83aa484bf0285f371c98c68105fd9f03d262e80",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/generator/rivian/rivian_mando_front_radar.py",
@@ -5909,10 +5940,11 @@
     {
       "path": "opendbc_repo/opendbc/dbc/generator/tesla/tesla_radar_bosch.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 77172,
       "sha256": "982bbc332641263520bb1da6d2d4f1f16b3ed5cc6a9e27d724af44c3dd7e4b16",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/generator/tesla/tesla_radar_bosch.py",
@@ -5925,10 +5957,11 @@
     {
       "path": "opendbc_repo/opendbc/dbc/generator/tesla/tesla_radar_continental.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 72145,
       "sha256": "fa5194764b0ae430a310ff455b8389d69bbb74d411a307f49fa33ad4e8218d59",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/generator/tesla/tesla_radar_continental.py",
@@ -6045,10 +6078,11 @@
     {
       "path": "opendbc_repo/opendbc/dbc/gm_global_a_powertrain_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 14780,
       "sha256": "75965c246e41188f416f2740c9967ae41f9ef7257a67e2c67e889e586d4cec49",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/gm_global_a_powertrain_volt.dbc",
@@ -6061,122 +6095,137 @@
     {
       "path": "opendbc_repo/opendbc/dbc/honda_accord_2018_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 22668,
       "sha256": "18babaf89060d916d65c8aa034563b5958ef8367b43cf6bee56e4f9db5d06c9c",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_civic_ex_2022_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 22176,
       "sha256": "1170c67d8258afacee3b2f211013741cd820dac7a94de2e82b806d9a77ddd19d",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_civic_hatchback_ex_2017_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 22052,
       "sha256": "8664a194ad5c0438dd5f294d6992daa8919419ac8c3de0c9363ec122ca431361",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_civic_touring_2016_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 15973,
       "sha256": "1c2c7759fade9892e6cc6a9b346d21c5b95f9e5db10427822e8fa54c50072ce8",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_clarity_hybrid_2018_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 16633,
       "sha256": "1bd72678d6276324b962fe72b239d1ed5c9c7731725d77d713deef846800067a",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_crv_ex_2017_body_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 465,
       "sha256": "09c0f530cf918df19b858d8cd862cf2c65f09d3252ddc0ec790acb1d10aaec0b",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_crv_ex_2017_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 22189,
       "sha256": "21123ed10db3d766dcf7221bf4e36cdf5a01401f16bc1c5455ad84dcd603478f",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_crv_executive_2016_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 13593,
       "sha256": "492871c324b781dd3ad6c3162b77bd719c127322e855b54edf4aa58870fdbc40",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_crv_touring_2016_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 13777,
       "sha256": "8606350618fe7b8bf8ff24c41696f1c89b59c709206d0a800f42fc20c5069699",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_fit_ex_2018_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 14182,
       "sha256": "0839f6a6d585787e6c133ea8be151b8063acf1068b57386ab8df7c55a39ffa16",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_fit_hybrid_2018_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 14723,
       "sha256": "9870c5ca9679e529fdb765d3406c5e5d36cc4f1aeab21c44c340d40079664bd5",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_insight_ex_2019_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 21230,
       "sha256": "89eb54a7168bab3e9f70a692701d0253b0faa11eeb7934618e6bd97f66f87c89",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_odyssey_exl_2018_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 15463,
       "sha256": "1b3aff9771dfef51c8ad03c98bfb677d6ce4542724bfa8089e1496f224a507be",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_odyssey_extreme_edition_2018_china_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 14479,
       "sha256": "b7aa7c4c3387e2cf775cd21f41bb95138e56b00a856983e21fe68dfb179cd538",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/honda_pilot_2023_can_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 21733,
       "sha256": "c60efbeca4448495b616c97e967099b837392371ae9e091c2328176fe0544367",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/hongqi_hs5.dbc",
@@ -6205,18 +6254,20 @@
     {
       "path": "opendbc_repo/opendbc/dbc/hyundai_canfd_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 58481,
       "sha256": "54a025272806656b7157b9310102fa6209c45c21b3ec459116523439de49581a",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/hyundai_canfd_radar_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 44699,
       "sha256": "21bb4d0c16d4cc4a6f5218e9019d150aa36c70e9fe97acd75532116e7b529dab",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/hyundai_i30_2014.dbc",
@@ -6237,26 +6288,29 @@
     {
       "path": "opendbc_repo/opendbc/dbc/hyundai_kia_mando_corner_radar_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 18570,
       "sha256": "8f5e8788240b3f6a37dcf22987f76a78929fd9ea13dfe96a06f22a31a07fac6d",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/hyundai_kia_mando_front_radar_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 16981,
       "sha256": "aca5aa8bfe86957fd35255a8463ec4d542bf022bdf6d4c76072c6557d827d5db",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/hyundai_palisade_2023_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 45721,
       "sha256": "4cbc57bb6a677d37e02b2b30d2f5d8cb4bbc47d2dc83ae79da1e08b1ba8191c7",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/hyundai_santafe_2007.dbc",
@@ -6325,18 +6379,20 @@
     {
       "path": "opendbc_repo/opendbc/dbc/nissan_leaf_2018_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 8452,
       "sha256": "262048484b655c8138737329b7a9515148c847a5e4be60271efe1e0e54b97d40",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/nissan_x_trail_2017_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 8812,
       "sha256": "5ad2711736bbc3a28da2c1db13a6fd0b3d0563ad60086f3b32dfda48ae1360a7",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/nissan_xterra_2011.dbc",
@@ -6357,10 +6413,11 @@
     {
       "path": "opendbc_repo/opendbc/dbc/rivian_mando_front_radar_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 13872,
       "sha256": "fbb8888fd798d7538cbba28137b5a323be0b085de5a787512819337c1751d9e1",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/rivian_primary_actuator.dbc",
@@ -6373,42 +6430,47 @@
     {
       "path": "opendbc_repo/opendbc/dbc/subaru_forester_2017_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 9687,
       "sha256": "28c6e86353ca80c66a5cf7dc3c89a5f75b2137a92c16715903c2ce28495fe493",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/subaru_global_2017_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 15436,
       "sha256": "38e8ae90c5637554c66fdd0da538bc77131a3ca3d9fd4b50516e3aaa260b8032",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/subaru_global_2020_hybrid_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 13072,
       "sha256": "7d170ff4dd4b9344ef58d4b301f8d93c602ef41f8e284b6d7e36a376ae7d95c3",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/subaru_outback_2015_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 10254,
       "sha256": "46703fff83d99ffade420a53e52e4e308fb8a15bae9fa89d07e2b50c5b034257",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/subaru_outback_2019_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 10255,
       "sha256": "a2eb0dcec75d02090869f77ea774f93a06cf4dbfdd79e4ba80b25491aec6bb6a",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/tesla_can.dbc",
@@ -6445,18 +6507,20 @@
     {
       "path": "opendbc_repo/opendbc/dbc/tesla_radar_bosch_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 77253,
       "sha256": "3745257484dfc984c424e2c7a2751e8ae550e58bdf4f02a075171f16ecd15417",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/tesla_radar_continental_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 72232,
       "sha256": "569e44301357fd789f6ec20520e8f73274410df818bdbc618ca51208b524e8db",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/toyota_2017_ref_pt.dbc",
@@ -6485,18 +6549,20 @@
     {
       "path": "opendbc_repo/opendbc/dbc/toyota_new_mc_pt_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 30028,
       "sha256": "f6a40ebfb7eade348ecc1f1a018de373d2c57b36c5af45cba6dda9e50833bc18",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/toyota_nodsu_pt_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 34126,
       "sha256": "693c5fee1d0aa69a99a54e6ebeacaec6ca6350d441094ff10cbdfa89b2f7e02f",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/toyota_prius_2010_pt.dbc",
@@ -6517,18 +6583,20 @@
     {
       "path": "opendbc_repo/opendbc/dbc/toyota_secoc_pt_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 34159,
       "sha256": "c6dedfb0ac8aa2d2af9b3c84c2c97adaf14a05c1b2d1e15e7fcff99e2a64e609",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/toyota_tnga_k_pt_generated.dbc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 29998,
       "sha256": "5599d9e9e5acdfa273d2a3bb479d1728a86163e7e6a79b6aff81c7072f073689",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "opendbc_repo/opendbc/dbc/toyota_tss2_adas.dbc",
@@ -8459,18 +8527,20 @@
     {
       "path": "panda/board/obj/cert.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1730,
       "sha256": "baa137cc7dd5705fa3dd9234d69fe9a737d5168ef07b6ebad5391236bad7cba4",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "panda/board/obj/gitversion.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 89,
       "sha256": "2e2ed86cc9457d920d630574c2c542642184b1f26f08fe69788579cf73cc6aee",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "panda/board/obj/panda.bin",
@@ -8523,10 +8593,11 @@
     {
       "path": "panda/board/obj/version",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 17,
       "sha256": "c2ed5d0096fb730c49b1ad2060d2910367ed11cc1635ec9105c33742ae4675d8",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "panda/board/power_saving.h",
@@ -10220,10 +10291,11 @@
     {
       "path": "rednose_repo/rednose/helpers/ekf_sym_pyx.cpp",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1413828,
       "sha256": "1e8baf96b54b33accf9c11b74500af0ec8cf701896d78aad24956e63bc6acbd3",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "rednose_repo/rednose/helpers/ekf_sym_pyx.pyx",
@@ -10413,8 +10485,8 @@
       "path": "release_support/build_optimization_release.py",
       "type": "file",
       "mode": 420,
-      "size": 6235,
-      "sha256": "fcad1fd5a3610dfa169f184750699601959b1441920e6ac14a1a3999a98dcc94",
+      "size": 8370,
+      "sha256": "47a7912ea6bb486fb91a3d3bd0c8ccdc9ba03fe3c7e9d8ce2b9bb4343613b381",
       "asset": false
     },
     {
@@ -10772,10 +10844,11 @@
     {
       "path": "selfdrive/assets/assets.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2946854,
       "sha256": "33e36f74e9fbfee704ccce7319231c3ab4946c3ceacdaeddf39d74a8b08bbff0",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/assets/assets.qrc",
@@ -13380,10 +13453,11 @@
     {
       "path": "selfdrive/assets/translations_assets.qrc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 795,
       "sha256": "9334157e81dd73110c4d92a5d6a3b3419e574fed0099927e93acd532a41eb8c5",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/car/CARS_template.md",
@@ -13564,10 +13638,11 @@
     {
       "path": "selfdrive/carrot/cfif.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 95897,
       "sha256": "ec0dbbe6f799b93d41925014f41544b0ac888fc1493b02ca6fd5c579f0965874",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/carrot/config.py",
@@ -13580,10 +13655,11 @@
     {
       "path": "selfdrive/carrot/dxs.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 116615,
       "sha256": "7cb51cf5f9fc1994a3a194186bd70e717fc683dce81c1bf01c5985d6170561d4",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/carrot/lane.py",
@@ -13916,26 +13992,29 @@
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/acados_ocp_lat.json",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 16819,
       "sha256": "5e35f05b07979c13b8321fa65c5955e21c2140ac732de4371b0418c9e87d04c1",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/Makefile",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 6596,
       "sha256": "e973dbdb8d9cfc2dcc933e29fee3fd5a4d884126fd36c806335e674f5f92c5d4",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/acados_ocp_solver_pyx.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1833675,
       "sha256": "a15a4fde5116e67add885fb24819405c111d1d795b0ed9bbf5d5a1436d1b3b90",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/acados_ocp_solver_pyx.so",
@@ -13948,162 +14027,182 @@
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/acados_sim_solver_lat.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 10082,
       "sha256": "b7dfb8b7b8875796a1fc944daba2af63bfc90ad815ba0f749e63c5846aa433c1",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/acados_sim_solver_lat.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4020,
       "sha256": "df219d7a208188d2f02c04cf28274c341dfc9fd0491c7fefd73c9c313b425488",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/acados_solver.pxd",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 3822,
       "sha256": "106866cb3d3bbccad7262abd0af22bdbd0336d0c993c2558bf12dadc5625ae0e",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/acados_solver_lat.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 35952,
       "sha256": "b4b55d4c07371af255ed0652c434568a887290a36f2b0e685d585f210370b360",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/acados_solver_lat.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 6199,
       "sha256": "bb5ed36b2e8abf6caf48a1bbeb3789660904ea1b74aff30f5de1c211f24450bb",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_constraints/lat_constraints.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1631,
       "sha256": "1b30429da5839b53c6da4e3328cf414d617a764380d478f9cf6bd38d9506cd30",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4668,
       "sha256": "f731c6f8f6eab0dfac43c2858e49052c02c718a040f4cf514f0beee70b21cd99",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost_y_0_fun.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4670,
       "sha256": "9df573e2b2592ac8ca452ac4c81a01b93c06c7e2f320c58c3c64da1629a4e42d",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost_y_0_fun_jac_ut_xt.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5380,
       "sha256": "1f8fb91d89bc8aa078d9ebae8b5ebe6a48231ee2693c15ebe95f4cd30e0bff20",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost_y_0_hess.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4413,
       "sha256": "9e56630323887fc9c68ae67b678b5f1e3e57256b004b673b31f9bc4eb7d55a42",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost_y_e_fun.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4421,
       "sha256": "ad538f79025ecd0aac437d79952b17285ab9e906dea299df7a4b2d50d65b221e",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost_y_e_fun_jac_ut_xt.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5038,
       "sha256": "a677ca80051734a1e5707927a4adcfa01deee65e132116d63f26a8b86b64aa64",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost_y_e_hess.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4326,
       "sha256": "bb9082bf95132964c6e40904210c667a9312df49c325192a90ca616899ca5bc7",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost_y_fun.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4632,
       "sha256": "87df48efde194e104d59fb0b992c7bf8f6c41557445b48252f2fd7a49bc3243f",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost_y_fun_jac_ut_xt.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5342,
       "sha256": "9e909dfb13d0a0ba282f329d31354bc0b802b45b9f70ccdb4324382cffd5e279",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_cost/lat_cost_y_hess.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4375,
       "sha256": "96bc003c2b72f4c3267671844c2b41a0a2fa141b8c05ec5cdfd1e487924bdab8",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_model/lat_expl_ode_fun.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4464,
       "sha256": "111b7c2742d90c105c107f0d13cb783c19a02558adbd13213df0015496938f47",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_model/lat_expl_vde_adj.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4925,
       "sha256": "559adcbcf88d6736a7922c2d02ef1a277cc964843117a572b6ff56f852038588",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_model/lat_expl_vde_forw.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 7446,
       "sha256": "e58e0bb0c633052a7f452b2b0f1cd02f019f0e253aa234dd587c99141eb2760d",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/lat_model/lat_model.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2628,
       "sha256": "7ec2ac24d31fc76e823b41dbeeda3db9bb27328c2136a1991edaa3c0cefb6ae1",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/libacados_ocp_solver_lat.so",
@@ -14116,18 +14215,20 @@
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/main_lat.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 6957,
       "sha256": "82c03a4a6ec64d71d45f30cb0da6871800b86c978b6d790133ba846680f03264",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/main_sim_lat.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 3788,
       "sha256": "4c42b1b859f0bf51bb0400ff6ec55dcc94252028e0f82fdacff4d64db8e2400f",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/lateral_mpc_lib/lat_mpc.py",
@@ -14188,26 +14289,29 @@
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/acados_ocp_long.json",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 18415,
       "sha256": "f48a3da8983896181f324af3484657ca516b571db585390c4603bdd8b6656248",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/Makefile",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 6749,
       "sha256": "814c31415fef2a38d7525b497e1baea2ed08be5deaf569f52ea7df1b745d41b7",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/acados_ocp_solver_pyx.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1833694,
       "sha256": "8627da5bb8143273c6f2d535d2714d310e6537ac32545748dc7342802b547f05",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/acados_ocp_solver_pyx.so",
@@ -14220,42 +14324,47 @@
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/acados_sim_solver_long.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 10244,
       "sha256": "675546b40024218d264c27459e8ae5cc4e116dbd23280df80b81bcf7d0306f21",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/acados_sim_solver_long.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4039,
       "sha256": "1bc83561cfa10779ee95478b7a05c8b8c947c46c8ded7eed84cd6eba18c25081",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/acados_solver.pxd",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 3845,
       "sha256": "4d4c74f1d290eace20487aa42856b538153dfbf0b9201be8e2660aa6370fb4d9",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/acados_solver_long.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 38726,
       "sha256": "bcd4d8ee08a87bcf0502a482fccc555f69b3a642408b3eed8b7ab6d081d936c0",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/acados_solver_long.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 6389,
       "sha256": "437f5e24c3f83e04fcb7bcf2c745bd42260604b7c82c8ec43c41f1466615a868",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/libacados_ocp_solver_long.so",
@@ -14268,154 +14377,173 @@
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_constraints/long_constr_h_fun.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4983,
       "sha256": "99c24af84adebb29b744cbd4586fbb0757dbef8603c60a4be53612a157c5f63d",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_constraints/long_constr_h_fun_jac_uxt_zt.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5841,
       "sha256": "a7e6658f1f4609f44f681c8a1e89348abfe81789274342fd29902c786ebc9c1f",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_constraints/long_constraints.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2336,
       "sha256": "ee24d73a4b8f6a6345ee65bba84aeaf9829c323792317eb936aa06d10e9d6779",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4725,
       "sha256": "9af1d7f6094c9e48c3b526ea99f818b6958d4a3163c7c4faea75e9f30d43f6bd",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost_y_0_fun.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4989,
       "sha256": "1dd41f1b3a5e3810799a03b8da1a0f4cedc4dcc95dfe6e07cdf20b15188aa6d0",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost_y_0_fun_jac_ut_xt.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5878,
       "sha256": "e4bf694bf88952d4bd3ccf8301c551e10b29ed96a05b8f057da885861c6a32be",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost_y_0_hess.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5526,
       "sha256": "59b99649164d6301d6b7627fd67032da3b45b397a7cee4f7f5eb322129bb0980",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost_y_e_fun.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4846,
       "sha256": "65b4e028e6b19b07da20508cb3d74ca7618ef4a0309facf54725b4386e91ca6a",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost_y_e_fun_jac_ut_xt.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5698,
       "sha256": "99cf16871aad56df28779a0a566d99d4e4f820059c6adfe2a5e89b6046bebb45",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost_y_e_hess.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5438,
       "sha256": "8e171504e7cbd2b2ef8f3eeb2015438e2ae1154f76ec891963b5d90c272ad731",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost_y_fun.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4951,
       "sha256": "ec6df5c58b100d5a5834e5f68b3d74eb5520a16f9e555ef5be507200842a7049",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost_y_fun_jac_ut_xt.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5840,
       "sha256": "83dae3f0da5aa191ca51fce3256777bc302e7851e496e44bd95e89d63e38b962",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_cost/long_cost_y_hess.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5488,
       "sha256": "30d7f09135b0da4258a9684c053c7fb4468b77a9974cd1db36c1c448a19d9089",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_model/long_expl_ode_fun.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4208,
       "sha256": "16380d04a0d40f2c5c3ac55aec73e54ba7adce442eda6cd8644b37e84d5e777e",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_model/long_expl_vde_adj.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4395,
       "sha256": "7c884978d3b258e3c8cdd5b782c0190fb5b94020a86bc4ce585fe91df5551f2b",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_model/long_expl_vde_forw.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5179,
       "sha256": "faa92056bdfdae0593c5f9d9f4548ec28cc598c232b253712688ce4d817a6239",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/long_model/long_model.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2649,
       "sha256": "9fa44b37ddc1f3670ed9bafd9d2dd7f193896a02cfb5640580f384e17bd97253",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/main_long.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 7619,
       "sha256": "80f3303f8b78f7f4450ecfcb20b33df911b9e571d227c6b68e153a567f860d24",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/main_sim_long.c",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4448,
       "sha256": "dd45dd82ce4256e632e7078c5b7a0863320f473d9a85aeefc7a746538caf3c04",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/controls/lib/longitudinal_mpc_lib/long_mpc.py",
@@ -15204,18 +15332,20 @@
     {
       "path": "selfdrive/locationd/models/generated/car.cpp",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 26427,
       "sha256": "4710dae57b922bdfc894c5b8c8d5225348b156f7589cb0b3f8d9b4823c8dd6d6",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/locationd/models/generated/car.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2739,
       "sha256": "1ba45018f2b410b6863d2d4d484eb1314d43eeed63c395e52d221723ef295abf",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/locationd/models/generated/libcar.so",
@@ -15236,18 +15366,20 @@
     {
       "path": "selfdrive/locationd/models/generated/pose.cpp",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 69457,
       "sha256": "1b2040e869a23749bcd22f8f8013126e0783799e88300cf6c5b787d8fb5bde9e",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/locationd/models/generated/pose.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1526,
       "sha256": "8d16ea8007b14ec122901f7beb8df0d24c51f2f530e056165aa599ad890bf6dc",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/locationd/models/pose_kf.py",
@@ -15462,10 +15594,11 @@
     {
       "path": "selfdrive/modeld/models/commonmodel_pyx.cpp",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1323171,
       "sha256": "b272080b54898e36c67a0305ed66f5a8eedfd07fc3501a59bb6d4c0ed39a631e",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/modeld/models/commonmodel_pyx.pxd",
@@ -15758,10 +15891,11 @@
     {
       "path": "selfdrive/navd/moc_map_renderer.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4324,
       "sha256": "25e3525c4a680106c3e07ea79296cba4a1844dcc641a7de0c12031d9a435dbba",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/navd/navd.py",
@@ -15926,10 +16060,11 @@
     {
       "path": "selfdrive/pandad/pandad_api_impl.cpp",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 331608,
       "sha256": "ccdbeb60709d5c952b459e3ef010fe38aee00c72f564b68a871c2bb7bcf03715",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/pandad/pandad_api_impl.pyx",
@@ -16406,10 +16541,11 @@
     {
       "path": "selfdrive/ui/carrot.moc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 6224,
       "sha256": "6fcbcf8ed4e3cb811f3fe142a0c4e39f1b14032e5ec9a1853d8544baa77025c8",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/installer/continue_openpilot.sh",
@@ -16462,10 +16598,11 @@
     {
       "path": "selfdrive/ui/moc_ui.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 9458,
       "sha256": "ac62b8662f43e06612eef6f410acdf163050c86e80c2506d8ccb6c65f546aea7",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/api.cc",
@@ -16614,90 +16751,101 @@
     {
       "path": "selfdrive/ui/qt/maps/moc_map.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5495,
       "sha256": "019a6cdf435fb95a21c56bb9a11777b73144897a99f68670be8ff819e2062ef7",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/maps/moc_map_eta.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2602,
       "sha256": "169bb0e8efe1bc7c43a4c613785f810163bfff3fcb85f68200a947869fa3033c",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/maps/moc_map_instructions.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2766,
       "sha256": "cb77a082ddb2783f2902dfcbf4aeff18c92c1f96a6ebeaec385d68c0495ad39b",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/maps/moc_map_panel.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4106,
       "sha256": "6dad9d59b50485a5d7eb61bee88c2e9480c58e1339111f5cebb4ad7551e81ac4",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/maps/moc_map_settings.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 10790,
       "sha256": "fc727edbca47fae65861bc119aa9c2d1d513dc798193c0e675fa404b94d5a7dd",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/moc_api.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5083,
       "sha256": "8cf1b9f371be81cf91bb008dd0380cefa289febf1e1cf798c11a3ad8770ed7e8",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/moc_body.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5669,
       "sha256": "693637988648ee806739b63dc564156c3db1f9e278c49ba9f5d436698e2f04cd",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/moc_prime_state.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4160,
       "sha256": "736a9db45da7c240945832ec8002efa5bf14ebed64d966b482340754e2e1ed7b",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/moc_util.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4374,
       "sha256": "1c3c71c0f6439ec4a203e1e53f4026905d1acdfb230b2e796dabe4ab46e49369",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/network/moc_networking.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 15583,
       "sha256": "88529fe786e17150a996ff76ca05c20881ef046518142e4198e540018977722d",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/network/moc_wifi_manager.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 7409,
       "sha256": "40e11f4f50bf5befd1416011ef2a64ebbd213e81134f299d24f2531e4e3c0cc9",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/network/networking.cc",
@@ -16958,10 +17106,11 @@
     {
       "path": "selfdrive/ui/qt/onroad/onroad_home.moc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2698,
       "sha256": "01c6c6994705fda908ec2576ec05f683b1bb4cae00f7bc5e550e16e3b4847f06",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/prime_state.cc",
@@ -17366,82 +17515,92 @@
     {
       "path": "selfdrive/ui/qt/widgets/moc_cameraview.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 7990,
       "sha256": "9302a96f43f989fcf3b68da786a13e588d5573cb958d65501eae8ec25c1bc850",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/moc_controls.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 23154,
       "sha256": "61d9857f80ecc06f33a92bd513a4a2b091286314c667a6942fe42896656f1d57",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/moc_input.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 11243,
       "sha256": "e976a304327324a3f07961e95c3776d23f99792d347e27101ac270412b718a22",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/moc_keyboard.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 9294,
       "sha256": "1c4113699eac0e2f5aa17fc7295fa008d6863fb89111c8e8c66b1b10b6557fe5",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/moc_offroad_alerts.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 7584,
       "sha256": "666fbd427ed4a000ba996248f0b9a8f40333fc5aa1d25dd7864682e37669ffc3",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/moc_prime.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 12749,
       "sha256": "ef614afc6da0728a5ac41db86d566c06727be59b75199000e31cd8cf1e5731c5",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/moc_scrollview.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2685,
       "sha256": "7c52c408503118209723c8371388cc197caef01e20029ce6b1996c55c603c2a9",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/moc_ssh_keys.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4486,
       "sha256": "101159476cc61ea4f08dd879b4c995d0952bfaf05302f2bae03f133bfb90b606",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/moc_toggle.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5484,
       "sha256": "bdc100720a4a9befb9baabb64d4aff1a331571909853b1e2b628ff77bc6fa03b",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/moc_wifi.cc",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4694,
       "sha256": "5a17dde9e784edb13d47047b9dbf1982fbdb910bf7bcd41978e9a60b360b3d30",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/qt/widgets/offroad_alerts.cc",
@@ -17678,10 +17837,11 @@
     {
       "path": "selfdrive/ui/translations/alerts_generated.h",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 2294,
       "sha256": "601e210d82bd3398c8c174ac468a997f12fca83d1f87278227593b0e4feee48a",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "selfdrive/ui/translations/auto_translate.py",
@@ -31983,10 +32143,11 @@
     {
       "path": "tools/dump_carparams.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 1858,
       "sha256": "de8602ef9cf42c7a3fba60486e1e6269123afb10a099fd4e6de4c2f0059de1fb",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "tools/dump_engaged_window.py",
@@ -32487,10 +32648,11 @@
     {
       "path": "tools/neta_takeover_probe.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 8516,
       "sha256": "5665d9bba6b6bb2581537a12622f664ebc9bf4b32fc2774d8c6e9dbc64cef675",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "tools/op.sh",
@@ -36551,18 +36713,20 @@
     {
       "path": "tools/verify_params_yj.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 5546,
       "sha256": "5e2d354ab818bdd8217994a5c5689b8467a8036cc1c28385baeda1c63145cbd6",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "tools/watch_acc_lon.py",
       "type": "file",
-      "mode": 436,
+      "mode": 420,
       "size": 4441,
       "sha256": "007d7c8eb62836e6fb6102ecb631011bb108f9aff0239d7e3d83e99e3e383080",
-      "asset": false
+      "asset": false,
+      "observed_original_mode": 436
     },
     {
       "path": "tools/watch_d_gear.py",
@@ -36705,8 +36869,9 @@
     "all": 4584,
     "assets": 122,
     "non_assets": 4462,
-    "bytes": 1017776724,
-    "regular_bytes": 1017776338,
-    "symlinks": 23
+    "bytes": 1017780297,
+    "regular_bytes": 1017779911,
+    "symlinks": 23,
+    "mode_reconciliations": 164
   }
 }

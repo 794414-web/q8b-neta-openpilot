@@ -266,8 +266,19 @@ def isolated_tests(root, out):
                 checked_member = checked_member.replace(linkname=member.linkname)
             return checked_member
         tar.extractall(source, filter=filter_member)
-    receipt = isolate(root, source, "native")
-    receipt["source_commit"] = checked(["git", "-C", root, "rev-parse", "HEAD"]).strip()
+    commit = checked(["git", "-C", root, "rev-parse", "HEAD"]).strip()
+    receipt = {"source_commit": commit,
+               "source_manifest_sha256": verifier(root).sha(verifier(root).canonical(verifier(root).rows(source))),
+               "source_layout_verify": command(
+                   ["python3", "-B", str(source / "docs/optimization/verify_candidate.py"),
+                    "--root", str(source), "--source-only"], source)}
+    # This is deliberately before private dependency setup/chroot/native work:
+    # a source archive with a bad mode/hash must not start any later test.
+    if receipt["source_layout_verify"]["exit_code"] != 0:
+        dump(out, receipt)
+        print(json.dumps({"exit_code": receipt["source_layout_verify"]["exit_code"], "receipt": str(out)}))
+        return receipt["source_layout_verify"]["exit_code"]
+    receipt.update(isolate(root, source, "native"))
     dump(out, receipt)
     print(json.dumps({"exit_code": receipt["namespace_command"]["exit_code"], "receipt": str(out)}))
     return receipt["namespace_command"]["exit_code"]
