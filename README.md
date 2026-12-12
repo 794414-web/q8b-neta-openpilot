@@ -4,6 +4,21 @@
 本次发布：[`q8b-snapshot-20261211`](https://github.com/794414-web/q8b-neta-openpilot/releases/tag/q8b-snapshot-20261211)  
 范围日期：2026-12-11（Asia/Shanghai）。
 
+## 2026-12-12 优化候选（独立分支，尚非 Release）
+
+`optimization/339dc5d-contract-baseline` 基于 `339dc5db481594ba7e08dede8b62255c0f727ffc`。
+候选修复模型四路径到真实加载器的传递，优化盲区行检测的局部算法，并补齐离线构建、静态环境诊断和测量失败传播。
+完整功能矩阵、30对局部测量、安装/回滚和剩余项见[候选交付说明](<docs/optimization/INTEGRATION.md>)与[集成验收说明](<docs/optimization/INTEGRATION_TESTS.md>)。
+
+**全局20倍代码简化和内存/CPU/存储/下载各10倍目标均未取得达标结论。**
+业务Python AST代理增加，局部CPU收益约4.6%至29.6%，RSS/PSS基本不变；W5整机、fresh aarch64安装及冷下载仍unknown。
+保留全部模型时，模型333,265,287B已超过固定payload745,828,214B的10%阈值，按该逻辑字节口径磁盘10倍不可达。
+安全组仅修构建入口与记录现状：原NETA策略和原test_neta不变，完整原测试失败及七方法6fail/1pass均保留。
+
+候选使用[独立清单](<docs/optimization/candidate-manifest.json>)与[候选验证器](<docs/optimization/verify_candidate.py>)。
+下文旧tag的安装/下载说明仍描述已发布快照；其清单不覆盖本候选，旧verify在候选树返回哈希不符是明确保留的失败。
+候选包只供审阅，未发布新Release、合并main或部署；系统审计200路径上限和历史stale警告仍未清除。
+
 这是从 Q8B 设备 `zuixin` 取得、单独整理的发布副本。它保留这份设备快照的控车核心、车型协议与 safety 行为，仅在副本中清理隐私、旧远程 shell、FTP 自动上传等发布问题，并补充资产清单、预检和手动安装入口。原设备目录、参数和服务不因本发布而改变。
 
 **这是有已知问题的研究快照。公开发布不表示控车验收通过，也不承诺可在任意电脑、Q8B、Panda 固件或车辆上控车。** 当前 safety 源码不是工作区另一条本地安全修复线；`0x08E` 总线发送、`0x193` 策略/测试、固件身份与运行异常仍需独立处理。先读[已知问题](<KNOWN_ISSUES.md>)。

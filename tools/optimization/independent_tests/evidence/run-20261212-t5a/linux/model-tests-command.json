@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "selfdrive/modeld/tests",
+    "-p",
+    "test_model_selection.py",
+    "-v"
+  ],
+  "cwd": "/work/source",
+  "exit_code": 0,
+  "started_ns": 1797075666104991182,
+  "duration_seconds": 0.500128729,
+  "stdout": "",
+  "stderr": "test_corrupt_pickle_and_backend_error_preserve_original_exception (test_model_selection.TestModelSelection.test_corrupt_pickle_and_backend_error_preserve_original_exception) ... ok\ntest_default_empty_invalid_and_out_of_range (test_model_selection.TestModelSelection.test_default_empty_invalid_and_out_of_range) ... ok\ntest_each_missing_selected_file_falls_back_as_a_complete_group (test_model_selection.TestModelSelection.test_each_missing_selected_file_falls_back_as_a_complete_group) ... ok\ntest_every_id_and_param_representation_reaches_real_consumer (test_model_selection.TestModelSelection.test_every_id_and_param_representation_reaches_real_consumer) ... ok\ntest_missing_default_is_still_a_visible_failure (test_model_selection.TestModelSelection.test_missing_default_is_still_a_visible_failure) ... ok\ntest_no_hardware_imports_or_real_pickle_are_needed (test_model_selection.TestModelSelection.test_no_hardware_imports_or_real_pickle_are_needed) ... ok\ntest_old_constructor_without_paths_retains_default (test_model_selection.TestModelSelection.test_old_constructor_without_paths_retains_default) ... ok\ntest_wrong_metadata_keeps_existing_keyerror_instead_of_fake_fallback (test_model_selection.TestModelSelection.test_wrong_metadata_keeps_existing_keyerror_instead_of_fake_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.456s\n\nOK\n"
+}

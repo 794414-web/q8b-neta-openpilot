@@ -1,0 +1,27 @@
+name: Optimization candidate offline checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  candidate-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bind this checkout to the candidate source inventory
+        run: python -B docs/optimization/verify_candidate.py --source-only
+      - name: Offline functionality and sampler regressions
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -B -m unittest discover -s selfdrive/carrot/tests -p 'test_*.py'
+          python -B -m unittest discover -s selfdrive/modeld/tests -p test_model_selection.py
+          python -B -m unittest discover -s release_support/tests -p 'test_*.py'
+          bash -n setup_python.sh
+          bash -n run_q8b.sh
+      - name: Record CI boundary
+        run: |
+          echo 'Source-only CI does not download old Release packages or certify native/GPU, fresh aarch64 installation, vehicle safety or global 20x/10x targets.'

@@ -1,0 +1,1792 @@
+{
+  "baseline_commit": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+  "candidate_head": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+  "label": "candidate",
+  "source_files": {
+    "opendbc_repo/.github/labeler.yaml": "3ee7944db480edbe476bd227d294d6fa40595268a6df5acf7bb4e9739b4408c5",
+    "opendbc_repo/.github/workflows/auto_pr_review.yaml": "51420793ae596cc8472ca35e909fa3239791a60e8ef212baf506273d9531fbd3",
+    "opendbc_repo/.github/workflows/release.yml": "67f7425ff6120d3aeec52b601ad7fadbf699d82ad708e4d144470e5f1bb2f4ff",
+    "opendbc_repo/.github/workflows/repo.yml": "fe43172f8329f820b01b50483995f8cd1cb7c7fbcec8c7564b5df3b023aeff34",
+    "opendbc_repo/.github/workflows/stale.yml": "48281d54f88eea4a66132a4787496f88eac8f87e72b6adad62e06d94e9faec22",
+    "opendbc_repo/.github/workflows/test_models_trigger.yaml": "d1e00c8c65a3828f33cd2ab603602a185af050ce77eab12ea02b044a0c3ee029",
+    "opendbc_repo/.github/workflows/tests.yml": "0871dacb9f688aba8a1e8dba03a27f36ba8bcd4a530e5db8e8f11e8c64c74dce",
+    "opendbc_repo/.github/workflows/update-cars-docs.yml": "1dd4e855c608dff6c7689c10f9f8920881a8f4ce1288f013ef2e64322f895cfa",
+    "opendbc_repo/.gitignore": "5500bb3389baa1c10145268ad2d88f6f494cc506f0838fcced1d331779a62e2a",
+    "opendbc_repo/LICENSE": "a5187447f5d23aeef7422ff69379b6011cca73866f0ea855c06bb829c5e3ea28",
+    "opendbc_repo/MANIFEST.in": "af39831edd1f3e99b3c9b57991a444817bc721679d3e4a98381e37e2f8eda696",
+    "opendbc_repo/README.md": "c55503ac34be85bca2f89e6c61f49847c02032066fef4ecb20c932a30b162042",
+    "opendbc_repo/RELEASES.md": "26cb16e0f129a53b9fc7425ae864a9e2ee41869b34e644f4cb3b1f082841a00f",
+    "opendbc_repo/SConscript": "2ba3dd0e933ef437ce93da973c5f62eba12d490f456c8eb353767917921b9d2d",
+    "opendbc_repo/SConstruct": "1e405a252b905242390d6aa33be69a00e73526ded89b27886e8df76ab6d0db44",
+    "opendbc_repo/conftest.py": "63ec5fa3ce0907f46c59d011516e09f356c17324d25d3ea386da03a88437ab7f",
+    "opendbc_repo/docs/CARS.md": "267216a838017064edfa4b428cab50891b46fa203219fd795149b4eacbf1e59b",
+    "opendbc_repo/examples/joystick.py": "d135390020e1fbd704a670cb9c9e6e12f4ac706f6db3cbebde2b3d3a3410a072",
+    "opendbc_repo/examples/kbhit.py": "c4adb8ce69e5e6f9385b65253e6613cf97b90dcf9f928a761f5fc8312aaa567c",
+    "opendbc_repo/lefthook.yml": "f83fdfe76d831eefab4025d4985ed77a7aeaf8593078a6a808e98a45f0ec107f",
+    "opendbc_repo/opendbc/__init__.py": "0de0138b57b89e546ac6be5680784358e2466477d39f8c7a118dc01052de0d58",
+    "opendbc_repo/opendbc/can/__init__.py": "cf2798ff4754ab87dd7ad3d74e9bfa653f180085d16ba4936b89d75d0c3c7275",
+    "opendbc_repo/opendbc/can/dbc.py": "e8b661b8d1b8d939d2eb28f3a03538972c43d5d83c76ebb2f60bcda4b65e951f",
+    "opendbc_repo/opendbc/can/packer.py": "e1118105063388c2c762cacaec29fa2d998a64167ed259795690dafbc52296e2",
+    "opendbc_repo/opendbc/can/parser.py": "f12f127e37279eeee1d21cae4f02386dbf6be9db5092065c2fd96bbf82ca330b",
+    "opendbc_repo/opendbc/can/tests/.gitignore": "36b3f09c798e381c7fceefa0babc4b00d87f7d1da83fedeb7f9523440a5a0613",
+    "opendbc_repo/opendbc/can/tests/__init__.py": "08759d2aeb55afd96648cbfdb3cc7d9c981e931f68389bfa4b980ebfb6b3ea8f",
+    "opendbc_repo/opendbc/can/tests/benchmark.py": "d71301010f41794fc506f9382d7a76ec33d58a217c9107f968b888ef6a2f887f",
+    "opendbc_repo/opendbc/can/tests/test.dbc": "0484d8c0cead515f5db329c429cc4c79e9ce206dcf90e213a8aa6eed44e6b1af",
+    "opendbc_repo/opendbc/can/tests/test_checksums.py": "57c1e0b4b8fd31199bde45e3cebd2159c103e1abcb62b8a4a6fb7987d4b0ff24",
+    "opendbc_repo/opendbc/can/tests/test_dbc_exceptions.py": "67221d9a753a741536600cc5e98a9d70da6487d737a121e45bb46e1e20b4028f",
+    "opendbc_repo/opendbc/can/tests/test_dbc_parser.py": "c3b2f43cb648e303994c0cc8e1012623bd50ed5bb023ae99f5e6fca80fa4061b",
+    "opendbc_repo/opendbc/can/tests/test_define.py": "a696b7cc529b384ec81f5b1fe604c67270d8a8b6fb6728cbecb0d290d43b622a",
+    "opendbc_repo/opendbc/can/tests/test_packer_parser.py": "35dd2bd5811b16ce5909213812ba230ccec331bd6c288d53098fe38d24b1fbb5",
+    "opendbc_repo/opendbc/car/CARS_template.md": "7c85adaf13743a6fd916f0c9b1de579bd5ff54f0cb0922ff987c1a46feec554c",
+    "opendbc_repo/opendbc/car/__init__.py": "aacd86c2f09c95861ede20fea45cee4cc9797dd3ecc0e55881d552e76e5e1db7",
+    "opendbc_repo/opendbc/car/body/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/body/bodycan.py": "3dbdc8fff971fe6df487fcd839359b7cf55e7d54836e50a4ea885345bd77fafa",
+    "opendbc_repo/opendbc/car/body/carcontroller.py": "cea36a2fb75ee1ad2f4c7efe5964f802c62609dd401bd55a6ca7bf7890bb6cc5",
+    "opendbc_repo/opendbc/car/body/carstate.py": "253c5e70c7bd8977b2d4e838ab81f52a705192c4b4d06d0d37549d391fc57a8a",
+    "opendbc_repo/opendbc/car/body/fingerprints.py": "00cfb4c4ab7fd1a1a3f43da7fa6cf0bb758ecec6aa995150a2bed86ccda420bf",
+    "opendbc_repo/opendbc/car/body/interface.py": "89907b3d917ec628a5479911435e58c869f3f5716e0c867fc5e40966e8bf674c",
+    "opendbc_repo/opendbc/car/body/values.py": "4255350fffd98df13cf9c232e9f60490ac329c7b9b193f19538b7d8851f6d115",
+    "opendbc_repo/opendbc/car/can_definitions.py": "70e35eb754b82f2c6d0bec047c110a5ab62e342e85620ff011dad85f5f5080eb",
+    "opendbc_repo/opendbc/car/car.capnp": "4b04899f5380749fec2d2100f66fb30990b7545fad60534dd1e0b60d718aad63",
+    "opendbc_repo/opendbc/car/car_helpers.py": "64bf6a1eb513e2efafc6c93e3fc261c0bc7ea44db7adc50565b9350761cd0475",
+    "opendbc_repo/opendbc/car/carlog.py": "85070f85465353e0f637ffb8df376c08cb23bf7b493168e4fc3dc6186b336df7",
+    "opendbc_repo/opendbc/car/ccp.py": "be85bd12b4ce9054c741fa20f59aeb7e636e69f03b776b6f0e5c24101c25ac95",
+    "opendbc_repo/opendbc/car/chrysler/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/chrysler/carcontroller.py": "f1638eaba1e63006b5c3c88774c3a36afff09707d59fd61e6bb0e26455eff5db",
+    "opendbc_repo/opendbc/car/chrysler/carstate.py": "5e1460da531cb639eca520abe31a4f6ae8d81db72336d6ff0c148bb22b2ce83c",
+    "opendbc_repo/opendbc/car/chrysler/chryslercan.py": "bf49f72c54adc73a17ff12f713cd5dfdde503978aec4df406e7de1a07c8b186b",
+    "opendbc_repo/opendbc/car/chrysler/fingerprints.py": "87d15131047efac21102876539423dbc76823333765840a27f09b133ef54c1d4",
+    "opendbc_repo/opendbc/car/chrysler/interface.py": "1da9c7d733026406e124365922afcfddcd048642cb60368bfe848a59cc3a10ba",
+    "opendbc_repo/opendbc/car/chrysler/radar_interface.py": "72dc6169a92ecb96dcb8437f3717a64230ba475b75aef189657afc74874fcb6e",
+    "opendbc_repo/opendbc/car/chrysler/values.py": "d6ce8a9441da2bb09a3ca6b316507026c04cabae71653bd9979c59404cb0799f",
+    "opendbc_repo/opendbc/car/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/common/basedir.py": "7595397ace3d3de750c2c22b6a30e767cdb36e22ed1e558c900ddea64a9948c3",
+    "opendbc_repo/opendbc/car/common/conversions.py": "eaad635aaacd594c205323678893085acd9388e8e482cff23ec14abd09d4f80d",
+    "opendbc_repo/opendbc/car/common/filter_simple.py": "9f2625d4141938183e4bdb0f37862af63aeb6364ed30c8f03e495d4470c9741f",
+    "opendbc_repo/opendbc/car/common/pid.py": "b54b741ee6bed5ea676555d71814ac66e4e96641594d4f8061f0973c7765587e",
+    "opendbc_repo/opendbc/car/common/simple_kalman.py": "111f88359f2742bb3780bd1da0aac71253fcdd3d9c46043c37044c49b6849934",
+    "opendbc_repo/opendbc/car/crc.py": "81a475b90eeccdf6b9d87132822cab2885a19de3881e9dc2b791a9b6b87abe59",
+    "opendbc_repo/opendbc/car/debug/format_fingerprints.py": "938b5a91fa8f21d2f6a54c11b21b6a5f5cd381d291dd9a5a5bc3fc50cee8f693",
+    "opendbc_repo/opendbc/car/disable_ecu.py": "2f2a036ed246e8eb17dcfa0aec746c3522d0e738db2483968e19f9c0353d77f5",
+    "opendbc_repo/opendbc/car/docs.py": "cdd08fba957cfaed0811daf2ce3e72d72032276d7b929195964b95b73e0c7dee",
+    "opendbc_repo/opendbc/car/docs_definitions.py": "a126e1d80a4eff69772534802db96f75b3c272c2518c10c10c0267ef8bc17df8",
+    "opendbc_repo/opendbc/car/ecu_addrs.py": "b57f8669ba9311d04cca3abbcb189c226d7a75f74c30ea96047576bae44b83a1",
+    "opendbc_repo/opendbc/car/extra_cars.py": "571b7db068656a9892de9a62c7dc5aa62ca19e969cceefcbc0db715175ef3f3b",
+    "opendbc_repo/opendbc/car/fingerprints.py": "9e05aed0e27e7241656876fb62a6af3dbfa78e6e9dce1e8055d9371b411d5d1e",
+    "opendbc_repo/opendbc/car/ford/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/ford/carcontroller.py": "1983a707329313fb32c1dd65bbec38124a0917ed3b1656125ce2d01472849fff",
+    "opendbc_repo/opendbc/car/ford/carstate.py": "eac6bf5579e2e22a379b1e9eed3f93d92e11bee264294d9a10375aba46dc9467",
+    "opendbc_repo/opendbc/car/ford/fingerprints.py": "8226903d51e50cc629471e2fcf6ca12ed2f96dd66bcc6d16b8a8022fc0bbc7cd",
+    "opendbc_repo/opendbc/car/ford/fordcan.py": "6d8c3894662a43696a0ad8d247835384a2392633288a09cc07a2617a33fbd16f",
+    "opendbc_repo/opendbc/car/ford/interface.py": "63b2d6e4ca9c70ac004d57f8fb6378d50771cb5dd95e51459766b77658210864",
+    "opendbc_repo/opendbc/car/ford/radar_interface.py": "78cd6ed66a1530e176ec805d88cf35178a9e5e03f0362a2992c5048b6384fa35",
+    "opendbc_repo/opendbc/car/ford/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/ford/tests/print_platform_codes.py": "06bf825a808c355fff374e5c7e6f8b952a4def45f492e81e2cc4403e8aaf0c2a",
+    "opendbc_repo/opendbc/car/ford/tests/test_ford.py": "6d38d702bcdad660980e758027b415f2003883ab70121d55b627a962bf425f7d",
+    "opendbc_repo/opendbc/car/ford/values.py": "821d4a8b28fc2e602657431c3058746a286744edf84eb89c0b1fbf3d8e5bc2ff",
+    "opendbc_repo/opendbc/car/fw_query_definitions.py": "14ec82c521581067c63af46d297e1704e93fab44b622e9967f3f21d6fee4d563",
+    "opendbc_repo/opendbc/car/fw_versions.py": "a17036278f71636007cc2b246199bc2664f3c4eb2a3d527fefc1f4b72cc3cd09",
+    "opendbc_repo/opendbc/car/gm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/gm/carcontroller.py": "1e84a1c7506e754d6b0e237562eabe7817c361004444ddabef0a03a6924d8e90",
+    "opendbc_repo/opendbc/car/gm/carstate.py": "570797bf1bdd84a922c200f0b3708fa96d00c30110c68697e9b6ab21eb54d1da",
+    "opendbc_repo/opendbc/car/gm/fingerprints.py": "ff76e98aea1e17bd15cc435e9a2d8e218b073af10409a24f59a1c398c542343a",
+    "opendbc_repo/opendbc/car/gm/gmcan.py": "20a213d05e2433d3327f52401338fd0a3f6abb85305f3cc6bc5d589835450dd8",
+    "opendbc_repo/opendbc/car/gm/interface.py": "0934372a6abebe0ddd0206f310dfad713d20ba03ec2ab5b79a2334a3c7fce49a",
+    "opendbc_repo/opendbc/car/gm/radar_interface.py": "a19acebd6b658356c38552e160b6aa1f69bc5336c32b06ee75b8811e6adea186",
+    "opendbc_repo/opendbc/car/gm/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/gm/tests/test_gm.py": "ce438105c62d9aeb35ef1f4ee4dc215be2952ea18b155d095f8afcf05827cca6",
+    "opendbc_repo/opendbc/car/gm/values.py": "977fd4e021d4ab286717640ed4fd69f010d9de141e38a62156131f6cf04f9052",
+    "opendbc_repo/opendbc/car/honda/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/honda/carcontroller.py": "b7001fb3d3a1f788a66b1c1f7ddd3e7aaf8298a966bde29254d565f11b71f90b",
+    "opendbc_repo/opendbc/car/honda/carstate.py": "0e48c4bfc7bce810b023d166c7529ad0938234ec4640ff826517272e65431c61",
+    "opendbc_repo/opendbc/car/honda/fingerprints.py": "dbf0bb0d0ecb178ae4a6e5e891c8d7c45a64db073f7bf7ab3e49c53fd7f8dab8",
+    "opendbc_repo/opendbc/car/honda/hondacan.py": "9e1fb1e3f7f0f114fdf3c422a1d156ef0e8f10e923d7b5352bd14d835f865834",
+    "opendbc_repo/opendbc/car/honda/interface.py": "73681f72d0d54065057ad633b2e069b9985a3ff92ff4ce5b559d66e2ad1b521e",
+    "opendbc_repo/opendbc/car/honda/radar_interface.py": "6af1d6f638204d088dd22bad060b455af8b0393632a1e5859177146b5911b299",
+    "opendbc_repo/opendbc/car/honda/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/honda/tests/test_honda.py": "84b8eee7c81cdcd533cc0206af253d3f456a983c57dbfcedb31b84ef6f215090",
+    "opendbc_repo/opendbc/car/honda/values.py": "461ff9ca660f5019343ccacbb34c0e1dac9b2c98eda86b6c4316cc418f8047d0",
+    "opendbc_repo/opendbc/car/hyundai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/hyundai/carcontroller.py": "ce1fc8e98109efe7315d868e874758a3bcd63d64095249f6fa90bdff1716fd50",
+    "opendbc_repo/opendbc/car/hyundai/carstate.py": "923f966943f23f17d4fea5a64e741979f8cb6a2fbaaf9590a87442b9953ec61d",
+    "opendbc_repo/opendbc/car/hyundai/fingerprints.py": "bd0c9be69f7ca7fe4ecd0620fce4ad69b86df78f94238aa36c65841343145d6d",
+    "opendbc_repo/opendbc/car/hyundai/hyundaican.py": "202ddc0a4740a43c2f55c73b7f5a3c338321a2429b885eae2ef3471874a91bb7",
+    "opendbc_repo/opendbc/car/hyundai/hyundaicanfd.py": "0ffeab57ea8fbbe8c9bdab0b1850e564dbdaf4a0aa95731327977c8ccec8c64b",
+    "opendbc_repo/opendbc/car/hyundai/interface.py": "fad0fbc1718f6110db2968ad20247ed778ff2e4155779236564df0e557f9712e",
+    "opendbc_repo/opendbc/car/hyundai/radar_interface.py": "77add2101cb5d75585c791a4447e76ab8fe3caeb48aee672edf301b689c3ac96",
+    "opendbc_repo/opendbc/car/hyundai/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/hyundai/tests/print_platform_codes.py": "6e3aa562798b4a7c75224ec35396f6e24f2d69dc2516025902ff762b1d4fb610",
+    "opendbc_repo/opendbc/car/hyundai/tests/test_hyundai.py": "90d10034ddad1d2703957920acaa3547938e5c0b2ee44b67367baa40ca02ea55",
+    "opendbc_repo/opendbc/car/hyundai/values.py": "24e903f19994ffd74b3c7d89706fb443c7f8451555eebea5e42fb65caab8b9fa",
+    "opendbc_repo/opendbc/car/include/c++.capnp": "84d38d761532b03e84f66686e55f73edb9704122e4f2bc6d1222bb485772d477",
+    "opendbc_repo/opendbc/car/interfaces.py": "a4db81e4575c1c375796dac06a510816431d919acccd236c4f0a0cd5d07da00c",
+    "opendbc_repo/opendbc/car/isotp.py": "4e0a2893052b92a5ed7332f130ef80e9319628df48fc228bf39b66101dc3d2af",
+    "opendbc_repo/opendbc/car/isotp_parallel_query.py": "ee1e7185de2a8f601bee051118377d2eaf7ad1d3a6b7e28864dfc7fb049a1214",
+    "opendbc_repo/opendbc/car/mazda/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/mazda/carcontroller.py": "624a4c7870e6c2eaebc189065138093ac5b6c73bd3f9c6baae109e1bb53f0e9a",
+    "opendbc_repo/opendbc/car/mazda/carstate.py": "75e2bb614d4c3a64bcfb4e33cdd7796e7d9dc29bb43f5fcd9c9e9a8ca8d86185",
+    "opendbc_repo/opendbc/car/mazda/fingerprints.py": "e694da0814c3c39c91afcabe6a89217aa1d2c0b7615cfdf5d5fd86ac24d17018",
+    "opendbc_repo/opendbc/car/mazda/interface.py": "2cfda97757a5c59e31763fe01114177adea1fbade3dd566791c6627ae923db72",
+    "opendbc_repo/opendbc/car/mazda/mazdacan.py": "2f23b6a8bcf4226e2a3cdd16ea428c8e8469db111cd43952fc239a0a90026c48",
+    "opendbc_repo/opendbc/car/mazda/values.py": "c4948ddc0fd6aec86f6c36611f0a0e58708317fa3d388d255ac28817af3737b2",
+    "opendbc_repo/opendbc/car/mock/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/mock/carcontroller.py": "a43b4ae338fb4dcbc980b0704fd8a71883b93f5816029c38d661fc01746d318e",
+    "opendbc_repo/opendbc/car/mock/carstate.py": "b5e86dede1c4382861948772aebf01bd002bc860d36dc0d0dce0e398da15c7d2",
+    "opendbc_repo/opendbc/car/mock/interface.py": "1193f1b420155cf2447f957e6241a13c6452857e6cc16abba50f593578409880",
+    "opendbc_repo/opendbc/car/mock/values.py": "0a1188b89862b9d59cd62b9c2e14984735e154866895252591cb4e6a3b8084e8",
+    "opendbc_repo/opendbc/car/neta/carcontroller.py": "daf78972813850584fe8414fb92c68e204801682d6b1eff4a03a1567efdd198d",
+    "opendbc_repo/opendbc/car/neta/carstate.py": "45af4eea5f6ca02974681b426582f18326f08c3177eebcd788e94b273b449b99",
+    "opendbc_repo/opendbc/car/neta/cksum_model.json": "17bd4a91827179ae683713950e70d1124ad9a09dd31199abd8e8933e9dbee981",
+    "opendbc_repo/opendbc/car/neta/fingerprints.py": "4a53026d5610318bafabe7afc87001ac747dacbd98cd7a06e11d3423bd338c25",
+    "opendbc_repo/opendbc/car/neta/interface.py": "cd85a51d5f5ca9b6e7b2e6e305f5528d826da0b8ac32689ee2c59faa1f6b8d67",
+    "opendbc_repo/opendbc/car/neta/neta_lcan.py": "7b1342be551ec4ff2eb7cb1af71a2ba5f52b6e08c56ab26bebe636cd56c55873",
+    "opendbc_repo/opendbc/car/neta/nezha_cksum.py": "1cb5e30ca07b6dc43adf2fa47cd4688ea7b65f25e1163d86bfd9b314916cf8fb",
+    "opendbc_repo/opendbc/car/neta/patch_fix17_20261129_040024_neta_lcan.py": "08acdf541044fc8d7e00246e2f19f0be7fd519b6750c6b4422ffcd205ac42bd5",
+    "opendbc_repo/opendbc/car/neta/patch_fix17unclamp_20261129_040108_neta_lcan.py": "b8c20e14c341291307de54c3e877717cecd6c432d4809d67c44ff7a4949eeecd",
+    "opendbc_repo/opendbc/car/neta/radar_interface.py": "db4a830835aab3a9b36d873f54fe24f9fec9f30a38ad860bafb2f37395b54092",
+    "opendbc_repo/opendbc/car/neta/values.py": "97729ac4d3d630c9acc2a68e796037cad752fe0d4868977be9a311cb6a393cb7",
+    "opendbc_repo/opendbc/car/neta_l/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/neta_l/carcontroller.py": "93457bd74a679d5ce28141512139a687bc6f9505afe619a82af581438e5adf39",
+    "opendbc_repo/opendbc/car/neta_l/carstate.py": "8c71d358fbf37f939a88fccd22e9df36177f12c17408c802aba9bef1bdf9f57e",
+    "opendbc_repo/opendbc/car/neta_l/cksum_model.json": "17bd4a91827179ae683713950e70d1124ad9a09dd31199abd8e8933e9dbee981",
+    "opendbc_repo/opendbc/car/neta_l/fingerprints.py": "8082ce04232a0f98b548f6c38546c0676e5a9fe1a9701ab95428a38af6caa3bc",
+    "opendbc_repo/opendbc/car/neta_l/interface.py": "35eac60ac8c6d440776e4107e945373e06b2ed237ee46b48e2d0187811c0b51f",
+    "opendbc_repo/opendbc/car/neta_l/neta_lcan.py": "bf0218d0b23ad71955f69e200b13fae7daf423605081e93bdfed1a7644b22067",
+    "opendbc_repo/opendbc/car/neta_l/nezha_cksum.py": "1cb5e30ca07b6dc43adf2fa47cd4688ea7b65f25e1163d86bfd9b314916cf8fb",
+    "opendbc_repo/opendbc/car/neta_l/radar_interface.py": "c42ab0832527ceff6036f1e96aa6099a78249c6e7ba780f22411049b52daa3a2",
+    "opendbc_repo/opendbc/car/neta_l/rx_e2e_c_block.h": "1d9be54938769857d511e455756d22141e0bcb8f807f1811c18b3f9d0b9f7940",
+    "opendbc_repo/opendbc/car/neta_l/safety_neta.h": "e86fd1925fb0183172ebcb02b672a601a531b5268194fd73335704318bd60190",
+    "opendbc_repo/opendbc/car/neta_l/test_neta.py": "3c70c263a95dd4014b4263eb17263b934a61eca16eb479d29620489682ee380c",
+    "opendbc_repo/opendbc/car/neta_l/values.py": "1bfe32f0a89e0c078636a5476768a61ffc00c1eb90630460bed26e4cffe1dab1",
+    "opendbc_repo/opendbc/car/nissan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/nissan/carcontroller.py": "f23950749ed9089fd44a48f2af7c10e63d42fef0f11380d88d850fd2d486e71f",
+    "opendbc_repo/opendbc/car/nissan/carstate.py": "773a18fa87211bfa90b189b596a18430b13038e0d9b33a81c3daba05b9e38e97",
+    "opendbc_repo/opendbc/car/nissan/fingerprints.py": "0c8ca2d67d181c57762067c8ade83a58fc155aaedf8662ebc5d141c968e28e14",
+    "opendbc_repo/opendbc/car/nissan/interface.py": "ebf74383467b6bd525a5d3d7cd7270d37402d08f59b512ece476b8f65d124462",
+    "opendbc_repo/opendbc/car/nissan/nissancan.py": "df96e8cb0540f9f318195ef2bf11a814eb85161987bd14ae12ba91894e505a76",
+    "opendbc_repo/opendbc/car/nissan/values.py": "02b8a1d02814a2e8c4bd37d07ea9855278fa11150c486d4f64dde548ade3f5ef",
+    "opendbc_repo/opendbc/car/panda_runner.py": "b61ef0385d12335d79cf819195b49b8234752e273dd3e61f6ff13dd7dd1adfa1",
+    "opendbc_repo/opendbc/car/rivian/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/rivian/carcontroller.py": "edd9e82cdd5ccb23f4667439e8913fa907584262191a3abef012d889060367ca",
+    "opendbc_repo/opendbc/car/rivian/carstate.py": "108925bb08e1e7d9a9a5f07479ca9123fdf38388a2593b3593a4aeafc841113a",
+    "opendbc_repo/opendbc/car/rivian/fingerprints.py": "680ff4c5055728c2d80f2ed23b03b578d2a69c6eea987b2526e2885bd5c44888",
+    "opendbc_repo/opendbc/car/rivian/interface.py": "3d9e45e99fa989d13e90aea34f09561b26681c6ed3eb25a2dbf40774c67b5560",
+    "opendbc_repo/opendbc/car/rivian/radar_interface.py": "761a497710e93f40451f1c5a289731dad235f64a13d9ff50da31416c69c90dfa",
+    "opendbc_repo/opendbc/car/rivian/riviancan.py": "a6477ceb9a2ceece54e7e1fa24a7c1798b55ecb2749cb6e602c414ada40993a7",
+    "opendbc_repo/opendbc/car/rivian/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/rivian/tests/test_rivian.py": "e36a6eb5b39acf9f60d3179faa91d2d27f2ff104cb5bb3395bc8b63a586ce658",
+    "opendbc_repo/opendbc/car/rivian/values.py": "59be73fdd5b0ebefa04d562e1c57f8efaf840c8a90f79bebf7e384652d57b8b0",
+    "opendbc_repo/opendbc/car/secoc.py": "b0d662ae8bc516e6e3d0a300c0b0c3029e930689aba6e38916c5ca1ce3a02e5e",
+    "opendbc_repo/opendbc/car/structs.py": "8272c6430ea6a89b331482f1506efbf3eb40243c66e3c5253aff6c2a6ade11ea",
+    "opendbc_repo/opendbc/car/subaru/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/subaru/carcontroller.py": "4a554e20201be6c5dc31adeb940153f2ca31b29b7d45c57ed1b0e26ff2b08f0a",
+    "opendbc_repo/opendbc/car/subaru/carstate.py": "9b317814debd418441214510f78474c9d17580b12d4199baabe931ba9920f300",
+    "opendbc_repo/opendbc/car/subaru/fingerprints.py": "a53ff13b800019f0fe569bfed089fdf232f6fb221fa1e249a6cb5f905399980f",
+    "opendbc_repo/opendbc/car/subaru/interface.py": "a43bbefa15a3be0b62969d697b3d3127e76da2ba522713a0ad4c616dea95348e",
+    "opendbc_repo/opendbc/car/subaru/subarucan.py": "d2f09a089817fce6f5664e1843a06af30eb1d41b89362413c123747199b33572",
+    "opendbc_repo/opendbc/car/subaru/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/subaru/tests/test_subaru.py": "a88454b3e9dd4af0ad06ac0a88a818045711f38d4043416f67ee203a210a816f",
+    "opendbc_repo/opendbc/car/subaru/values.py": "ef8f3a007e9e6c9c347fbbe51cfbd5f5a3cea83928f183025b860972d9becbf2",
+    "opendbc_repo/opendbc/car/tesla/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/tesla/carcontroller.py": "c6228592a1e17a84213fe579315c4e57b05b6751b10e7b2d1e2f5f539f166f7e",
+    "opendbc_repo/opendbc/car/tesla/carstate.py": "fb585ef7ee33d8f600f604b44321e4601ed2ccbe286810a0facc326fe9c63097",
+    "opendbc_repo/opendbc/car/tesla/fingerprints.py": "9c00faff4672b034f87a3e0ef881f6e39c6937ac59653606ddef19d54c4072ed",
+    "opendbc_repo/opendbc/car/tesla/interface.py": "3f7035b77f4373c534fbc85b13205b11d12add9caa1d0316f7540f41fb7d095a",
+    "opendbc_repo/opendbc/car/tesla/teslacan.py": "2e05ffdccc6e900e97a54c5255b4ef300aa44965b3575c968ac97f753e447d2e",
+    "opendbc_repo/opendbc/car/tesla/values.py": "823a8a31c40ab141717c889f31f3e76be8ba26265c7e2f60786770ee5e6607f0",
+    "opendbc_repo/opendbc/car/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/tests/routes.py": "7421db98391cd66e897e56edc57c117e2b0962f8b39efbe4e44f144ae91febfe",
+    "opendbc_repo/opendbc/car/tests/test_can_fingerprint.py": "b9d7ef09462eb75061939f26474b72a69e548b1e008c4684d490092ae50aa495",
+    "opendbc_repo/opendbc/car/tests/test_car_interfaces.py": "e76fc97df3bb89e11e33176d3df9508d7b6df4fb7db55352a5eef6721258f55d",
+    "opendbc_repo/opendbc/car/tests/test_docs.py": "b18e29182a3ac3a4bdd586031850aa2bd873e30cff0083322f0e5938a68aa962",
+    "opendbc_repo/opendbc/car/tests/test_fw_fingerprint.py": "2abe2621903cf1255738f9eab3d362d8ef0515b5b72e6699c2af81e45e1442e5",
+    "opendbc_repo/opendbc/car/tests/test_lateral_limits.py": "bbe123a0923894ef53bc4c4dee3d35430ce0c4300ea86023239f4fc57cba41fb",
+    "opendbc_repo/opendbc/car/tests/test_platform_configs.py": "9a0eb35955c5fc77149987897aa6bb779b64350a52434d7b61957f9978928e76",
+    "opendbc_repo/opendbc/car/tests/test_routes.py": "366f48842575ac7dbf90b7d5be268c9f0eaf3513513c772074fa672580a468ed",
+    "opendbc_repo/opendbc/car/tests/test_vehicle_model.py": "fa7707219f1cfc0f17865a95ce88b5dfaadb4ddf7eb3c03b5e07ea7d88ee68d7",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/ACURA_RDX_3G.json": "163efd60a88d63058be6d9ae0434db97798398179ac6cf0db6aedea650b1322e",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/AUDI_A3_MK3.json": "0116a52df183b4dd6d8131ff41204619a07c9942704b67720bdab6ba5712e2a7",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/AUDI_Q3_MK2.json": "8f3a27a0e58c34a9a31213f8a081aed780125e60a888d41eb8aef75cd54170b4",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/BUICK_LACROSSE.json": "dbdd554e510e02ce75d5b7e819b795cbff437bbf5dace3bc0ca7ee0de288ca60",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHEVROLET_EQUINOX.json": "e77f5a7fac533d3db650a144f0a6c28fc448b96ee4736c6928bbf7f2c03894e6",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHEVROLET_EQUINOX_CC.json": "e77f5a7fac533d3db650a144f0a6c28fc448b96ee4736c6928bbf7f2c03894e6",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHEVROLET_SILVERADO.json": "afeb20d07bf933aa8c0c4832ac6c71fd5cff228266213ce860cbcef90be30152",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHEVROLET_SUBURBAN.json": "c78543a21245493d5701f1a097d07d56556d715ee7cfdf484622c2a95fc5d2bf",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHEVROLET_SUBURBAN_CC.json": "c78543a21245493d5701f1a097d07d56556d715ee7cfdf484622c2a95fc5d2bf",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHEVROLET_TRAILBLAZER.json": "2a8dfbfb840e76e4711e59a646dcce7550772b31139c94d06e75edb05b7c5301",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHEVROLET_VOLT.json": "71e147ee93945f568817244127090991958a12b2c3ed5ef5c0a66f38b81e63a9",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHRYSLER_PACIFICA_2017_HYBRID.json": "be06abd3d1bc855f08b1592aa69486dfa00544f19b64527c4171d55b0b8cb2b9",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHRYSLER_PACIFICA_2018_HYBRID.json": "69570c5112d7b72a567bad11dac0c395d1dc4bc8c3a53a4f4d37b6a6d40ed4f7",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHRYSLER_PACIFICA_2019_HYBRID.json": "430b5d511db89c1def7b9c3b2507e727b13feeae3cd142922f6a4ed367e44a05",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/CHRYSLER_PACIFICA_2020.json": "085b421e9bd309f38bb7e31078fece120d5513591d910ffc1bf64bacc3044fcc",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/GENESIS_G70.json": "cff79710e18476c5e1b66e607b5c52325287e36f045cd1049e1a66e6b8de8869",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/GENESIS_GV60_EV_1ST_GEN.json": "116ab855e686615f9f1fc2d35a69fbbb360769689a4f4ba77be1ba9e2cb4a854",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/GENESIS_GV70_1ST_GEN.json": "e9d8fb479137fb4eaa5079ca81399c13815a1e4cc5d45e37d9e5a74398a20d0a",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/GMC_ACADIA.json": "7d63e5c21503dd8a67f34b12877183040fd00f3586e747b9e751b789e11849fd",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_ACCORD.json": "c1265ce9b4787a67297ebe84b2c0b9e7217d11f7e38a3fcac36e05ce4474f2a7",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_CIVIC.json": "108a690e8657bedfd52232b47ad469d6cf037e2dcd14c348e14bf329b5ad23d3",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_CIVIC_2022.json": "382139917a1ce66290bbbd3f9cc9567e3745797f6027bbb523ea5d46518adb3b",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_CIVIC_BOSCH.json": "650778d0eb49f899831c0a004e452810da623ea6c6e0014a8bef6454e2a96ff3",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_CLARITY.json": "3f27734edb7a0779f8083aa7589920e86bae1a91bf9fd588ca3ce0ba8ec01a57",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_CRV_5G.json": "c107eb3e064093490c642d4a90d3415aa4b76deb1756529683b6a0cd6d9bb80f",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_CRV_HYBRID.json": "df9047db77eb6309bd50987ce39f51a5a517db01c425aea7443da3256d94c156",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_HRV.json": "bf2429234ec98540e107aa86c5befbef6914e78c0a1710f87453365ad223bb95",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_INSIGHT.json": "e556ce6c4670c1d79b7b4aead9decd6e0e04c8a6254433f0d9135c383e076f15",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_ODYSSEY.json": "32c9e028bc8c8fbddbca4c8684bc28d07a5fddbecd84fea29ea42e41b74c0410",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_PILOT.json": "750249fb49401bd3a52e400ea4b41cf2cd0156ee7c22ae70ba281ca0aecabfa0",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HONDA_RIDGELINE.json": "ffe14ec4a07dc0871728701c2c363e58e85d07d149d53bd8ae15701505b4fcf6",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_ELANTRA_2021.json": "2307e8826e45be14930a5e1c29b9d91fd90e5546710416e8180af7a0583d421a",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_ELANTRA_HEV_2021.json": "2505a98e189c307403bb9edfd7236bab1ab5a9061bea1c254967d41f5b67365c",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_GENESIS.json": "dc17449be77e2af532b81829833426469eb2e06ac8303fab0d7da75ce665be84",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_IONIQ_5.json": "dcc6961a1a8cae68a15fdca9596f46ec9630339858ddde58bb9e346eae437aa8",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_IONIQ_EV_LTD.json": "f9854b4e7c98d297df4c63ef6e504cb9a38a1f42fcccb88c3e2ca4e340aef38e",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_IONIQ_PHEV.json": "e283d282bea463cdff4d98ce2573e2019ebed8e7e7a07dc0e2953fc556feeee3",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_KONA_EV.json": "7084039a01e6c6628b21e6ca85bae3d646df8bd2fa9d4e86ae6664352852b769",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_KONA_EV_2022.json": "38646cb8e7aeb7035f960c1eb06e2f3922aecadd7717bba110c99276e512589c",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_KONA_HEV.json": "3d2c88140bb5bf1b2898e0d8c0fab47a7d2096aa354efdc33969b536855d426d",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_PALISADE.json": "ade61eeb60b5b0250fb945f80d5b14e733e6175cd9c2d5597394ece09b7bb42a",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_SANTA_FE.json": "0521f6352b4e18f521e54f5b05032549db875e863548dba723fd0964a08b0578",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_SANTA_FE_2022.json": "51fe31086d28a565d6849ea311a9aaa5c1f8dd8022ee0bd1e510c681d97851b3",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_SANTA_FE_HEV_2022.json": "b4ff4f53080c78444acf43c3deced8213af1d5fe93ad028faf7da387ae89b7c6",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_SANTA_FE_PHEV_2022.json": "8e98306b87fba05cb8af3753de4ea5f0467c06eb6d401b34f453fd30f5dfe0b1",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_SONATA.json": "cd7c42c188f1e7a92d1958582be2c76b08a3caee2ea586e81ca950928b1efdc9",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_SONATA_HYBRID.json": "09022088fc334202fa2475a89a4c68e829f2b4e6145e7ba02dbc9ff089fcefe9",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_SONATA_LF.json": "4491d04a5acec359b5472b3f8fa813675ebebb9e6d8ece16831aa5275005d00d",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/HYUNDAI_TUCSON_4TH_GEN.json": "ed3c1ea4ee1cad494e32f1bc4acc41c557abdd77111c89d897a3179d99828cf9",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/JEEP_GRAND_CHEROKEE.json": "c5d5ce8bbb2bb3a17e09585483346f2f2616a1bf3b1978d7232cefd182e9c2e7",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/JEEP_GRAND_CHEROKEE_2019.json": "14bc2a5374dc80b9c20cbd986a4d0477f59e73e90b2d4918e9fdc228029ea809",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_CEED.json": "1a8a4196d0093301470033e619f1050308fafd9265e3c50196153aa65bccfbe8",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_EV6.json": "1b16d459559ae7a82097847c9f18a236a20d8a19f6e43c94809443f227dcc2e9",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_K5_2021.json": "9f57a16bb0a8f83494ef4eba11dd79e33d88aa1dbf0b4ea45bb511d1fceb3046",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_NIRO_EV.json": "4f70e7595db9a22f64c645929088c7d974e204986874abcd4fcd98c9e0b61e1e",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_NIRO_HEV_2021.json": "3383d5524e6aa659bfbb585c16993d94e1fb12038a395cdd1cab8d8ceab5d3e2",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_NIRO_HEV_2ND_GEN.json": "616de632566a6e056cd077a4d8dc7c94ecf746cfcf710c00cc316ca1208d1f21",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_OPTIMA_G4_FL.json": "c28106359b107a712124933244cfed8631db0d9b038a3f8a9a109a773f0d5976",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_SELTOS.json": "7fdbdbdf365f1cebb543cbb8c8c719219889a5aff49c7a19453db0261ff16d92",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_SORENTO.json": "500bfb130b8c0d38fd07016f46ae48c72ecfcd6bb5f1c07def5046c338968a32",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_SORENTO_4TH_GEN.json": "1c5332878143de6f34da1b14d1c3cd3823abf529dda1436c72661870f668d532",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_SORENTO_HEV_4TH_GEN.json": "1e906b6e70e5a4373e966b260affc1b446f96367b4c8b015c77c9a66cd1c3765",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_SPORTAGE_5TH_GEN.json": "ba8da02009a0777ae1c2b2f0d0f5787d2c5adcc7b9b2ffcba38b92ec140f62c9",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_STINGER.json": "2c11289baa92ce29bef75d4bad3fedfabdeec9839a66375e8d981a3ed6e5e1d9",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/KIA_STINGER_2022.json": "51f32b4cf8c272f6afa22c01c9520236a6a3be4aba7100d4d892de8d3275b299",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/LEXUS_ES_TSS2.json": "090794d5e7bb88731252c6272c3c4fe36647bb15bfa0e6030ed1ba991de5ae97",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/LEXUS_IS.json": "1d31295eb518a119b1989baab1febc195b39c6b7564bd60497877990f9bd19ac",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/LEXUS_NX.json": "8b445c16fccd6d1cea507c1d0ae51b14d9bbff3f4b9583bc7e5ae7a6c3f80a7d",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/LEXUS_NX_TSS2.json": "9db97e8df15d99a9afc3b41e07a67d9ceabb8ae134d31f11662bd5a6b8adfe01",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/LEXUS_RX.json": "b58e8229f5556e3053a3e1f732503517f051b200e7e74f0d53c5c392773213da",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/LEXUS_RX_TSS2.json": "8d67f79a9078d1c2f17382bf9ede911eae3f915c0e07a6d721aaebeb496316ff",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/MAZDA_3.json": "5c9620db69f219d211b9bf6ea820a521f6483fd49bfe207e61e8e62c2d6b89f6",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/MAZDA_CX5_2022.json": "6ccb41eb067b4d1880f02a88329a95963e722a974c72bf2107ffeb6e7ef48843",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/MAZDA_CX9 2021.json": "c665fde0e3182238ddf1edcbd3da8e6c00073d646f5d4e647304f87aab8603d3",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/MAZDA_CX9.json": "5605d525009ddc744e7b88d5765373c4ca5610fb55321fa1222e94f82b10d4dd",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/RAM_1500_5TH_GEN.json": "38e7a4ee0c7977b6384fe0c7c83e3c5399d9f40546ae2708491f5e95c9ac29bc",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/RAM_HD_5TH_GEN.json": "cbc0a3bea3c65206e6d7cf776f02a3697de8df7c9aeba187e0d3d30ce3e3b622",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SKODA_KAROQ_MK1.json": "e4f765bb970a0825c18d964d84c7aa04accc95db22ceaba6f2f7dcab51bd2576",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SKODA_KODIAQ_MK1.json": "aa0d93990cc5b8b0192482c55c8af9d8a9d06952b393979db9c69fd2d0bbdb76",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SKODA_OCTAVIA_MK3.json": "fa552dc5ef85c38e2fa5d6647ec914f4e8fa90697442dba0b676eb4666be6a81",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SKODA_SUPERB_MK3.json": "f15cb3a4a73c11974d9a7e6f31bd6e6434e716bcd1e40d448f1eb6376263c2be",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SUBARU_ASCENT.json": "707222043e0556c961bb1dc04cfac12480ab0d40f24d5a9603f02656807f3cd1",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SUBARU_FORESTER.json": "353dd6fa317f71153abf4cb90b267b7dbc5f4bae395a86ea5f7cfba547b3c024",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SUBARU_IMPREZA.json": "a193154df30816cd3d07d1d4cf84cc42b7fc7d1593132c960578e602e60e2db8",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SUBARU_IMPREZA_2020.json": "2156a2a2bc487a8a1f4053db157d022dd8e5d6a6ceefcdc522b227dc22aa93d4",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SUBARU_LEGACY.json": "763cf4c496872518414a8cd9d4a4b52cf768e534e5cb04b0c15d84c01d875b11",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SUBARU_LEGACY_PREGLOBAL.json": "467f2b771cb4aa7a2a55bf81d8729423bccab2afcc3607f1528349472c44adb5",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SUBARU_OUTBACK.json": "6faf043adb9c5ea9a469c63d2134070f59b46542caeb1611894aece3ed38ace1",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/SUBARU_OUTBACK_PREGLOBAL.json": "72ec6cddc3d09de0f4478aeece70d1c312b72cfbd01dfe586a1c3af83698d5e8",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_AVALON.json": "c4acaecdebc439d6ce3d8197c54079c532eb6b1400e38907e63ee053f0046c5a",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_AVALON_2019.json": "50f16cc954e85573d3159a360b5ae162f868b5cbf85f3769414700ea7b1b7801",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_AVALON_TSS2.json": "9d4f60835c8831216eaa4e9f856907d8e42fa99383c28e1e39079d8ee4530b23",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_CAMRY.json": "0a1c838b56ca2965c495fe443d59701581d8277f5ee122827aa7690ee28822fc",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_CAMRY_TSS2.json": "68b989534a4f9309c751774ba1a88368ec61d27713771e27716b5f201c7e86ff",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_CHR.json": "16471e67ff3cfae565eccbe33df411655731ff05c536685dafa5d999070d6474",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_CHR_TSS2.json": "cc18bbd27b699d29e4d97bd153700dc031d862877c23d0944cd69fb03ab0a6f3",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_COROLLA.json": "ee5a0bbd1c8b1ac6d26e19228ceff1aa246012f886dd58bafd2963ffa32bcf8f",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_COROLLA_TSS2.json": "0701006db555f68a724f5d85c9bd7b85e739b82e4d19657ca3b47a1aa930d836",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_HIGHLANDER.json": "10dfc422088ebe06997316ed5271b7dc8c52be7d11fe67779ab0ff21c158c028",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_HIGHLANDER_TSS2.json": "0b91ce5fa6e0bb8656a5d899ea730d3031a2dc26fe04c11039bfdb30cea24c5c",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_MIRAI.json": "f061c0b3526708c866eaeee37fb23a36a53a3f612affac482b338afc3ef3e5dd",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_PRIUS.json": "471f6ebb21972fd53d4639323f43f7cb60603e49ec8e1e139c2bed581a78174f",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_PRIUS_2017_b'8965B47070x00x00x00x00x00x00'.json": "ae0802c42a2cfa18d778f6378d5f03d336ea3009d9e73952571798d784a2da94",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_PRIUS_TSS2.json": "6bfa3447fe8032b8b42c26ea0bebea54a05aff3930bb23cc8083de723dd3c812",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_PRIUS_V.json": "afa1010912e891ef7cc535b1972971bbf9f50454ca67caadf56a19747858c3a4",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_RAV4.json": "28abb689d0c4643808ee663bf5ab912d3ac0069a174371a5e907d3afa9cf8b69",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_RAV4H.json": "12da403df28103593d1e75b9cee2a59972653a19d4c7f137ea3d7bc124761992",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_RAV4_TSS2.json": "06721e192ce43a4b493ec221f8eca8b096c3808724ea681b740d209d5dce0e75",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_RAV4_TSS2_2022.json": "6b596ecc7080c00ad5663806c53138f38f8d1f794790c229f896fe4ead902923",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/TOYOTA_SIENNA.json": "12b63a85abd46ee779c6503ede1561400aa854e617802b66a434f98c5ea3ed2d",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/VOLKSWAGEN_ARTEON_MK1.json": "cc394f4f02a46026968c100d2796e22c2dbfadb5710e12feac70770b7d757fb3",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/VOLKSWAGEN_ATLAS_MK1.json": "3722ae358e4daf30f84f1e2b2e3833f00f720d7bdf724626024f3a3c9605a7b2",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/VOLKSWAGEN_GOLF_MK7.json": "6d2896b959e525bdb32c1fe43c20ddb4feb31bbfff77fbc6b03668486488595d",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/VOLKSWAGEN_JETTA_MK7.json": "f31bbe08fbdda42ecd0a8a83ec056a2c5d5fd77b5010021dbc2b53802d0d7f16",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/VOLKSWAGEN_PASSAT_MK8.json": "046cd6c8bbaf586282e3ccd8d84030e0e7100f91117adedd5251a699823dee2b",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/VOLKSWAGEN_PASSAT_NMS.json": "737e6038e8500511db45744de1811467af31aa1f55b1e979a3915f7d4d200f53",
+    "opendbc_repo/opendbc/car/torque_data/lat_models/VOLKSWAGEN_TIGUAN_MK2.json": "17b9e0de4eef19281ed538ea0c48de3f44105abdb096ed43eefa101457b38b4b",
+    "opendbc_repo/opendbc/car/torque_data/neural_ff_weights.json": "32819e1091580e3dfde92f8199d4d519bd7bbc6581087f5f116ffbb81dc5b5cb",
+    "opendbc_repo/opendbc/car/torque_data/override.toml": "dd0ce83bb34624219dd225b138cbee533419685db8fb9b4e3c027b70fe43a685",
+    "opendbc_repo/opendbc/car/torque_data/params.toml": "92b28e114d92a789279c40c9f826cde5bd676ce18c34254d47316b52ada0dea6",
+    "opendbc_repo/opendbc/car/torque_data/substitute.toml": "1666a719bba5b8887a00e335d0f5232e2a633b8c0ae5075882530e8db1a830d3",
+    "opendbc_repo/opendbc/car/toyota/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/toyota/carcontroller.py": "6c78cf5a7e092685a0f83fd50616f8e17d13ecfbba763fc10746aa03de74f60c",
+    "opendbc_repo/opendbc/car/toyota/carstate.py": "057cc10985e792fd6c75e873a4bc5c272b3fded140cae6c1474dd6c1c7a873c1",
+    "opendbc_repo/opendbc/car/toyota/fingerprints.py": "6e9db2ee630d3105cfbacd2e1c1f0ec399bc3a29ab0d29449c88caf49060b886",
+    "opendbc_repo/opendbc/car/toyota/interface.py": "67ecf7d0d3c89c6680bd6b93433e6540800fb1cfe5b031e30dd7dcb6ff783c32",
+    "opendbc_repo/opendbc/car/toyota/radar_interface.py": "4587656f3403fb0f022e89b3e90b96230714152684f7a6c507ab08d7a48f3f9b",
+    "opendbc_repo/opendbc/car/toyota/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/toyota/tests/print_platform_codes.py": "4f188ee681fcdd9ec09fe4770ac2e438d801337aa8e4e2fed3da31f9fd77f8cf",
+    "opendbc_repo/opendbc/car/toyota/tests/test_toyota.py": "21130695044c6acabb71a283542a2dfe150f5ab2922ae5788e638ca0d8a17a66",
+    "opendbc_repo/opendbc/car/toyota/toyotacan.py": "8c8f796746c84f78a6c1c373487a1ec344c4036e5f491a452164f8979725de83",
+    "opendbc_repo/opendbc/car/toyota/values.py": "104de26d7cb68c3bceecc75df5e63d19035786ba70a248fb27de13c55b8e05c9",
+    "opendbc_repo/opendbc/car/uds.py": "c47c47f8fde7d3beabe2e78ca35b200a07d370f5e376fbd8ba5cf5e68399349e",
+    "opendbc_repo/opendbc/car/values.py": "075a978ed95c1fae6253a02998afbafb5f920f262140664cb6b871c80e57b713",
+    "opendbc_repo/opendbc/car/vehicle_model.py": "d7571c3b4b4a41721937ab2232e1bb53bd3e543fd9da289fa94771062659ed41",
+    "opendbc_repo/opendbc/car/vin.py": "51e3b3c2dd2e2f48a4ef923fcee3e95d68e49a7096ceadb1cc92c231dd3ccacf",
+    "opendbc_repo/opendbc/car/volkswagen/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/volkswagen/carcontroller.py": "1f3425d7537b36b2f78b41357748d5750a84dad2bc2e3ca53a22da8998641d2e",
+    "opendbc_repo/opendbc/car/volkswagen/carstate.py": "72df27f815000380b1e2eeb019030fd7e1fa00e56359f720e94232955b07eea2",
+    "opendbc_repo/opendbc/car/volkswagen/fingerprints.py": "c2167b83754072e4c3a7e28b6f176137a2f29e10891fecdb5230b48f8c8a5540",
+    "opendbc_repo/opendbc/car/volkswagen/interface.py": "017f9218684c26e59efe3fd8fed56dcbe73c4c5a91976e1305f7330d14335bf8",
+    "opendbc_repo/opendbc/car/volkswagen/mqbcan.py": "d4251075fbccb1733f3d06d0ea15b9813b0b24d31bafb2c3153938427fbb0e02",
+    "opendbc_repo/opendbc/car/volkswagen/pqcan.py": "1713212d9b97af2551d3ccb328051fd16e6f47f8e3db02af60431385c170e9f3",
+    "opendbc_repo/opendbc/car/volkswagen/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/car/volkswagen/tests/test_volkswagen.py": "df478a1cf1d7a2ab5e9b7ff37282b3c6a298adacf041e5e121c57fa1df6d641c",
+    "opendbc_repo/opendbc/car/volkswagen/values.py": "60c5c0d5bd32ac8fff3ec017c4aa6420f45146219b7868a30640fe4328890640",
+    "opendbc_repo/opendbc/car/xcp.py": "b3835a5440e7939bf62c33cc30e0b3e2748295adbc5aecc878245dd7029fab64",
+    "opendbc_repo/opendbc/dbc/ESR.dbc": "e02b01a53b444570e4a48b792a47ed4284b0a387b03769e9091a6304fbccf676",
+    "opendbc_repo/opendbc/dbc/FORD_CADS.dbc": "02ab398a43480da5f43f169af2e86c685981b6a81f0e10b761aa68b6f7f85d51",
+    "opendbc_repo/opendbc/dbc/FORD_CADS_64.dbc": "d1160a25469f155dc866823109b756085798c1275aa5d0a6038add6f73b70d07",
+    "opendbc_repo/opendbc/dbc/README.md": "740a11f4288fd0021e3aa37b5e877a6209f5f76e511d86b823fc857fa7bea5a4",
+    "opendbc_repo/opendbc/dbc/SConscript": "df75e01f86ec4720e40257361798ca5eea403b2024b3a65977f5b748f182c79e",
+    "opendbc_repo/opendbc/dbc/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/dbc/acura_ilx_2016_can_generated.dbc": "a4af53d9a2a348b5397b56e28e8d001187939bbc8506d5e8b008649edc305b0e",
+    "opendbc_repo/opendbc/dbc/acura_ilx_2016_nidec.dbc": "4b37e75697199b2655cdbb4d2c4301fc883d025f9063a5e93d79e336ed75311e",
+    "opendbc_repo/opendbc/dbc/acura_rdx_2018_can_generated.dbc": "32fbdf2ad027d9dfad67c7a958a8d56169916c77d57a2ed87243832cfacbdebf",
+    "opendbc_repo/opendbc/dbc/acura_rdx_2020_can_generated.dbc": "509fc1db942087b8a3817a21a3329084a601ff05716175859f1180e57b2093df",
+    "opendbc_repo/opendbc/dbc/ars513_radar.dbc": "eba0eaabc3aec51973cf525e9279219f4e431afae5f43391a4efe3ccd54d78f8",
+    "opendbc_repo/opendbc/dbc/bmw_e9x_e8x.dbc": "b27ea0249b949e8cc3791f260bf0535433d15c0a70c0847435d47d696e199527",
+    "opendbc_repo/opendbc/dbc/cadillac_ct6_chassis.dbc": "82449fe6885d061c63decf4e7d5aa99ab98db94f848bd0de97f2ee6eaee3a153",
+    "opendbc_repo/opendbc/dbc/cadillac_ct6_object.dbc": "384b0fe15aea7eba7698a18563ced000e7216bab764d03c5a2bc44c1b012015b",
+    "opendbc_repo/opendbc/dbc/cadillac_ct6_powertrain.dbc": "a36aa30d478fe5295081318531c0e1e979020d7c58949bbac95404afea8da7b8",
+    "opendbc_repo/opendbc/dbc/chrysler_cusw.dbc": "22f64f073af456a9acf4c88ace0da76098737e39a12167182ebac820db2f76a2",
+    "opendbc_repo/opendbc/dbc/chrysler_pacifica_2017_hybrid_generated.dbc": "a3c0f44bee1df467acdff9d9869c9ca083c4f9888b8e46525988337c4bd9d486",
+    "opendbc_repo/opendbc/dbc/chrysler_pacifica_2017_hybrid_private_fusion.dbc": "e83342753eba1aaa129e73e65fb2b4ec63dd94fc3551dc7327eabee9d6384627",
+    "opendbc_repo/opendbc/dbc/chrysler_ram_dt_generated.dbc": "66feb4d897943ee4133cc3c6189b0d86149508d08092249a7b7f7cee88290137",
+    "opendbc_repo/opendbc/dbc/chrysler_ram_hd_generated.dbc": "71b472025f594e536360e48d62e48f685f15dc96275680a3e39488cb6e0a90c4",
+    "opendbc_repo/opendbc/dbc/comma_body.dbc": "0a5bea188772230e122099106560e0208d9b8452f0d1306e3826811e6c51aedd",
+    "opendbc_repo/opendbc/dbc/fca_giorgio.dbc": "a45e2c35ab185e09b506275f10b5ff832542eac02a04236366f178afda61aa4f",
+    "opendbc_repo/opendbc/dbc/ford_cgea1_2_bodycan_2011.dbc": "d577cd2f66c184dab85b38c023afb2c4c801696873b2d44d164e9ce0bad7d055",
+    "opendbc_repo/opendbc/dbc/ford_cgea1_2_ptcan_2011.dbc": "49f63bb62672ea9dbe0af3558ded9da72602a1bef5154d0f61032c4d0ce320fe",
+    "opendbc_repo/opendbc/dbc/ford_fusion_2018_adas.dbc": "1b9ef7b678dc07fe1a8713ad930123bd7ce22d4cf0a7fbd467f2447e30aab071",
+    "opendbc_repo/opendbc/dbc/ford_fusion_2018_pt.dbc": "a2d2181dcad8d3863d1c91bcf407c712cfa2999b9f4c75d74a3bea02fe46d065",
+    "opendbc_repo/opendbc/dbc/ford_lincoln_base_pt.dbc": "31d9dda147c69428e868098f6ce4b85dc89f0be655dcce68b751ddbc23679416",
+    "opendbc_repo/opendbc/dbc/generator/chrysler/.gitignore": "ec40c73df73d0e47b006126c3c9d164671034d89e79741d35fb6b46695dc0a59",
+    "opendbc_repo/opendbc/dbc/generator/chrysler/_stellantis_common.dbc": "1aae9dc539f6434d4e0f8aca3e3c7b2272871a2170aedf5f7186ca8bff6c7e04",
+    "opendbc_repo/opendbc/dbc/generator/chrysler/_stellantis_common_ram.py": "e01a57265224d0923bd405837d9387d1cf555aaf35131cfc42074a3e70b015cd",
+    "opendbc_repo/opendbc/dbc/generator/chrysler/_stellantis_common_ram_dt_generated.dbc": "45f1c5f3d0d15b1da6b0e17405e571ba43d08bf5d1ef4280692dd201cb12a673",
+    "opendbc_repo/opendbc/dbc/generator/chrysler/_stellantis_common_ram_hd_generated.dbc": "cbef0486e51691042903f7074e7c62e8e1733088cbef5d41e66982addb66981d",
+    "opendbc_repo/opendbc/dbc/generator/chrysler/chrysler_pacifica_2017_hybrid.dbc": "e2acabc7d3d41adc515b564a09b9780f838eed16711984d7969f5cecb7dfe920",
+    "opendbc_repo/opendbc/dbc/generator/chrysler/chrysler_ram_dt.dbc": "91ece2a2d439176cbc5ee67f5313ff0aefc490512dd01e5444b22fdca29c164a",
+    "opendbc_repo/opendbc/dbc/generator/chrysler/chrysler_ram_hd.dbc": "6efbe9954a61d2def953c40e4f272c37b84eae0fecf483cd0960603e9ac38ee7",
+    "opendbc_repo/opendbc/dbc/generator/ford/FORD_CADS_64.sh": "3e15c4669be2507e4c471be2f0e904f4cf32e1699e15639d5f2b026d9101ec1e",
+    "opendbc_repo/opendbc/dbc/generator/generator.py": "c9c6db38dbd8d440c538bc88c0b14ee8aa8585b73fb506c7427673778cf49577",
+    "opendbc_repo/opendbc/dbc/generator/gm/_community.dbc": "0c5f4244341f6be7b063124af59cb9710ba338419cbebd6cc5661ef77b68b79b",
+    "opendbc_repo/opendbc/dbc/generator/gm/gm_global_a_powertrain.dbc": "7e459a9855e92c0cb1594b2c31ad360988b31a06101c21b13853d8b6f6cc7565",
+    "opendbc_repo/opendbc/dbc/generator/honda/_bosch_2018.dbc": "9a2d84c97fa144eddad227d21392096e43a63f3df6ef690fd3c5d22f9e7d4c7f",
+    "opendbc_repo/opendbc/dbc/generator/honda/_bosch_adas_2018.dbc": "f6ed62aa2f1fe3908ae338bd37eafb0d7d09f43a70c1f8469b25c180a56954d2",
+    "opendbc_repo/opendbc/dbc/generator/honda/_community.dbc": "c25447ecfab3db7b579712a2ce480afd607ea1fe9d0ee494f01d579fb40c2587",
+    "opendbc_repo/opendbc/dbc/generator/honda/_honda_common.dbc": "a2a85cb0ccb5c61fd7cdb6a2774f75f71416d40d511a3a0b59341a0690cc677f",
+    "opendbc_repo/opendbc/dbc/generator/honda/_nidec_common.dbc": "3d40cf7fd457a8ae05356d0f8ee730f6380e6aadacd4e6d4dede5f1994b31075",
+    "opendbc_repo/opendbc/dbc/generator/honda/_steering_sensors_a.dbc": "d3b4029da8abbe8cafcc9aff5dcfa85941e84cc564e19e49fb93692d490c3e58",
+    "opendbc_repo/opendbc/dbc/generator/honda/_steering_sensors_b.dbc": "de12385ecf99ebcaa344ee193fc33bf5e71bbf3f9a16ddfc3a34caccb0d47133",
+    "opendbc_repo/opendbc/dbc/generator/honda/acura_ilx_2016_can.dbc": "0a4beba1fd4a4886168209dc5ef54c8a5a23a8cdb32cbd7200132446a0b9641c",
+    "opendbc_repo/opendbc/dbc/generator/honda/acura_rdx_2018_can.dbc": "9a9906bcb3b0a966ec8dd47532697c4384bf18d67411057e36b524b4200d84f8",
+    "opendbc_repo/opendbc/dbc/generator/honda/acura_rdx_2020_can.dbc": "fc771618a2ef124554f011b0fe81c5cdb9fb60c8c9f4da37cbebed25d32288d4",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_accord_2018_can.dbc": "8de39e69b5e3d41751156a8cb7bb57bf3761f2bc40ac56e31bab7fafd99cd8d0",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_civic_ex_2022_can.dbc": "c254ef6a9470bdb0ca650e1f18693e54ab2b51cf603f924753bab362e83813d1",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_civic_hatchback_ex_2017_can.dbc": "d9ae994bff971c46eaa0bf11b2155c38f0a7fe8d53c72132f039c9d77ef1bc35",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_civic_touring_2016_can.dbc": "29f34576502daafb9424678058f1c1db9a20476d0b66b223fa14f061d16ebdfc",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_clarity_hybrid_2018_can.dbc": "1cd89b508bd8fd94d82bef43a6c100b3b9fa0adcb4690a3508ca9d828fa17038",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_crv_ex_2017_body.dbc": "24aa112541e4877841f553fbcb76195b048832dc08ca96bf471d134fd886abdc",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_crv_ex_2017_can.dbc": "c6aabc86e8fe8db7fbfc52511dcbbcad8e274b04720a8e972103bd8ee6ed7a81",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_crv_executive_2016_can.dbc": "44018575d075b1d1d93c82f15101eaaa14e301304ecdc00039c096b2ede667ff",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_crv_touring_2016_can.dbc": "06ff3957d71616ed1d65a7262e5fcd401ba496a4a09e12a858ecdeb3b4fc0958",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_fit_ex_2018_can.dbc": "d81426f8765b7173f59cd84bde62f1668dd71d5ee2c042f4e96218f82fc44699",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_fit_hybrid_2018_can.dbc": "91c7ad82f9501a5a52d535ab8addd8d2519766da6897e1c777a2e54a33b65162",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_insight_ex_2019_can.dbc": "8e49fc37bbfe165a23da971234ef6e8412c920a58b6ab46d14e376676ee455a0",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_odyssey_exl_2018.dbc": "a62bc5e2b6173214d99f86083064a57071c295feb3f44bb6443d8ed0af78b581",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_odyssey_extreme_edition_2018_china_can.dbc": "9ebad58891b10f25c2872a5cf4caa193515ee6a4a2b1454a1e0a03644518cc82",
+    "opendbc_repo/opendbc/dbc/generator/honda/honda_pilot_2023_can.dbc": "84f594e68fcf8fe2dd783ca19a01aaa74970f5c5279cfc486314a16788b27915",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/.gitignore": "a4508de3abda0067c0e05e2e311a573d99e2c87b9e97e3baa647bc9b72629f93",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/_hyundai_common.dbc": "3695308969bb4b1f797ee6a63144a3c0a9b4d947d77fb2c01f8e97d0890641ee",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_canfd.dbc": "fb8c626f8f69d42bde2a1e0856a01c0e9f6b11e65f30f8e262ef961a35ac9fd4",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_canfd_radar.dbc": "4cc931bd337559e6ed09e4d1cce3f82b09b1936d5b120d786c346a78242cef1f",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_canfd_radar.py": "9446491e20920ff32e2dbd5e13a0bb517d42c3bc1f1a14e95dd46ee9574c7508",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_kia_mando_corner_radar.dbc": "70413986ef286e679297d4bbd752f22434a988ac615c01e785879577b53b0d19",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_kia_mando_corner_radar.py": "d44df047ceb15bced5d172cc6a5daa070ed8bfee46d2c68094c61bfd7f4748b6",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_kia_mando_front_radar.dbc": "840c0200bbbdbb4e18bf4bd568eaee30df07c32d2ef2f5a7caaccddac49a8c09",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_kia_mando_front_radar.py": "1f891ff48ea981356446c6be695b74f7adf26ce06cadcbd72ddb82b2199fde23",
+    "opendbc_repo/opendbc/dbc/generator/hyundai/hyundai_palisade_2023.dbc": "c9ed79c180386544f9cf7a559d5bec6d7005641ee85cb9d0ed22ad5221ee5a73",
+    "opendbc_repo/opendbc/dbc/generator/nissan/_nissan_common.dbc": "20f92dfe52a6c236fe0b4f19bec71c182d6eab9c393b5eef17ef85a7ba67e613",
+    "opendbc_repo/opendbc/dbc/generator/nissan/nissan_leaf_2018.dbc": "35f4138a00ce73bce7185b42aaff9def7b0b0257877c5c6bd7302fed57c62eba",
+    "opendbc_repo/opendbc/dbc/generator/nissan/nissan_x_trail_2017.dbc": "85771c3305f67d9cdac85cc0fbdb02f29310a96ddef80eb7cecfc0ce606fbede",
+    "opendbc_repo/opendbc/dbc/generator/rivian/.gitignore": "ea41e64fb94f4b26c38da9fa64a03e049818a1a5d1f6c76e5ff011c1d86ee349",
+    "opendbc_repo/opendbc/dbc/generator/rivian/rivian_mando_front_radar.dbc": "939bee1f7f858503a59eac6dd83aa484bf0285f371c98c68105fd9f03d262e80",
+    "opendbc_repo/opendbc/dbc/generator/rivian/rivian_mando_front_radar.py": "9d3222dd9649deee56c258ec9186ca088be08553d7c7cba33a97e88f631c85ec",
+    "opendbc_repo/opendbc/dbc/generator/subaru/_subaru_global.dbc": "036ea79cffee4bb112a1a771e0a5dc3971dac2f5ae84c57839c725fb11dacd6b",
+    "opendbc_repo/opendbc/dbc/generator/subaru/_subaru_preglobal_2015.dbc": "e112dfff0a58d1d0cea0505a68d8c96d8c7ee79b50d3c6d1eafdd21574ea8d07",
+    "opendbc_repo/opendbc/dbc/generator/subaru/subaru_forester_2017.dbc": "d0ec21d9ededdc432a70399545dc42d4365405d6009683caf78705d7996ab08f",
+    "opendbc_repo/opendbc/dbc/generator/subaru/subaru_global_2017.dbc": "203c385263e906363b0c252227862da68cec757b80a7d7fe1ffc4b90d222f795",
+    "opendbc_repo/opendbc/dbc/generator/subaru/subaru_global_2020_hybrid.dbc": "0a3286370dfc9af5d1d968163a0006dbc07ef32ca74f28eb6cafbea3f5a1f4b1",
+    "opendbc_repo/opendbc/dbc/generator/subaru/subaru_outback_2015.dbc": "30619579bfc5b49223fe6a4c9615ff3d974f20e31051db069e64e7a819c97f6c",
+    "opendbc_repo/opendbc/dbc/generator/subaru/subaru_outback_2019.dbc": "3770141d6007137da2c920618138832d8e3b405a9696dc8900fe2cfb09fbd7e4",
+    "opendbc_repo/opendbc/dbc/generator/tesla/.gitignore": "9754d716b7e23d917248aa3a0fd89eea0afa6fb16ab30bd6917e20dcc6532730",
+    "opendbc_repo/opendbc/dbc/generator/tesla/_radar_common.py": "abbd789fec23799e60555824decb76f8ff7643b2e8b4ead64ec1ba754efdf3f5",
+    "opendbc_repo/opendbc/dbc/generator/tesla/tesla_radar_bosch.dbc": "982bbc332641263520bb1da6d2d4f1f16b3ed5cc6a9e27d724af44c3dd7e4b16",
+    "opendbc_repo/opendbc/dbc/generator/tesla/tesla_radar_bosch.py": "5a2be60178e5205e5b145f404bf81a8bb21174cea4d05c8d72f385c6b6653930",
+    "opendbc_repo/opendbc/dbc/generator/tesla/tesla_radar_continental.dbc": "fa5194764b0ae430a310ff455b8389d69bbb74d411a307f49fa33ad4e8218d59",
+    "opendbc_repo/opendbc/dbc/generator/tesla/tesla_radar_continental.py": "1d33e5ff4518e481194fc601da289acbef3337ab343ad13b25295f3781d33c62",
+    "opendbc_repo/opendbc/dbc/generator/toyota/_community.dbc": "f6dbb52cbb8986db06bed9112047b75d5612ccd61a053ffe11d059fe6ba603a2",
+    "opendbc_repo/opendbc/dbc/generator/toyota/_toyota_2017.dbc": "b3cc12f4feb4e0f322d39ebfa4708fc6fe269c430f73d0c71b3292518a4c4547",
+    "opendbc_repo/opendbc/dbc/generator/toyota/_toyota_adas_standard.dbc": "716f4163d8fea58bf5cb4ed79f44eabc8c6fb37941360c8b0ce6826ecafe67f5",
+    "opendbc_repo/opendbc/dbc/generator/toyota/toyota_new_mc_pt.dbc": "460c0501f4b190145cd864a2a22f3949695250d97bb121ae275f5f55d6f74ab2",
+    "opendbc_repo/opendbc/dbc/generator/toyota/toyota_nodsu_pt.dbc": "dc075a56433b893e798e74f0334669446d33175cfb0e7111495ebfeadafeac6e",
+    "opendbc_repo/opendbc/dbc/generator/toyota/toyota_secoc_pt.dbc": "eb99764f8304bd0b89f1bf0ca7b13e2f37d6ecc194e0b84c58e9ee1f347b7e20",
+    "opendbc_repo/opendbc/dbc/generator/toyota/toyota_tnga_k_pt.dbc": "bcf2197068651f654c1ae18f0427c600c8523ea49e39a70c7fa4fa2822d8c506",
+    "opendbc_repo/opendbc/dbc/gm_global_a_chassis.dbc": "173d2af9545c2cb99c603a2f1673f90ccb06930635ec9a4a218d25bbd725681f",
+    "opendbc_repo/opendbc/dbc/gm_global_a_high_voltage_management.dbc": "d56c119bc9d90ba4fb4b053fe1915217e98fe9a8aea06965d6b74650d2ab7500",
+    "opendbc_repo/opendbc/dbc/gm_global_a_lowspeed.dbc": "2befa6e42c3895524b2afe0ebc24f1c3bb5d6e2d2815ab2f9e33887a06b92ade",
+    "opendbc_repo/opendbc/dbc/gm_global_a_lowspeed_1818125.dbc": "ba7ff6736247699fa9e3ebe6bf01feebb72a0869961980616211f4251c7d2e06",
+    "opendbc_repo/opendbc/dbc/gm_global_a_object.dbc": "dd587fbc1eb222ddd1b91698f4d029508b3f7f4b848e6a898f864055f761fb56",
+    "opendbc_repo/opendbc/dbc/gm_global_a_powertrain_expansion.dbc": "f4236e99505acb4efe041eda96a83d0ad05599b0cd2545ef36dd1ede9b55b5dd",
+    "opendbc_repo/opendbc/dbc/gm_global_a_powertrain_generated.dbc": "75965c246e41188f416f2740c9967ae41f9ef7257a67e2c67e889e586d4cec49",
+    "opendbc_repo/opendbc/dbc/gm_global_a_powertrain_volt.dbc": "576f2843d1d100e10a094dd11ab7846b12ae6b3b16b58ae70858b494e082c43a",
+    "opendbc_repo/opendbc/dbc/honda_accord_2018_can_generated.dbc": "18babaf89060d916d65c8aa034563b5958ef8367b43cf6bee56e4f9db5d06c9c",
+    "opendbc_repo/opendbc/dbc/honda_civic_ex_2022_can_generated.dbc": "1170c67d8258afacee3b2f211013741cd820dac7a94de2e82b806d9a77ddd19d",
+    "opendbc_repo/opendbc/dbc/honda_civic_hatchback_ex_2017_can_generated.dbc": "8664a194ad5c0438dd5f294d6992daa8919419ac8c3de0c9363ec122ca431361",
+    "opendbc_repo/opendbc/dbc/honda_civic_touring_2016_can_generated.dbc": "1c2c7759fade9892e6cc6a9b346d21c5b95f9e5db10427822e8fa54c50072ce8",
+    "opendbc_repo/opendbc/dbc/honda_clarity_hybrid_2018_can_generated.dbc": "1bd72678d6276324b962fe72b239d1ed5c9c7731725d77d713deef846800067a",
+    "opendbc_repo/opendbc/dbc/honda_crv_ex_2017_body_generated.dbc": "09c0f530cf918df19b858d8cd862cf2c65f09d3252ddc0ec790acb1d10aaec0b",
+    "opendbc_repo/opendbc/dbc/honda_crv_ex_2017_can_generated.dbc": "21123ed10db3d766dcf7221bf4e36cdf5a01401f16bc1c5455ad84dcd603478f",
+    "opendbc_repo/opendbc/dbc/honda_crv_executive_2016_can_generated.dbc": "492871c324b781dd3ad6c3162b77bd719c127322e855b54edf4aa58870fdbc40",
+    "opendbc_repo/opendbc/dbc/honda_crv_touring_2016_can_generated.dbc": "8606350618fe7b8bf8ff24c41696f1c89b59c709206d0a800f42fc20c5069699",
+    "opendbc_repo/opendbc/dbc/honda_fit_ex_2018_can_generated.dbc": "0839f6a6d585787e6c133ea8be151b8063acf1068b57386ab8df7c55a39ffa16",
+    "opendbc_repo/opendbc/dbc/honda_fit_hybrid_2018_can_generated.dbc": "9870c5ca9679e529fdb765d3406c5e5d36cc4f1aeab21c44c340d40079664bd5",
+    "opendbc_repo/opendbc/dbc/honda_insight_ex_2019_can_generated.dbc": "89eb54a7168bab3e9f70a692701d0253b0faa11eeb7934618e6bd97f66f87c89",
+    "opendbc_repo/opendbc/dbc/honda_odyssey_exl_2018_generated.dbc": "1b3aff9771dfef51c8ad03c98bfb677d6ce4542724bfa8089e1496f224a507be",
+    "opendbc_repo/opendbc/dbc/honda_odyssey_extreme_edition_2018_china_can_generated.dbc": "b7aa7c4c3387e2cf775cd21f41bb95138e56b00a856983e21fe68dfb179cd538",
+    "opendbc_repo/opendbc/dbc/honda_pilot_2023_can_generated.dbc": "c60efbeca4448495b616c97e967099b837392371ae9e091c2328176fe0544367",
+    "opendbc_repo/opendbc/dbc/hongqi_hs5.dbc": "0ce3e4185428fd71f360ca8664af6ed508ec2f385459f11faf15bca668d96d9c",
+    "opendbc_repo/opendbc/dbc/hyundai_2015_ccan.dbc": "f4e946f2eeef85c0065bfd2a2e035bef4a1c3c99ea0744ffa3ff67792cbd521c",
+    "opendbc_repo/opendbc/dbc/hyundai_2015_mcan.dbc": "54257bbfd39257f73e447dd00208ad22250ae34833d2a9a5db4e9fa77ec4369c",
+    "opendbc_repo/opendbc/dbc/hyundai_canfd_generated.dbc": "54a025272806656b7157b9310102fa6209c45c21b3ec459116523439de49581a",
+    "opendbc_repo/opendbc/dbc/hyundai_canfd_radar_generated.dbc": "21bb4d0c16d4cc4a6f5218e9019d150aa36c70e9fe97acd75532116e7b529dab",
+    "opendbc_repo/opendbc/dbc/hyundai_i30_2014.dbc": "c932295d1ff851c0c9645ab11ee4570f02d4033f7c2481d4d226500302836f8a",
+    "opendbc_repo/opendbc/dbc/hyundai_kia_generic.dbc": "457d502ac0be96be9313e7dda1f7c557ee52785f36e91a4c888d3a9596474855",
+    "opendbc_repo/opendbc/dbc/hyundai_kia_mando_corner_radar_generated.dbc": "8f5e8788240b3f6a37dcf22987f76a78929fd9ea13dfe96a06f22a31a07fac6d",
+    "opendbc_repo/opendbc/dbc/hyundai_kia_mando_front_radar_generated.dbc": "aca5aa8bfe86957fd35255a8463ec4d542bf022bdf6d4c76072c6557d827d5db",
+    "opendbc_repo/opendbc/dbc/hyundai_palisade_2023_generated.dbc": "4cbc57bb6a677d37e02b2b30d2f5d8cb4bbc47d2dc83ae79da1e08b1ba8191c7",
+    "opendbc_repo/opendbc/dbc/hyundai_santafe_2007.dbc": "7ced6ca68c27e5a1cd10ac63c37beee7383d2cc07c501773b64f2568e4bd4596",
+    "opendbc_repo/opendbc/dbc/luxgen_s5_2015.dbc": "94f9e849c4380e93592dc268b9bef75691f7db214611a6911fcd8d921695ec4e",
+    "opendbc_repo/opendbc/dbc/mazda_2017.dbc": "1d6c9aa2b3665a7cb44d9deb49d3aeef84910522c2377e6ed1d38a1877b027b1",
+    "opendbc_repo/opendbc/dbc/mazda_3_2019.dbc": "0b1907f6351a30d20cd6fd201235d453ebf9fa4260dae5e770cf59db85f142e1",
+    "opendbc_repo/opendbc/dbc/mazda_radar.dbc": "08ca5712cc2453598df772d5f068c199adcc0c003a15ffd0db667c5605f509d1",
+    "opendbc_repo/opendbc/dbc/mazda_rx8.dbc": "c88d3f58135adcd7b109d8013ee61d0ec174fc95e2db02b6c80cde61ef4b8259",
+    "opendbc_repo/opendbc/dbc/mercedes_benz_e350_2010.dbc": "4b10becf2da8d34acbe075b7554ba5cbd1edd98825587da549095eacfc15c2ba",
+    "opendbc_repo/opendbc/dbc/neta_s_canfd.dbc": "0605aa63fd8bc3b6f53e7a37cd185a87a12edb3636baaee40a4dac58a0fe30c1",
+    "opendbc_repo/opendbc/dbc/nissan_leaf_2018_generated.dbc": "262048484b655c8138737329b7a9515148c847a5e4be60271efe1e0e54b97d40",
+    "opendbc_repo/opendbc/dbc/nissan_x_trail_2017_generated.dbc": "5ad2711736bbc3a28da2c1db13a6fd0b3d0563ad60086f3b32dfda48ae1360a7",
+    "opendbc_repo/opendbc/dbc/nissan_xterra_2011.dbc": "aaa496f6e17ceede0868bf0ddfb2221ce56fc327b16e7dd10fe932d2b00d987b",
+    "opendbc_repo/opendbc/dbc/opel_omega_2001.dbc": "025e767ff5cd9f54afc3a5290043a2b89e278bdddb85b8f2bd0a3382cd92a9a0",
+    "opendbc_repo/opendbc/dbc/rivian_mando_front_radar_generated.dbc": "fbb8888fd798d7538cbba28137b5a323be0b085de5a787512819337c1751d9e1",
+    "opendbc_repo/opendbc/dbc/rivian_primary_actuator.dbc": "174cdf2d3a3f9b0247cade8a97306ef57ce4583551695f85e904d0b6eda3f295",
+    "opendbc_repo/opendbc/dbc/subaru_forester_2017_generated.dbc": "28c6e86353ca80c66a5cf7dc3c89a5f75b2137a92c16715903c2ce28495fe493",
+    "opendbc_repo/opendbc/dbc/subaru_global_2017_generated.dbc": "38e8ae90c5637554c66fdd0da538bc77131a3ca3d9fd4b50516e3aaa260b8032",
+    "opendbc_repo/opendbc/dbc/subaru_global_2020_hybrid_generated.dbc": "7d170ff4dd4b9344ef58d4b301f8d93c602ef41f8e284b6d7e36a376ae7d95c3",
+    "opendbc_repo/opendbc/dbc/subaru_outback_2015_generated.dbc": "46703fff83d99ffade420a53e52e4e308fb8a15bae9fa89d07e2b50c5b034257",
+    "opendbc_repo/opendbc/dbc/subaru_outback_2019_generated.dbc": "a2eb0dcec75d02090869f77ea774f93a06cf4dbfdd79e4ba80b25491aec6bb6a",
+    "opendbc_repo/opendbc/dbc/tesla_can.dbc": "b20dd728c4105901917778b03029cba745d12ef2b69312d3fe881a3e6f1c9663",
+    "opendbc_repo/opendbc/dbc/tesla_model3_party.dbc": "5a5e19e2d4040f2983c28243f3ececf408cb65181df2d25d9c6622eeb4f7afa8",
+    "opendbc_repo/opendbc/dbc/tesla_model3_vehicle.dbc": "f9fbe6debedd32d0b4507f3dc17cf44f282f16180b6faf17fa7bba773046517e",
+    "opendbc_repo/opendbc/dbc/tesla_powertrain.dbc": "1c912acfdde3566ffbd4e8a00374484a118c1acdd5724459d04d31ac54e9cfe2",
+    "opendbc_repo/opendbc/dbc/tesla_radar_bosch_generated.dbc": "3745257484dfc984c424e2c7a2751e8ae550e58bdf4f02a075171f16ecd15417",
+    "opendbc_repo/opendbc/dbc/tesla_radar_continental_generated.dbc": "569e44301357fd789f6ec20520e8f73274410df818bdbc618ca51208b524e8db",
+    "opendbc_repo/opendbc/dbc/toyota_2017_ref_pt.dbc": "7e335f09b317f650a35f7764753c577a62abfe3697b337ebe8181b16e20b5883",
+    "opendbc_repo/opendbc/dbc/toyota_adas.dbc": "54e8c2807e08523c996ee10d8d1db87446bae036cdcfb0a99eacf4cc9af28a3a",
+    "opendbc_repo/opendbc/dbc/toyota_iQ_2009_can.dbc": "71ee3184660b382c71b257350e351522058201ef751506b3e6409f83ed8aa7ce",
+    "opendbc_repo/opendbc/dbc/toyota_new_mc_pt_generated.dbc": "f6a40ebfb7eade348ecc1f1a018de373d2c57b36c5af45cba6dda9e50833bc18",
+    "opendbc_repo/opendbc/dbc/toyota_nodsu_pt_generated.dbc": "693c5fee1d0aa69a99a54e6ebeacaec6ca6350d441094ff10cbdfa89b2f7e02f",
+    "opendbc_repo/opendbc/dbc/toyota_prius_2010_pt.dbc": "de2833ae521383952eeb596eae010f602f985bebea41ff62158a2501b0f857b5",
+    "opendbc_repo/opendbc/dbc/toyota_radar_dsu_tssp.dbc": "92037c122f0932e5007a436c3e44562ae97b00521f87f977b5639ee6d1e60922",
+    "opendbc_repo/opendbc/dbc/toyota_secoc_pt_generated.dbc": "c6dedfb0ac8aa2d2af9b3c84c2c97adaf14a05c1b2d1e15e7fcff99e2a64e609",
+    "opendbc_repo/opendbc/dbc/toyota_tnga_k_pt_generated.dbc": "5599d9e9e5acdfa273d2a3bb479d1728a86163e7e6a79b6aff81c7072f073689",
+    "opendbc_repo/opendbc/dbc/toyota_tss2_adas.dbc": "1a3a8bd4458e64096a62e7fa3c1fc72428bef960d896dea00e8e37dcd3303ead",
+    "opendbc_repo/opendbc/dbc/volvo_v40_2017_pt.dbc": "c76fcdc6039286708e1583a8cbbc47ab567ffd77c9962ebfae450c2a0dc1f7ba",
+    "opendbc_repo/opendbc/dbc/volvo_v60_2015_pt.dbc": "6adf4c4237517c09852c3861cb2d8357fe3f14f2263296fe805b37273e6f7a13",
+    "opendbc_repo/opendbc/dbc/vw_golf_mk4.dbc": "1a3af91e597d4c914cef50a0f050a9e1e04b92c127b7395dbbedbf14dd89ef7a",
+    "opendbc_repo/opendbc/dbc/vw_meb.dbc": "a3b6157be188d11d906dc0ff793b851841936aecd07b47540842edc2f97d4f70",
+    "opendbc_repo/opendbc/dbc/vw_mqb.dbc": "f84059f94afa0a36e48ce5419b44761c78d622e67343ff540a040b76bf39ea3f",
+    "opendbc_repo/opendbc/dbc/vw_mqb_2010.dbc": "f84059f94afa0a36e48ce5419b44761c78d622e67343ff540a040b76bf39ea3f",
+    "opendbc_repo/opendbc/dbc/vw_mqbevo.dbc": "5cc6c28a3ded9187a7a93ab7bbe8e860802224b3c6c7d032004eb65c3c6ea712",
+    "opendbc_repo/opendbc/dbc/vw_pq.dbc": "1a3af91e597d4c914cef50a0f050a9e1e04b92c127b7395dbbedbf14dd89ef7a",
+    "opendbc_repo/opendbc/safety/__init__.py": "eb1554a10ba61bf15655ab0f154e5f6f86fa7a9046c66c5bbb1e4ac9d4914e0d",
+    "opendbc_repo/opendbc/safety/board/can.h": "1c671f0b57e430a7f8f712f26126de9dca4040fb87732cc03e517905346c9ff4",
+    "opendbc_repo/opendbc/safety/board/can_declarations.h": "ffc482b69663334c5f63b57825f6944fa1b8de480169091dba1c9412d4111dd2",
+    "opendbc_repo/opendbc/safety/board/drivers/can_common.h": "a6779309828dc794255bca4f0a01420994d0fee713c30f4dd09034fdc5ed6c47",
+    "opendbc_repo/opendbc/safety/board/drivers/can_common_declarations.h": "518c807e0a1b084e8b160a2aa6134f1f2a40a01a912c3ded3a3847718864b3a9",
+    "opendbc_repo/opendbc/safety/board/fake_stm.h": "8e0b42f354fb9400fa490e87bba603c0b8c89a80d3199977e4626ab6c21fdc7f",
+    "opendbc_repo/opendbc/safety/board/faults.h": "740ec7a72435e0c182abbaf993df562e45841ededda1c1707c79e2c098351cc1",
+    "opendbc_repo/opendbc/safety/board/faults_declarations.h": "82fab01cb6d50c70753ba059f5002bf384579a3f0a057aab2d3b2f22b5aef27d",
+    "opendbc_repo/opendbc/safety/board/utils.h": "43286ced9e872f1212a972efd2a4ae8251624e566411c8d3da826e0c44e93165",
+    "opendbc_repo/opendbc/safety/main.c": "904a128d32d7be5ab9cda524041cd849636c3c0b93e9ce027da573696c954715",
+    "opendbc_repo/opendbc/safety/safety/safety_body.h": "439831a484059b9924c65575847b3a00680ae75676bfe53e48d1ce553d675859",
+    "opendbc_repo/opendbc/safety/safety/safety_chrysler.h": "b7620cc4ee9b89a22c0958adf32cd1bba0cd6c1734ef6673d7588ffccf00d1a2",
+    "opendbc_repo/opendbc/safety/safety/safety_defaults.h": "a36a3e2b6fd94e87d3bfc70513555dc1cdb5fe35f03298a7a5b7fdc7ff5f5fa1",
+    "opendbc_repo/opendbc/safety/safety/safety_elm327.h": "e256d350323c6ae835b564f0657b1bf469977961d70dcece6afd8bc500afcb95",
+    "opendbc_repo/opendbc/safety/safety/safety_ford.h": "1d94981b01ca619296c8d5317043b151f31cde9d283bbe24e4b8d93d77c21c1c",
+    "opendbc_repo/opendbc/safety/safety/safety_gm.h": "1515ff7e671c2206351aac82a065ca287382c20889e45f108b0cb3b7f7276ebf",
+    "opendbc_repo/opendbc/safety/safety/safety_honda.h": "9da4866efc9526cb420afdea931138017f52340dc3a83054808d328079bbb721",
+    "opendbc_repo/opendbc/safety/safety/safety_hyundai.h": "c23fcaabb7e08324afbdb6e4392d587ebd41b900b3efcbca844def9a58561121",
+    "opendbc_repo/opendbc/safety/safety/safety_hyundai_canfd.h": "b6439f3dc15597b0cc042f132ffb5d61f6a0bbe8b710d064645ce3735bc52dc0",
+    "opendbc_repo/opendbc/safety/safety/safety_hyundai_common.h": "5e3a04124aebf85d1f0e1f2fbfb45adc624e6b8c55672097ac0f4d174d18f8ac",
+    "opendbc_repo/opendbc/safety/safety/safety_mazda.h": "ec057e9905ab33c35d78b857d5b5fff75a646270ac03f26c8da1b5599ae2e609",
+    "opendbc_repo/opendbc/safety/safety/safety_neta.h": "5e46f9684805615377ff3b45037dc9e935094eec2991a3f5a01ba80fa1eefb79",
+    "opendbc_repo/opendbc/safety/safety/safety_nissan.h": "84da82191bc3458709e1f6975a479d560039f9f81e11a999cc6d5b6f032dab5b",
+    "opendbc_repo/opendbc/safety/safety/safety_rivian.h": "aba435b624ffa47f1cdcc2c836953e467c012cacdc96390b213bf558cd2986c8",
+    "opendbc_repo/opendbc/safety/safety/safety_subaru.h": "695f566a0ad2ea2d954a0f4cbd062f6e7bde04391833eb074de3249958145b03",
+    "opendbc_repo/opendbc/safety/safety/safety_subaru_preglobal.h": "3fd5dd74c5d6d3f55047fbed434f529a83e9409503d0aec5269602bb5d9e071a",
+    "opendbc_repo/opendbc/safety/safety/safety_tesla.h": "18eeadd4c6881acc4fd947ce994b19dc6dc4c18340d7d5b746709ee1fb0b8481",
+    "opendbc_repo/opendbc/safety/safety/safety_toyota.h": "db3b2aa6d66b731cbec598fd7801db1cd81a364dbcfdc7c53fc3151932e3e9aa",
+    "opendbc_repo/opendbc/safety/safety/safety_volkswagen_common.h": "27aa894feb7873d99d14d0b34d9dcbfc7dd4f54c7f4eadb2b3f74b7c9eaee098",
+    "opendbc_repo/opendbc/safety/safety/safety_volkswagen_mqb.h": "ab7351ed2406952cb9a24e01ee791af2be1f4d7f8faf5b56dc5634176312ed28",
+    "opendbc_repo/opendbc/safety/safety/safety_volkswagen_pq.h": "5743a604ff344162ef6e195fe624f516d9d586f6d2caa597f212f192b71f66e1",
+    "opendbc_repo/opendbc/safety/safety.h": "a3120608359860f4ba66505b04022de7fc6ad90a1eea5a52691293e282ccc779",
+    "opendbc_repo/opendbc/safety/safety_declarations.h": "3cda0877caf20b5253198f40852be50b12e4f08d54b62f32913fcf16c788f6a3",
+    "opendbc_repo/opendbc/safety/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/safety/tests/common.py": "0aeb5a266f0f88f5f2ac5abc60fee30988ebf45932858aa85e12d88917e0a714",
+    "opendbc_repo/opendbc/safety/tests/hyundai_common.py": "3bd222c8fe2d2dd11b6f14909bf9946bc51a05fbf7642810ffd09f0a2b4172a4",
+    "opendbc_repo/opendbc/safety/tests/install_mull.sh": "6b4b7081c18d0e7034fb598687b38481fa65e4535db4ee0aab39701672e1586a",
+    "opendbc_repo/opendbc/safety/tests/libsafety/SConscript": "6bbf3616a3eefa4b8f4ae2cc3c43eced81721ba69cc4fa3e20887f323222a55d",
+    "opendbc_repo/opendbc/safety/tests/libsafety/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/safety/tests/libsafety/libsafety_py.py": "f658eb27f33ec4f5f6f6b7d8aa5360879aba7e8de40b4525192ee74ac3ebcc48",
+    "opendbc_repo/opendbc/safety/tests/libsafety/safety.c": "888dd3b5ce1706e81942a4fc536f4d4fa2de7b38d93081d57d783fe1042cce88",
+    "opendbc_repo/opendbc/safety/tests/libsafety/safety_helpers.h": "5051f6931b91650f404cbee49754d79396f735e64772e656e99083c40ed52c05",
+    "opendbc_repo/opendbc/safety/tests/libsafety/safety_helpers.py": "4555b31ddf0830fd27a8c11516ec9d11abeb16e7f7acba013cf136129583ce88",
+    "opendbc_repo/opendbc/safety/tests/libsafety/scons.py": "981e4d32aa940ac4669a3649d66d03070509c7cb0b45e34a35458a2272ff3faa",
+    "opendbc_repo/opendbc/safety/tests/misra/.gitignore": "391c272716b60948872f1129e2a32f748ac5eedf88a61ff50aa91745dec21968",
+    "opendbc_repo/opendbc/safety/tests/misra/checkers.txt": "4ef5eda8c221256aab7d07691ebee1ebe98b4be9687e7039934e6d763618990a",
+    "opendbc_repo/opendbc/safety/tests/misra/coverage_table": "c9b67970ed231b9999af4f4187a24f433069037d30d6c14e97f791a04b2ea32b",
+    "opendbc_repo/opendbc/safety/tests/misra/install.sh": "5dd54accf7afe1d890535b37d04e843feedb02908e5d20834cb9a6c164a769dd",
+    "opendbc_repo/opendbc/safety/tests/misra/suppressions.txt": "4f1d83f922e391d82a94b092d4e5c3dbfc7c670dc6ed1f8e5831b124781fdc9a",
+    "opendbc_repo/opendbc/safety/tests/misra/test_misra.sh": "6c3bde2f7d30a5a798be7405b34b2b19a4474a34df285e35057abbc9771dc568",
+    "opendbc_repo/opendbc/safety/tests/misra/test_mutation.py": "32bc898e3ce869b72888bd2effbec6df62cf5c01f82e1388fb92407091508792",
+    "opendbc_repo/opendbc/safety/tests/mutation.sh": "b33764d9c31adc23962ae2c2e2a3e5441e34b3d34de04ab119a6aa9a7c67b3e0",
+    "opendbc_repo/opendbc/safety/tests/optimization/neta_observer.c": "5ec9cbfc0990f1ada487b59bd291bf4f550d4f4fd0a236076a351ea98d16a95d",
+    "opendbc_repo/opendbc/safety/tests/optimization/run_native_diagnosis.py": "1010d878cb73ea7d5d371b2eb0af7f8dae376bfc989ba48cee437e29a166b00b",
+    "opendbc_repo/opendbc/safety/tests/optimization/test_neta_characterization.py": "2ad5e3a61e3aba5a345a26d233b4ab6104b883082fe135c54938a5df28155766",
+    "opendbc_repo/opendbc/safety/tests/optimization/test_receive_characterization.py": "fe5964afefc7c8101c7ff266c73015a52d6ca18195e862507154107a0d1769ad",
+    "opendbc_repo/opendbc/safety/tests/safety_replay/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opendbc_repo/opendbc/safety/tests/safety_replay/helpers.py": "4df94bf2396ecce3d7be1059b8dc3803a2bcb53dc1c615195248ba669a3c95dc",
+    "opendbc_repo/opendbc/safety/tests/safety_replay/replay_drive.py": "3ba41284ba5d2745afbc86168da8be38958e90b8d97aec8b2420dc4a0bcbff95",
+    "opendbc_repo/opendbc/safety/tests/test.sh": "7e1b1a09e41d6e94e8084a4174cec217014bacedce1e68d6decf0da7eb2043ab",
+    "opendbc_repo/opendbc/safety/tests/test_body.py": "2e5fd618c78ed8954cd0d6ce73e4672e368dc5c135ab93c5d899439055ef4e8e",
+    "opendbc_repo/opendbc/safety/tests/test_chrysler.py": "c566bb893c7f866806fdb7fa6359eeabc28743c903fca6180b0bc3378d734893",
+    "opendbc_repo/opendbc/safety/tests/test_defaults.py": "870cfa2c7ff54ceb1c1b5d804f5ce5e1d44a937780888cece24eb5e40a229e77",
+    "opendbc_repo/opendbc/safety/tests/test_elm327.py": "fae6729a59da7508eed6dfa75edd4857224b17c497bcfb3c7afa61d6f8943792",
+    "opendbc_repo/opendbc/safety/tests/test_ford.py": "f5321a33aaddd224438f8a8a853cae08e7125257a0b480eb0f17eb52bafbbfde",
+    "opendbc_repo/opendbc/safety/tests/test_gm.py": "28304f77a5dd38c643a99a042d7dfdbe70f04a86e69c83ab75c2b27aacd989e6",
+    "opendbc_repo/opendbc/safety/tests/test_honda.py": "27c4fac6ed143ef885e8ebce59d4f4244f6ccb35b412c7d3f89dfccf8f511a8d",
+    "opendbc_repo/opendbc/safety/tests/test_hyundai.py": "96b077c9f169713ff7e703f9d12abcaca5a39931a4f19f57cb73ccb28e951c79",
+    "opendbc_repo/opendbc/safety/tests/test_hyundai_canfd.py": "59642f9623f9b87eed4ecffbaaf28c2ec5087bce81cc0dcb706c591a4128bd59",
+    "opendbc_repo/opendbc/safety/tests/test_mazda.py": "59cb866b3c7ea11e534220dd7eb0393887bc716bbc4ebeae35a9a6b8da769777",
+    "opendbc_repo/opendbc/safety/tests/test_neta.py": "39dff29f3659bfec2419341af8ea6041d59015a0c31c0fe09a61446875cd34b1",
+    "opendbc_repo/opendbc/safety/tests/test_nissan.py": "a1faa45e9184bf7e550aecddb3d14ff697f722c1d4109a415e534a8ca527e597",
+    "opendbc_repo/opendbc/safety/tests/test_rivian.py": "0a38b8505f2331c27a6383c621cecebf5cfb68476811d79e8aa8cd8e865a377b",
+    "opendbc_repo/opendbc/safety/tests/test_subaru.py": "afee93c7cfbb60676492ce7d5d4032b193912e7467b5ec2a03e1033268fbb4a4",
+    "opendbc_repo/opendbc/safety/tests/test_subaru_preglobal.py": "9bb833f15da72993e1bd27c61f88c85bd05abbb4c03880ea02f3792fedebe10b",
+    "opendbc_repo/opendbc/safety/tests/test_tesla.py": "813781339eaf09a0a286adc328260f2c75e1fe7cafce68a070255bf502069985",
+    "opendbc_repo/opendbc/safety/tests/test_toyota.py": "8115df55dbcb2d7a764dbe89722cbca0cdbc66eb2d0d59ac875b42695c77ca5d",
+    "opendbc_repo/opendbc/safety/tests/test_volkswagen_mqb.py": "cb030996234d4c46353e65bd7201ee28b4bfd7b9a3295da041f7ca8e7df91b65",
+    "opendbc_repo/opendbc/safety/tests/test_volkswagen_pq.py": "b1c5fc28661d8bc0136f59d43b52407dacf46617c694cc98e20d3b9d8c85f485",
+    "opendbc_repo/pyproject.toml": "dc1abc7b925dc4e01901b0d4640a2174725ff284e601570429356aae264f86c7",
+    "opendbc_repo/setup.sh": "156e3d62f83ec87936d39760fb3d76484f69653053dfd21c5b5cf53882b62e27",
+    "opendbc_repo/site_scons/site_tools/cython.py": "a6af3a785d23cfe42a4ce0c7eefe24ff8e3b1429ff1619a8eea7e891ba47abe2",
+    "opendbc_repo/test.sh": "4368125695f3851df530eaccf14e7c54af5362a46e374cfead410676d4bf2d39",
+    "panda/__init__.py": "321de6666c84688503b6959bb787a53f738069e05d467e339ba3b800962420b5",
+    "panda/board/jungle/README.md": "af8f0d2086b15d76cad60b66b30f289bf7a4f9a6c5a19f42c94e27b8daec78d1",
+    "panda/board/jungle/SConscript": "500e9ec6edc8f56f55d51907079342d9416bd8a1813d769dce746b8d38802c16",
+    "panda/board/jungle/__init__.py": "4329a6f5654b332e4b556e61902c8aa7bfc5a000032a404bc50e768193638c12",
+    "panda/board/jungle/boards/board_declarations.h": "768f070142ac20c6c76ef7cc259df235fbcaa26de08895fdf2904f83b3651431",
+    "panda/board/jungle/boards/board_v1.h": "25ccbc395c0850978b80f0872f2160152264228214927143b5fe20a5dd0a78df",
+    "panda/board/jungle/boards/board_v2.h": "181f8de1cff40cf72d83457b3ee5ddce6f57635c685df356d57ca0785fc1672a",
+    "panda/board/jungle/flash.py": "e8ecf666a92c8aa328069f22fdbe8ddde5d9bc7437c3de8c4d07162d19f8f37b",
+    "panda/board/jungle/jungle_health.h": "60167266eafe407529001225e8002c33a7da8858b73cba3a684886467bc6b949",
+    "panda/board/jungle/main.c": "d4b51e444231b712638eff10a8d29dffa48ca72b34fc7bc78712943df494a3c4",
+    "panda/board/jungle/main_comms.h": "16e2eeb526bc4672fe68483164f4f2889e3d03cfc3f57e6b97553275dddce3d7",
+    "panda/board/jungle/recover.py": "88311ee556cdad36f7d8d47fc36ed9789ff53109f8a5b45429e4525666e5a247",
+    "panda/board/jungle/scripts/can_health.py": "8fbcef45789afbd076d6a2d5d472853a7d2c4d26b7bb749ea88352c9b72763c3",
+    "panda/board/jungle/scripts/can_printer.py": "887b6611e5a22fcdbf30ee4636883ade34b1969c15b52e7baa3f8850fff7c74c",
+    "panda/board/jungle/scripts/debug_console.py": "91a76377b208d28de7607754a5de321ed43c55f58cf3e85e561dab6a08ec36a7",
+    "panda/board/jungle/scripts/echo_loopback_test.py": "91717aab94c74f968ab96238a3a1af9ead7dab2055f5043107df046daccff19c",
+    "panda/board/jungle/scripts/get_version.py": "16fa4c0adb881f81102ebda85ef873f1acbfc4f3c6c6f9007a4200c95d5466b2",
+    "panda/board/jungle/scripts/health_test.py": "e6b3d9f5b555ddd44fe0ee50f0e84feab36538f794a6db7413416c016d836124",
+    "panda/board/jungle/scripts/loopback_test.py": "f70f9ff5e2b50c438edab6729c5ace3e1fe489de7cdd56752ad057754d1a41e3",
+    "panda/board/jungle/scripts/panda_identification_test.py": "cc1d06410520a624fda3970b11e70940b22939316a72c462231bdc7c1c85e86f",
+    "panda/board/jungle/scripts/spam_can.py": "4a64b689f3ae0a0a945f2e88947c1918664aaa93353dea49fbde28f29f0f53c0",
+    "panda/board/jungle/scripts/start.py": "c4cd47bbacf6fd998bda6136ae33cfa76de81095e76129f3f4fcbe624342cad3",
+    "panda/board/jungle/stm32f4/board.h": "f5f715410b09609ee0fb4e756e2a50671d91c032c071405f9be852ea08ac1e07",
+    "panda/board/jungle/stm32h7/board.h": "ccdb43070fef7e174670891b5cd143808a2347afb881028ed47250c019aaf791",
+    "panda/board/jungle/stm32h7/lladc.h": "c6f1f6454653a27bc09dac2f57772f2cb21255ebaec819517171a2dafc4b511e",
+    "panda/python/__init__.py": "43557e70230eac7efd25550e6f4b64fc56f503de10676d00fedb60bdcf8b4058",
+    "panda/python/base.py": "60e057f83b8c2edc6a70fd88a4659d4633cdf2a59ca5185bd9e00c99a10ac0cc",
+    "panda/python/constants.py": "7530823590230ef23d42b190c3712927d2c9a21cc410c1d2e5813892f274e21f",
+    "panda/python/dfu.py": "16c8d70b819d37149783c80de278be92dc79f30aafb7508a8b59f859845ec6ea",
+    "panda/python/serial.py": "c01f1f6beb0fa1648803e87545dee34f25a57c9da6d72a7965c10436e814b581",
+    "panda/python/socketpanda.py": "6489b5b994b34eeddc7e67a3fa9f0e10705a0d27cabc9074814a69412fbfe96b",
+    "panda/python/spi.py": "f0b2395d00bb821fa6069a07c29721984a21ae2a71b034f65387dc6021acdf16",
+    "panda/python/usb.py": "fc395fdf4b539785ea63d9fbd22aff1ced99dc13a5c6cd435d8a3ef0f62ad6f9",
+    "panda/python/utils.py": "82d2e570bbb5490e7f93f75984b359ade33fedaf4a76e1296ed6fcff5aeb21d0",
+    "selfdrive/carrot/amap_navi.py": "17d9283200a4219f962985fe3ed8540bde97b4a84385cab1d381e004cb361029"
+  },
+  "archive_sha256": "2a6a7a4b3e4416c6bce6e5ef1e37ba1c4157aa8a3d6d38aaf2486a4fdb6f3ea9",
+  "source_manifest_sha256": "32459c0daa42454296d103e38818f4a176638332ad328a926b53583d7bfaee24",
+  "starting_tracked_diff": "diff --git a/opendbc_repo/opendbc/safety/tests/libsafety/SConscript b/opendbc_repo/opendbc/safety/tests/libsafety/SConscript\nindex b170f52..9cd3253 100644\n--- a/opendbc_repo/opendbc/safety/tests/libsafety/SConscript\n+++ b/opendbc_repo/opendbc/safety/tests/libsafety/SConscript\n@@ -1,56 +1,65 @@\n-import platform\n-\n-CC = 'gcc'\n-system = platform.system()\n-if system == 'Darwin':\n-  # gcc installed by homebrew has version suffix (e.g. gcc-12) in order to be\n-  # distinguishable from system one - which acts as a symlink to clang\n-  CC += '-13'\n-\n-env = Environment(\n-  CC=CC,\n-  CFLAGS=[\n-    '-Wall',\n-    '-Werror',\n-    '-nostdlib',\n-    '-fno-builtin',\n-    '-std=gnu11',\n-    '-Wfatal-errors',\n-    '-Wno-pointer-to-int-cast',\n-  ],\n-  CPPPATH=[\".\", \"../../board/\", \"../../\"],\n-)\n-if system == \"Darwin\":\n-  env.PrependENVPath('PATH', '/opt/homebrew/bin')\n-\n-if GetOption('mutation'):\n-  env['CC'] = 'clang-17'\n-  flags = [\n-    '-fprofile-instr-generate',\n-    '-fcoverage-mapping',\n-    '-fpass-plugin=/usr/lib/mull-ir-frontend-17',\n-    '-g',\n-    '-grecord-command-line',\n-  ]\n-  env['CFLAGS'] += flags\n-  env['LINKFLAGS'] += flags\n-\n-if GetOption('ubsan'):\n-  flags = [\n-    \"-fsanitize=undefined\",\n-    \"-fno-sanitize-recover=undefined\",\n-  ]\n-  env['CFLAGS'] += flags\n-  env['LINKFLAGS'] += flags\n-\n-safety = env.SharedObject(\"safety.os\", \"safety.c\")\n-libsafety = env.SharedLibrary(\"libsafety.so\", [safety])\n-\n-if GetOption('coverage'):\n-  env.Append(\n-    CFLAGS=[\"-fprofile-arcs\", \"-ftest-coverage\", \"-fprofile-abs-path\",],\n-    LIBS=[\"gcov\"],\n-  )\n-  # GCC note file is generated by compiler, ensure we build it, and allow scons to clean it up\n-  AlwaysBuild(safety)\n-  env.SideEffect(\"safety.gcno\", safety)\n+import platform\n+\n+# The standalone opendbc SConstruct does not register --coverage. A parent\n+# openpilot build may already provide it; preserve that value when present.\n+# Default false keeps native compiler/linker inputs identical without coverage.\n+try:\n+  GetOption('coverage')\n+except AttributeError:\n+  AddOption('--coverage', action='store_true', default=False,\n+            help='instrument the offline libsafety test library for coverage')\n+\n+CC = 'gcc'\n+system = platform.system()\n+if system == 'Darwin':\n+  # gcc installed by homebrew has version suffix (e.g. gcc-12) in order to be\n+  # distinguishable from system one - which acts as a symlink to clang\n+  CC += '-13'\n+\n+env = Environment(\n+  CC=CC,\n+  CFLAGS=[\n+    '-Wall',\n+    '-Werror',\n+    '-nostdlib',\n+    '-fno-builtin',\n+    '-std=gnu11',\n+    '-Wfatal-errors',\n+    '-Wno-pointer-to-int-cast',\n+  ],\n+  CPPPATH=[\".\", \"../../board/\", \"../../\"],\n+)\n+if system == \"Darwin\":\n+  env.PrependENVPath('PATH', '/opt/homebrew/bin')\n+\n+if GetOption('mutation'):\n+  env['CC'] = 'clang-17'\n+  flags = [\n+    '-fprofile-instr-generate',\n+    '-fcoverage-mapping',\n+    '-fpass-plugin=/usr/lib/mull-ir-frontend-17',\n+    '-g',\n+    '-grecord-command-line',\n+  ]\n+  env['CFLAGS'] += flags\n+  env['LINKFLAGS'] += flags\n+\n+if GetOption('ubsan'):\n+  flags = [\n+    \"-fsanitize=undefined\",\n+    \"-fno-sanitize-recover=undefined\",\n+  ]\n+  env['CFLAGS'] += flags\n+  env['LINKFLAGS'] += flags\n+\n+safety = env.SharedObject(\"safety.os\", \"safety.c\")\n+libsafety = env.SharedLibrary(\"libsafety.so\", [safety])\n+\n+if GetOption('coverage'):\n+  env.Append(\n+    CFLAGS=[\"-fprofile-arcs\", \"-ftest-coverage\", \"-fprofile-abs-path\",],\n+    LIBS=[\"gcov\"],\n+  )\n+  # GCC note file is generated by compiler, ensure we build it, and allow scons to clean it up\n+  AlwaysBuild(safety)\n+  env.SideEffect(\"safety.gcno\", safety)\n",
+  "scratch": "/var/tmp/neta-opt-t2-p1m6jdoz",
+  "runner_sha256": "1010d878cb73ea7d5d371b2eb0af7f8dae376bfc989ba48cee437e29a166b00b",
+  "namespace_command": {
+    "argv": [
+      "unshare",
+      "--mount",
+      "--net",
+      "--pid",
+      "--fork",
+      "python3",
+      "/var/tmp/neta-opt-t2-p1m6jdoz/root/work/runner.py",
+      "--namespace",
+      "/var/tmp/neta-opt-t2-p1m6jdoz/root"
+    ],
+    "cwd": "None",
+    "exit_code": 0,
+    "started_ns": 1797074282474436360,
+    "duration_seconds": 1.778186066,
+    "stdout": "",
+    "stderr": ""
+  },
+  "environment": {
+    "uname": [
+      "Linux",
+      "User-2026QJFTKW",
+      "6.18.58.1-microsoft-standard-WSL2",
+      "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+      "x86_64"
+    ],
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "uid": 65534,
+    "network_interfaces": [
+      "anycast6",
+      "arp",
+      "dev",
+      "dev_mcast",
+      "dev_snmp6",
+      "fib_trie",
+      "fib_triestat",
+      "icmp",
+      "icmp6",
+      "if_inet6",
+      "igmp",
+      "igmp6",
+      "ip6_flowlabel",
+      "ip6_mr_cache",
+      "ip6_mr_vif",
+      "ip_mr_cache",
+      "ip_mr_vif",
+      "ip_tables_matches",
+      "ip_tables_names",
+      "ip_tables_targets",
+      "ipv6_route",
+      "mcfilter",
+      "mcfilter6",
+      "netfilter",
+      "netlink",
+      "netstat",
+      "nf_conntrack",
+      "nf_conntrack_expect",
+      "packet",
+      "protocols",
+      "psched",
+      "ptype",
+      "raw",
+      "raw6",
+      "route",
+      "rt6_stats",
+      "rt_acct",
+      "rt_cache",
+      "snmp",
+      "snmp6",
+      "sockstat",
+      "sockstat6",
+      "softnet_stat",
+      "stat",
+      "tcp",
+      "tcp6",
+      "udp",
+      "udp6",
+      "udplite",
+      "udplite6",
+      "unix",
+      "wireless",
+      "xfrm_stat"
+    ],
+    "net_dev": "Inter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n",
+    "mounts": "/dev/sdd /usr ext4 ro,relatime,discard,errors=remount-ro,data=ordered 0 0\nproc /proc proc rw,relatime 0 0\n",
+    "device_entries": [
+      "null",
+      "random",
+      "urandom",
+      "zero"
+    ],
+    "absent_paths": {
+      "/sys": true,
+      "/data": true,
+      "/mnt": true,
+      "/root": true
+    },
+    "packages": {
+      "scons": "4.9.1",
+      "cffi": "2.1.1",
+      "numpy": "2.5.4",
+      "pycapnp": "2.2.4",
+      "parameterized": "0.8.1",
+      "libusb1": "3.3.1",
+      "pycryptodome": "3.23.0",
+      "crcmod": "1.7"
+    }
+  },
+  "compiler": {
+    "argv": [
+      "gcc",
+      "--version"
+    ],
+    "cwd": "None",
+    "exit_code": 0,
+    "started_ns": 1797074282621628446,
+    "duration_seconds": 0.001068603,
+    "stdout": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "python",
+        "-m",
+        "scons",
+        "-B",
+        "opendbc/safety/tests/libsafety/libsafety.so"
+      ],
+      "cwd": "/work/source/opendbc_repo",
+      "exit_code": 0,
+      "started_ns": 1797074282622768149,
+      "duration_seconds": 0.36571906,
+      "stdout": "scons: Reading SConscript files ...\nscons: done reading SConscript files.\nscons: Building targets ...\ngcc -o opendbc/safety/tests/libsafety/safety.os -c -Wall -Werror -nostdlib -fno-builtin -std=gnu11 -Wfatal-errors -Wno-pointer-to-int-cast -fPIC -Iopendbc/safety/tests/libsafety -Iopendbc/safety/board -Iopendbc/safety opendbc/safety/tests/libsafety/safety.c\ngcc -o opendbc/safety/tests/libsafety/libsafety.so -shared opendbc/safety/tests/libsafety/safety.os\nscons: done building targets.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "scons",
+        "-B",
+        "opendbc/safety/tests/libsafety/libsafety.so"
+      ],
+      "cwd": "/work/source/opendbc_repo",
+      "exit_code": 0,
+      "started_ns": 1797074282989160011,
+      "duration_seconds": 0.366790162,
+      "stdout": "scons: Reading SConscript files ...\nscons: done reading SConscript files.\nscons: Building targets ...\ngcc -o opendbc/safety/tests/libsafety/safety.os -c -Wall -Werror -nostdlib -fno-builtin -std=gnu11 -Wfatal-errors -Wno-pointer-to-int-cast -fPIC -Iopendbc/safety/tests/libsafety -Iopendbc/safety/board -Iopendbc/safety opendbc/safety/tests/libsafety/safety.c\ngcc -o opendbc/safety/tests/libsafety/libsafety.so -shared opendbc/safety/tests/libsafety/safety.os\nscons: done building targets.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "opendbc.safety.tests.test_neta"
+      ],
+      "cwd": "/work/source/opendbc_repo",
+      "exit_code": 1,
+      "started_ns": 1797074283357862378,
+      "duration_seconds": 0.233023511,
+      "stdout": "",
+      "stderr": "test_neta (unittest.loader._FailedTest.test_neta) ... ERROR\n\n======================================================================\nERROR: test_neta (unittest.loader._FailedTest.test_neta)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_neta\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/source/opendbc_repo/opendbc/safety/tests/test_neta.py\", line 13, in <module>\n    import opendbc.safety.tests.common as common\n  File \"/work/source/opendbc_repo/opendbc/safety/tests/common.py\", line 8, in <module>\n    from opendbc.can.packer import CANPacker  # pylint: disable=import-error\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/source/opendbc_repo/opendbc/can/__init__.py\", line 1, in <module>\n    from opendbc.can.packer import CANPacker\n  File \"/work/source/opendbc_repo/opendbc/can/packer.py\", line 3, in <module>\n    from opendbc.can.dbc import DBC, Signal, SignalType\n  File \"/work/source/opendbc_repo/opendbc/can/dbc.py\", line 44, in <module>\n    from opendbc.car.hyundai.hyundaicanfd import hkg_can_fd_checksum\n  File \"/work/source/opendbc_repo/opendbc/car/hyundai/hyundaicanfd.py\", line 6, in <module>\n    from openpilot.common.params import Params\nModuleNotFoundError: No module named 'openpilot'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "opendbc/safety/tests/optimization",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/work/source/opendbc_repo",
+      "exit_code": 0,
+      "started_ns": 1797074283590950790,
+      "duration_seconds": 0.586560938,
+      "stdout": "missing RX checks\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\nmissing RX checks\nallowed addr = 142,142,403,347,347,276,276,310,272,272,177,\nbus = 0,2,0,2,0,2,0,0,0,2,2,\nlen = 16,16,64,8,8,8,8,16,8,8,8,\nnot allowed:nowallowed,addr = 142 bus=1 len=16 ctrl=0 main=0 rely=0\n@@@@@@@@ longitudinal_accel_checks... auto controls_allowed enabled...\nallowed addr = 142,142,403,347,347,276,276,310,272,272,177,\nbus = 0,2,0,2,0,2,0,0,0,2,2,\nlen = 16,16,64,8,8,8,8,16,8,8,8,\nnot allowed:nowallowed,addr = 403 bus=2 len=64 ctrl=0 main=0 rely=0\nallowed addr = 142,142,403,347,347,276,276,310,272,272,177,\nbus = 0,2,0,2,0,2,0,0,0,2,2,\nlen = 16,16,64,8,8,8,8,16,8,8,8,\nnot allowed:nowallowed,addr = 143 bus=0 len=16 ctrl=0 main=0 rely=0\nallowed addr = 142,142,403,347,347,276,276,310,272,272,177,\nbus = 0,2,0,2,0,2,0,0,0,2,2,\nlen = 16,16,64,8,8,8,8,16,8,8,8,\nnot allowed:nowallowed,addr = 142 bus=1 len=16 ctrl=1 main=1 rely=0\nallowed addr = 142,142,403,347,347,276,276,310,272,272,177,\nbus = 0,2,0,2,0,2,0,0,0,2,2,\nlen = 16,16,64,8,8,8,8,16,8,8,8,\nnot allowed:nowallowed,addr = 403 bus=2 len=64 ctrl=1 main=0 rely=0\nallowed addr = 142,142,403,347,347,276,276,310,272,272,177,\nbus = 0,2,0,2,0,2,0,0,0,2,2,\nlen = 16,16,64,8,8,8,8,16,8,8,8,\nnot allowed:nowallowed,addr = 143 bus=0 len=16 ctrl=1 main=0 rely=0\n",
+      "stderr": "test_193_does_not_call_08e_helpers (test_neta_characterization.TestNetaCurrentBehaviorCharacterization.test_193_does_not_call_08e_helpers) ... ok\ntest_empty_rx_table_does_not_revoke_after_elapsed_timer (test_neta_characterization.TestNetaCurrentBehaviorCharacterization.test_empty_rx_table_does_not_revoke_after_elapsed_timer) ... ok\ntest_fwd_current_default_and_relay_fault (test_neta_characterization.TestNetaCurrentBehaviorCharacterization.test_fwd_current_default_and_relay_fault) ... ok\ntest_helper_accel_boundary_return_is_discarded (test_neta_characterization.TestNetaCurrentBehaviorCharacterization.test_helper_accel_boundary_return_is_discarded) ... ok\ntest_helper_angle_rate_boundary_return_is_discarded (test_neta_characterization.TestNetaCurrentBehaviorCharacterization.test_helper_angle_rate_boundary_return_is_discarded) ... ok\ntest_initial_authorization_is_true_for_both_param_bits (test_neta_characterization.TestNetaCurrentBehaviorCharacterization.test_initial_authorization_is_true_for_both_param_bits) ... ok\ntest_rx_eps_ready_bit_only_raises_on_bus0_and_does_not_revoke (test_neta_characterization.TestNetaCurrentBehaviorCharacterization.test_rx_eps_ready_bit_only_raises_on_bus0_and_does_not_revoke) ... ok\ntest_rx_speed_raw_threshold_and_bus_scope (test_neta_characterization.TestNetaCurrentBehaviorCharacterization.test_rx_speed_raw_threshold_and_bus_scope) ... ok\ntest_tx_bus_dlc_and_193_current_whitelist (test_neta_characterization.TestNetaCurrentBehaviorCharacterization.test_tx_bus_dlc_and_193_current_whitelist) ... ok\ntest_bad_utf8_and_bad_json_continue_to_valid_packet (test_receive_characterization.TestAmapCurrentReceiveBoundaryCharacterization.test_bad_utf8_and_bad_json_continue_to_valid_packet) ... ok\ntest_command_whitelist_and_status_packet_filter_are_preserved (test_receive_characterization.TestAmapCurrentReceiveBoundaryCharacterization.test_command_whitelist_and_status_packet_filter_are_preserved) ... ok\ntest_discovery_echoes_index_and_deduplicates_same_target (test_receive_characterization.TestAmapCurrentReceiveBoundaryCharacterization.test_discovery_echoes_index_and_deduplicates_same_target) ... ok\ntest_nonobject_json_terminates_before_following_valid_packet (test_receive_characterization.TestAmapCurrentReceiveBoundaryCharacterization.test_nonobject_json_terminates_before_following_valid_packet) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.503s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python",
+        "-c",
+        "import hashlib,json; from opendbc.safety.tests.libsafety import libsafety_py as l; print(json.dumps({'loaded_path':l.libsafety_fn,'sha256':hashlib.sha256(open(l.libsafety_fn,'rb').read()).hexdigest()}))"
+      ],
+      "cwd": "/work/source/opendbc_repo",
+      "exit_code": 0,
+      "started_ns": 1797074284177518728,
+      "duration_seconds": 0.063121966,
+      "stdout": "{\"loaded_path\": \"/work/source/opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so\", \"sha256\": \"a90295777f14611dd6572f8d20309e3cc6f92cd39dc9d0d42173ce82dec36b41\"}\n",
+      "stderr": ""
+    }
+  ],
+  "archived_library_sha256": null,
+  "library_absent_before_build": true,
+  "force_rebuild_probe": {
+    "before": {
+      "sha256": "a90295777f14611dd6572f8d20309e3cc6f92cd39dc9d0d42173ce82dec36b41",
+      "mtime_ns": 1797074282971038263
+    },
+    "after": {
+      "sha256": "a90295777f14611dd6572f8d20309e3cc6f92cd39dc9d0d42173ce82dec36b41",
+      "mtime_ns": 1797074283338773428
+    },
+    "compile_and_link_seen": true
+  },
+  "built_library": {
+    "path": "/work/source/opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so",
+    "exists": true,
+    "sha256": "a90295777f14611dd6572f8d20309e3cc6f92cd39dc9d0d42173ce82dec36b41",
+    "size": 149576
+  },
+  "observations": [
+    {
+      "name": "observer_build",
+      "value": {
+        "argv": [
+          "gcc",
+          "-shared",
+          "-fPIC",
+          "-Wall",
+          "-Werror",
+          "-nostdlib",
+          "-fno-builtin",
+          "-std=gnu11",
+          "-Wfatal-errors",
+          "-Wno-pointer-to-int-cast",
+          "-I",
+          "/work/source/opendbc_repo/opendbc/safety/tests/libsafety",
+          "-I",
+          "/work/source/opendbc_repo/opendbc/safety/board",
+          "-I",
+          "/work/source/opendbc_repo/opendbc/safety",
+          "/work/source/opendbc_repo/opendbc/safety/tests/optimization/neta_observer.c",
+          "-o",
+          "/tmp/neta-observer-xki6scdu/neta_observer.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "name": "identity",
+      "value": {
+        "commit": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+        "native_path": "/work/source/opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so",
+        "native_sha256": "a90295777f14611dd6572f8d20309e3cc6f92cd39dc9d0d42173ce82dec36b41",
+        "observer_sha256": "849a435f1c508bd002227293c8f534ffacbb0ebf80ca06adcc08bb1e3df15d2b",
+        "source_manifest_sha256": "32459c0daa42454296d103e38818f4a176638332ad328a926b53583d7bfaee24"
+      }
+    },
+    {
+      "name": "193_helpers",
+      "value": {
+        "accel_calls": 0,
+        "angle_calls": 0,
+        "controls_after": false,
+        "tx": true
+      }
+    },
+    {
+      "name": "rx_empty_table_tick",
+      "value": {
+        "config_valid": false,
+        "controls_after": true,
+        "elapsed_us": 2000001
+      }
+    },
+    {
+      "name": "fwd_default_macro_matrix",
+      "value": [
+        {
+          "addr": "0x8e",
+          "bus": 0,
+          "fwd_bus": 2,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x193",
+          "bus": 0,
+          "fwd_bus": 2,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x15b",
+          "bus": 0,
+          "fwd_bus": 2,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x114",
+          "bus": 0,
+          "fwd_bus": 2,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x0",
+          "bus": 0,
+          "fwd_bus": 2,
+          "relay_fault": false
+        },
+        {
+          "addr": "0xb1",
+          "bus": 0,
+          "fwd_bus": 2,
+          "relay_fault": false
+        },
+        {
+          "addr": "0xc5",
+          "bus": 0,
+          "fwd_bus": 2,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x8f",
+          "bus": 0,
+          "fwd_bus": 2,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x8e",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x193",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x15b",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x114",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x0",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0xb1",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0xc5",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x8f",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x8e",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x193",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x15b",
+          "bus": 2,
+          "fwd_bus": 0,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x114",
+          "bus": 2,
+          "fwd_bus": 0,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x0",
+          "bus": 2,
+          "fwd_bus": 0,
+          "relay_fault": false
+        },
+        {
+          "addr": "0xb1",
+          "bus": 2,
+          "fwd_bus": 0,
+          "relay_fault": false
+        },
+        {
+          "addr": "0xc5",
+          "bus": 2,
+          "fwd_bus": 0,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x8f",
+          "bus": 2,
+          "fwd_bus": 0,
+          "relay_fault": false
+        },
+        {
+          "addr": "0x8e",
+          "bus": 0,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x193",
+          "bus": 0,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x15b",
+          "bus": 0,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x114",
+          "bus": 0,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x0",
+          "bus": 0,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0xb1",
+          "bus": 0,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0xc5",
+          "bus": 0,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x8f",
+          "bus": 0,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x8e",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x193",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x15b",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x114",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x0",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0xb1",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0xc5",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x8f",
+          "bus": 1,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x8e",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x193",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x15b",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x114",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x0",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0xb1",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0xc5",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": true
+        },
+        {
+          "addr": "0x8f",
+          "bus": 2,
+          "fwd_bus": -1,
+          "relay_fault": true
+        }
+      ]
+    },
+    {
+      "name": "helper_accel_raw_boundaries",
+      "value": [
+        {
+          "accel_calls": 1,
+          "angle_calls": 1,
+          "controls_after": true,
+          "helper_violation": true,
+          "hook_tx": true,
+          "raw_accel": -351
+        },
+        {
+          "accel_calls": 1,
+          "angle_calls": 1,
+          "controls_after": true,
+          "helper_violation": false,
+          "hook_tx": true,
+          "raw_accel": -350
+        },
+        {
+          "accel_calls": 1,
+          "angle_calls": 1,
+          "controls_after": true,
+          "helper_violation": false,
+          "hook_tx": true,
+          "raw_accel": -349
+        },
+        {
+          "accel_calls": 1,
+          "angle_calls": 1,
+          "controls_after": true,
+          "helper_violation": false,
+          "hook_tx": true,
+          "raw_accel": -1
+        },
+        {
+          "accel_calls": 1,
+          "angle_calls": 1,
+          "controls_after": false,
+          "helper_violation": false,
+          "hook_tx": true,
+          "raw_accel": 0
+        },
+        {
+          "accel_calls": 1,
+          "angle_calls": 1,
+          "controls_after": true,
+          "helper_violation": false,
+          "hook_tx": true,
+          "raw_accel": 1
+        },
+        {
+          "accel_calls": 1,
+          "angle_calls": 1,
+          "controls_after": true,
+          "helper_violation": false,
+          "hook_tx": true,
+          "raw_accel": 199
+        },
+        {
+          "accel_calls": 1,
+          "angle_calls": 1,
+          "controls_after": true,
+          "helper_violation": false,
+          "hook_tx": true,
+          "raw_accel": 200
+        },
+        {
+          "accel_calls": 1,
+          "angle_calls": 1,
+          "controls_after": true,
+          "helper_violation": true,
+          "hook_tx": true,
+          "raw_accel": 201
+        }
+      ]
+    },
+    {
+      "name": "helper_angle_rate_boundaries",
+      "value": [
+        {
+          "angle_0p1_deg_counts": -52,
+          "controls_after": false,
+          "helper_violation": true,
+          "hook_tx": true
+        },
+        {
+          "angle_0p1_deg_counts": -51,
+          "controls_after": false,
+          "helper_violation": false,
+          "hook_tx": true
+        },
+        {
+          "angle_0p1_deg_counts": -50,
+          "controls_after": false,
+          "helper_violation": false,
+          "hook_tx": true
+        },
+        {
+          "angle_0p1_deg_counts": 0,
+          "controls_after": false,
+          "helper_violation": false,
+          "hook_tx": true
+        },
+        {
+          "angle_0p1_deg_counts": 50,
+          "controls_after": false,
+          "helper_violation": false,
+          "hook_tx": true
+        },
+        {
+          "angle_0p1_deg_counts": 51,
+          "controls_after": false,
+          "helper_violation": false,
+          "hook_tx": true
+        },
+        {
+          "angle_0p1_deg_counts": 52,
+          "controls_after": false,
+          "helper_violation": true,
+          "hook_tx": true
+        },
+        {
+          "angle_0p1_deg_counts": 3551,
+          "controls_after": false,
+          "helper_violation": true,
+          "hook_tx": true
+        }
+      ]
+    },
+    {
+      "name": "initial_authorization_and_checks",
+      "value": {
+        "cases": [
+          {
+            "controls_allowed": true,
+            "param": 0
+          },
+          {
+            "controls_allowed": true,
+            "param": 1
+          }
+        ],
+        "config_valid": false,
+        "rx_checks_len": 0,
+        "tx_msgs_len": 11
+      }
+    },
+    {
+      "name": "rx_eps_ready_sequence",
+      "value": [
+        {
+          "bus": 0,
+          "controls_after": false,
+          "ready_bit": 0
+        },
+        {
+          "bus": 0,
+          "controls_after": true,
+          "ready_bit": 1
+        },
+        {
+          "bus": 0,
+          "controls_after": true,
+          "ready_bit": 0
+        },
+        {
+          "bus": 2,
+          "controls_after": false,
+          "ready_bit": 0
+        },
+        {
+          "bus": 2,
+          "controls_after": false,
+          "ready_bit": 1
+        },
+        {
+          "bus": 2,
+          "controls_after": false,
+          "ready_bit": 0
+        }
+      ]
+    },
+    {
+      "name": "rx_speed_boundary_source_units",
+      "value": [
+        {
+          "bus": 0,
+          "raw_speed": 15,
+          "source_kph": 0.46875,
+          "vehicle_moving": false
+        },
+        {
+          "bus": 0,
+          "raw_speed": 16,
+          "source_kph": 0.5,
+          "vehicle_moving": false
+        },
+        {
+          "bus": 0,
+          "raw_speed": 17,
+          "source_kph": 0.53125,
+          "vehicle_moving": true
+        },
+        {
+          "bus": 2,
+          "raw_speed": 15,
+          "source_kph": 0.46875,
+          "vehicle_moving": false
+        },
+        {
+          "bus": 2,
+          "raw_speed": 16,
+          "source_kph": 0.5,
+          "vehicle_moving": false
+        },
+        {
+          "bus": 2,
+          "raw_speed": 17,
+          "source_kph": 0.53125,
+          "vehicle_moving": false
+        }
+      ]
+    },
+    {
+      "name": "tx_bus_length_matrix",
+      "value": [
+        {
+          "addr": "0x8e",
+          "bus": 0,
+          "bytes": 16,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x8e",
+          "bus": 2,
+          "bytes": 16,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x8e",
+          "bus": 1,
+          "bytes": 16,
+          "controls_before": false,
+          "tx": false
+        },
+        {
+          "addr": "0x8e",
+          "bus": 0,
+          "bytes": 8,
+          "controls_before": false,
+          "tx": false
+        },
+        {
+          "addr": "0x193",
+          "bus": 0,
+          "bytes": 64,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x193",
+          "bus": 2,
+          "bytes": 64,
+          "controls_before": false,
+          "tx": false
+        },
+        {
+          "addr": "0x193",
+          "bus": 0,
+          "bytes": 48,
+          "controls_before": false,
+          "tx": false
+        },
+        {
+          "addr": "0x8f",
+          "bus": 0,
+          "bytes": 16,
+          "controls_before": false,
+          "tx": false
+        },
+        {
+          "addr": "0x15b",
+          "bus": 0,
+          "bytes": 8,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x15b",
+          "bus": 2,
+          "bytes": 8,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x114",
+          "bus": 0,
+          "bytes": 8,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x114",
+          "bus": 2,
+          "bytes": 8,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x136",
+          "bus": 0,
+          "bytes": 16,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x110",
+          "bus": 0,
+          "bytes": 8,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x110",
+          "bus": 2,
+          "bytes": 8,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0xb1",
+          "bus": 2,
+          "bytes": 8,
+          "controls_before": false,
+          "tx": true
+        },
+        {
+          "addr": "0x8e",
+          "bus": 0,
+          "bytes": 16,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0x8e",
+          "bus": 2,
+          "bytes": 16,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0x8e",
+          "bus": 1,
+          "bytes": 16,
+          "controls_before": true,
+          "tx": false
+        },
+        {
+          "addr": "0x8e",
+          "bus": 0,
+          "bytes": 8,
+          "controls_before": true,
+          "tx": false
+        },
+        {
+          "addr": "0x193",
+          "bus": 0,
+          "bytes": 64,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0x193",
+          "bus": 2,
+          "bytes": 64,
+          "controls_before": true,
+          "tx": false
+        },
+        {
+          "addr": "0x193",
+          "bus": 0,
+          "bytes": 48,
+          "controls_before": true,
+          "tx": false
+        },
+        {
+          "addr": "0x8f",
+          "bus": 0,
+          "bytes": 16,
+          "controls_before": true,
+          "tx": false
+        },
+        {
+          "addr": "0x15b",
+          "bus": 0,
+          "bytes": 8,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0x15b",
+          "bus": 2,
+          "bytes": 8,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0x114",
+          "bus": 0,
+          "bytes": 8,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0x114",
+          "bus": 2,
+          "bytes": 8,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0x136",
+          "bus": 0,
+          "bytes": 16,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0x110",
+          "bus": 0,
+          "bytes": 8,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0x110",
+          "bus": 2,
+          "bytes": 8,
+          "controls_before": true,
+          "tx": true
+        },
+        {
+          "addr": "0xb1",
+          "bus": 2,
+          "bytes": 8,
+          "controls_before": true,
+          "tx": true
+        }
+      ]
+    },
+    {
+      "name": "D05_decode_errors_are_caught",
+      "value": [
+        {
+          "following_valid_packet_processed": true,
+          "invalid_hex": "ff",
+          "method": "_cmd_recv_thread"
+        },
+        {
+          "following_valid_packet_processed": true,
+          "invalid_hex": "7b",
+          "method": "_cmd_recv_thread"
+        },
+        {
+          "following_valid_packet_processed": true,
+          "invalid_hex": "ff",
+          "method": "_discovery_thread"
+        },
+        {
+          "following_valid_packet_processed": true,
+          "invalid_hex": "7b",
+          "method": "_discovery_thread"
+        }
+      ]
+    },
+    {
+      "name": "D05_valid_command_gate",
+      "value": {
+        "forwarded_commands": [
+          "TURN",
+          "OVERTAKE",
+          "LANECHANGE"
+        ],
+        "input_commands": [
+          "TURN",
+          "OVERTAKE",
+          "LANECHANGE",
+          "getinfo",
+          "status"
+        ]
+      }
+    },
+    {
+      "name": "D05_valid_discovery_echo",
+      "value": {
+        "index": 123,
+        "reply_port": 7706,
+        "target_count": 1
+      }
+    },
+    {
+      "name": "D05_nonobject_loop_termination",
+      "value": [
+        {
+          "exception": "AttributeError",
+          "invalid_json": null,
+          "method": "_cmd_recv_thread",
+          "remaining_valid_packets": 1
+        },
+        {
+          "exception": "AttributeError",
+          "invalid_json": [],
+          "method": "_cmd_recv_thread",
+          "remaining_valid_packets": 1
+        },
+        {
+          "exception": "AttributeError",
+          "invalid_json": true,
+          "method": "_cmd_recv_thread",
+          "remaining_valid_packets": 1
+        },
+        {
+          "exception": "AttributeError",
+          "invalid_json": 42,
+          "method": "_cmd_recv_thread",
+          "remaining_valid_packets": 1
+        },
+        {
+          "exception": "AttributeError",
+          "invalid_json": "text",
+          "method": "_cmd_recv_thread",
+          "remaining_valid_packets": 1
+        },
+        {
+          "exception": "AttributeError",
+          "invalid_json": null,
+          "method": "_discovery_thread",
+          "remaining_valid_packets": 1
+        },
+        {
+          "exception": "AttributeError",
+          "invalid_json": [],
+          "method": "_discovery_thread",
+          "remaining_valid_packets": 1
+        },
+        {
+          "exception": "AttributeError",
+          "invalid_json": true,
+          "method": "_discovery_thread",
+          "remaining_valid_packets": 1
+        },
+        {
+          "exception": "AttributeError",
+          "invalid_json": 42,
+          "method": "_discovery_thread",
+          "remaining_valid_packets": 1
+        },
+        {
+          "exception": "AttributeError",
+          "invalid_json": "text",
+          "method": "_discovery_thread",
+          "remaining_valid_packets": 1
+        }
+      ]
+    }
+  ]
+}

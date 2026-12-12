@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "/var/tmp/q8b-t5-independent-qxm89bd1/root/work/source/opendbc_repo/opendbc/safety/tests/optimization/run_native_diagnosis.py",
+    "--source",
+    "/var/tmp/q8b-t5-independent-qxm89bd1/root/work/source",
+    "--label",
+    "candidate",
+    "--deps",
+    "/var/tmp/q8b-t5-independent-qxm89bd1/deps"
+  ],
+  "cwd": "None",
+  "exit_code": 0,
+  "started_ns": 1797075663282933942,
+  "duration_seconds": 2.673983876,
+  "stdout": "{\"label\": \"candidate\", \"exit_code\": 0, \"evidence\": \"/var/tmp/q8b-t5-independent-qxm89bd1/root/work/source/opendbc_repo/opendbc/safety/tests/optimization/evidence/candidate/native.json\", \"scratch\": \"/var/tmp/neta-opt-t2-mbhp8ku9\", \"commands\": [{\"argv\": [\"python\", \"-m\", \"scons\", \"-B\", \"opendbc/safety/tests/libsafety/libsafety.so\"], \"exit_code\": 0}, {\"argv\": [\"python\", \"-m\", \"scons\", \"-B\", \"opendbc/safety/tests/libsafety/libsafety.so\"], \"exit_code\": 0}, {\"argv\": [\"python\", \"-m\", \"unittest\", \"-v\", \"opendbc.safety.tests.test_neta\"], \"exit_code\": 1}, {\"argv\": [\"python\", \"-m\", \"unittest\", \"discover\", \"-s\", \"opendbc/safety/tests/optimization\", \"-p\", \"test_*.py\", \"-v\"], \"exit_code\": 0}, {\"argv\": [\"python\", \"/work/source/opendbc_repo/opendbc/safety/tests/optimization/replay_original_assertions.py\"], \"exit_code\": 1}, {\"argv\": [\"python\", \"-c\", \"import hashlib,json; from opendbc.safety.tests.libsafety import libsafety_py as l; print(json.dumps({'loaded_path':l.libsafety_fn,'sha256':hashlib.sha256(open(l.libsafety_fn,'rb').read()).hexdigest()}))\"], \"exit_code\": 0}]}\n",
+  "stderr": ""
+}

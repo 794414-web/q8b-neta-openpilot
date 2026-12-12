@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "unshare",
+    "--mount",
+    "--net",
+    "--pid",
+    "--fork",
+    "python3",
+    "/var/tmp/q8b-t5-independent-qxm89bd1/root/work/source/tools/optimization/independent_tests/run_isolated.py",
+    "--namespace",
+    "/var/tmp/q8b-t5-independent-qxm89bd1/root"
+  ],
+  "cwd": "None",
+  "exit_code": 1,
+  "started_ns": 1797075665971289054,
+  "duration_seconds": 32.37297603,
+  "stdout": "model-tests exit=0\nfeature-tests exit=0\nruntime-tests exit=0\nindependent-tests exit=0\nsetup-syntax exit=0\nlauncher-syntax exit=0\ncandidate-source-only exit=1\ncandidate-environment exit=1\n",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/source/tools/optimization/independent_tests/run_isolated.py\", line 344, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/work/source/tools/optimization/independent_tests/run_isolated.py\", line 324, in main\n    return inside()\n           ^^^^^^^^\n  File \"/work/source/tools/optimization/independent_tests/run_isolated.py\", line 293, in inside\n    raise RuntimeError(f'micro worker failed {label}/{index}')\nRuntimeError: micro worker failed baseline/0\nTraceback (most recent call last):\n  File \"/work/source/tools/optimization/independent_tests/run_isolated.py\", line 344, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/work/source/tools/optimization/independent_tests/run_isolated.py\", line 324, in main\n    return inside()\n           ^^^^^^^^\n  File \"/work/source/tools/optimization/independent_tests/run_isolated.py\", line 293, in inside\n    raise RuntimeError(f'micro worker failed {label}/{index}')\nRuntimeError: micro worker failed baseline/0\n"
+}

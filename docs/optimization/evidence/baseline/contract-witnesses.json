@@ -1,0 +1,238 @@
+{
+  "captured_at_utc": "2026-12-12T10:37:47.755383+00:00",
+  "inputs_sha256": {
+    "selfdrive/carrot/amap_navi.py": "17d9283200a4219f962985fe3ed8540bde97b4a84385cab1d381e004cb361029",
+    "selfdrive/controls/lib/desire_helper.py": "b8537945b73f63e47234412a1ccdfb5ba71c908d3b4bae70ef315c8b34674a98",
+    "selfdrive/modeld/modeld.py": "11810b7b839057fe742fc69201b81939856598fef60195e99b23d5d6e0b3c7d4"
+  },
+  "scope": "synthetic AST excerpts only, not imported modules or full processes",
+  "hardware_opened": false,
+  "socket_opened": false,
+  "project_imported": false,
+  "passed": true,
+  "traces": [
+    {
+      "name": "turn-left",
+      "scope": "synthetic isolated method",
+      "input": {
+        "cmd": "TURN",
+        "arg": "LEFT_TURN",
+        "index": 11
+      },
+      "before": {
+        "cmd_index": -1,
+        "remote_cmd": "",
+        "remote_arg": ""
+      },
+      "observed": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "LEFT"
+      }
+    },
+    {
+      "name": "heartbeat-does-not-replay",
+      "scope": "synthetic isolated method",
+      "input": {
+        "resp": "heartbeat",
+        "index": 12
+      },
+      "before": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "LEFT"
+      },
+      "observed": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "LEFT"
+      }
+    },
+    {
+      "name": "keep-does-not-replay",
+      "scope": "synthetic isolated method",
+      "input": {
+        "cmd": "TURN",
+        "arg": "KEEP",
+        "index": 13
+      },
+      "before": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "LEFT"
+      },
+      "observed": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "LEFT"
+      }
+    },
+    {
+      "name": "duplicate-index",
+      "scope": "synthetic isolated method",
+      "input": {
+        "cmd": "TURN",
+        "arg": "LEFT_TURN",
+        "index": 11
+      },
+      "before": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "LEFT"
+      },
+      "observed": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "LEFT"
+      }
+    },
+    {
+      "name": "older-index-baseline-has-no-monotonic-gate",
+      "scope": "synthetic isolated method",
+      "input": {
+        "cmd": "LANECHANGE",
+        "arg": "RIGHT",
+        "index": 10
+      },
+      "before": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "LEFT"
+      },
+      "observed": {
+        "cmd_index": 10,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "RIGHT"
+      }
+    },
+    {
+      "name": "missing-index-synthesizes-next",
+      "scope": "synthetic isolated method",
+      "input": {
+        "cmd": "TURN",
+        "arg": "RIGHT"
+      },
+      "before": {
+        "cmd_index": 10,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "RIGHT"
+      },
+      "observed": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "RIGHT"
+      }
+    },
+    {
+      "name": "unknown-direction-passes-through",
+      "scope": "synthetic isolated method",
+      "input": {
+        "cmd": "TURN",
+        "arg": "BOGUS",
+        "index": 14
+      },
+      "before": {
+        "cmd_index": 11,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "RIGHT"
+      },
+      "observed": {
+        "cmd_index": 14,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "BOGUS"
+      }
+    },
+    {
+      "name": "detect-is-not-amap-command",
+      "scope": "synthetic isolated method",
+      "input": {
+        "cmd": "DETECT",
+        "arg": "Red Light,0.1,0.1,0.9",
+        "index": 15
+      },
+      "before": {
+        "cmd_index": 14,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "BOGUS"
+      },
+      "observed": {
+        "cmd_index": 14,
+        "remote_cmd": "LANECHANGE",
+        "remote_arg": "BOGUS"
+      }
+    },
+    {
+      "name": "amap-side-flags",
+      "scope": "synthetic isolated function",
+      "input": null,
+      "observed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "amap-side-flags",
+      "scope": "synthetic isolated function",
+      "input": {
+        "leftBlind": 1,
+        "rightBlind": 0,
+        "lineValid": true
+      },
+      "observed": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "amap-side-flags",
+      "scope": "synthetic isolated function",
+      "input": {
+        "leftBlind": 8,
+        "rightBlind": 8,
+        "lineValid": false
+      },
+      "observed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "amap-side-flags",
+      "scope": "synthetic isolated function",
+      "input": {
+        "leftBlind": 16,
+        "rightBlind": 32,
+        "lineValid": true
+      },
+      "observed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "model-path-local-versus-global",
+      "scope": "synthetic exact-assignment binding excerpt; no model load",
+      "selected_locals": [
+        "selected/VISION_PKL_PATH",
+        "selected/POLICY_PKL_PATH",
+        "selected/VISION_METADATA_PATH",
+        "selected/POLICY_METADATA_PATH"
+      ],
+      "observed_globals": [
+        "default/VISION_PKL_PATH",
+        "default/POLICY_PKL_PATH",
+        "default/VISION_METADATA_PATH",
+        "default/POLICY_METADATA_PATH"
+      ],
+      "assignment_line": 293
+    }
+  ]
+}

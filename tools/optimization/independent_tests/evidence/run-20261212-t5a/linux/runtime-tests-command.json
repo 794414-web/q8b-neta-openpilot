@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "selfdrive/carrot/tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/work/source",
+  "exit_code": 0,
+  "started_ns": 1797075666791641366,
+  "duration_seconds": 12.331846064,
+  "stdout": "",
+  "stderr": "test_actual_invalid_first_packet_lifecycle_residual (test_runtime_characterization.RuntimeCharacterization.test_actual_invalid_first_packet_lifecycle_residual) ... ok\ntest_cfif_all_definitions_and_temp_files_w3 (test_runtime_characterization.RuntimeCharacterization.test_cfif_all_definitions_and_temp_files_w3) ... ok\ntest_cfif_body_csrf_legacy_order_and_fake_power (test_runtime_characterization.RuntimeCharacterization.test_cfif_body_csrf_legacy_order_and_fake_power) ... ok\ntest_cfif_short_write_and_fsync_error_are_preserved_residuals (test_runtime_characterization.RuntimeCharacterization.test_cfif_short_write_and_fsync_error_are_preserved_residuals) ... ok\ntest_client_fifo_drains_before_inactive_cleanup (test_runtime_characterization.RuntimeCharacterization.test_client_fifo_drains_before_inactive_cleanup) ... ok\ntest_distance_none_zero_and_freshness_boundaries (test_runtime_characterization.RuntimeCharacterization.test_distance_none_zero_and_freshness_boundaries) ... ok\ntest_frozen_input_and_actual_behavior_witness (test_runtime_characterization.RuntimeCharacterization.test_frozen_input_and_actual_behavior_witness) ... ok\ntest_model_resolver_w4_no_load_or_asset_access (test_runtime_characterization.RuntimeCharacterization.test_model_resolver_w4_no_load_or_asset_access) ... ok\ntest_packet_order_and_partial_failure_do_not_replay_command (test_runtime_characterization.RuntimeCharacterization.test_packet_order_and_partial_failure_do_not_replay_command) ... ok\ntest_queue_unbounded_slow_consumer_is_preserved_residual (test_runtime_characterization.RuntimeCharacterization.test_queue_unbounded_slow_consumer_is_preserved_residual) ... ok\ntest_radar_filter_and_independent_switches (test_runtime_characterization.RuntimeCharacterization.test_radar_filter_and_independent_switches) ... ok\ntest_reconnect_waves_cleanup_known_clients_without_residual_threads (test_runtime_characterization.RuntimeCharacterization.test_reconnect_waves_cleanup_known_clients_without_residual_threads) ... ok\ntest_rows_exhaustive_gaps_duplicates_order_and_thresholds (test_runtime_characterization.RuntimeCharacterization.test_rows_exhaustive_gaps_duplicates_order_and_thresholds) ... ok\ntest_rows_nonfinite_signed_zero_and_error_semantics (test_runtime_characterization.RuntimeCharacterization.test_rows_nonfinite_signed_zero_and_error_semantics) ... ok\ntest_sr_timeout_rectangle_and_zero_disable (test_runtime_characterization.RuntimeCharacterization.test_sr_timeout_rectangle_and_zero_disable) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 12.271s\n\nOK\n"
+}

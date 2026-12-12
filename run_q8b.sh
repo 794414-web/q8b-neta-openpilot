@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # No arguments: standard-library preflight only. --start explicitly runs manager.
+# 默认从任意 cwd 只执行 verifier；静态 SONAME/ICD 提示不证明 native/GPU 可运行。
+# --start 保留 manager 对 cfif:8889 的现有归属以及原 Panda/CAN 副作用。
 if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
   printf '%s\n' 'Run this script with bash; do not source it.' >&2
   return 2

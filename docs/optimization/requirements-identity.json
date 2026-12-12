@@ -1,0 +1,804 @@
+{
+  "schema": "q8b-t1-requirements-content-identity-v1",
+  "captured_at_utc": "2026-12-12T11:17:00.418697+00:00",
+  "review_task": "t10",
+  "reviewer": "review",
+  "review_attempt_id": "02b8042f-f9c5-40dd-b8bf-2868960476bd",
+  "review_verdict": "pass",
+  "acceptanceResults": [
+    {
+      "criterion": "逐项读t1交付的CONTRACT、BENCHMARK、IMPLEMENTATION_PLAN、DIAGNOSIS、BASELINE和t1-validation，核对输入SHA、范围、兼容面、20/10目标及unknown与任务修订一致，不把现状测试当安全认证。",
+      "status": "passed",
+      "evidence": "六份指定文件及README/workloads/采集器已逐项阅读；独立核对Git输入、兼容字面量、固定分母、20/10与unknown；t2/t3/t4正式修订已快照。本结论不认证安全或性能。"
+    },
+    {
+      "criterion": "对当前完整t1文档及其证据文件生成内容绑定身份，区分t1冻结文件与随后各组新增文件，保留原t1 terminal verdict不改；若存在漂移或矛盾给具体文件行号与必要修复。",
+      "status": "passed",
+      "evidence": "原24项清单逐字节匹配并绑定终检自身，共25项；哈希见frozen_artifacts/frozen_set_sha256；随后文件分离；原t1 terminal投影保持completed/pass。本范围未发现需修复的漂移/矛盾。"
+    }
+  ],
+  "findings": [],
+  "baseline_commit": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+  "source_input_sha256": "a7334ec5783c0199a527688ff6d6ed37634fd5a243fee610729edfc9fb0fca38",
+  "repository_observation": {
+    "head": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+    "main": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+    "branch": "optimization/339dc5d-contract-baseline",
+    "meaning": "current refs are observation only; frozen inputs are always the exact baseline commit"
+  },
+  "verdict_scope": "requirements content identity and frozen boundaries only; no production or safety sign-off",
+  "frozen_set_sha256": "6be713c8339fc3e69a70c09d0964773dcd347d1dbe833800a0b792ba8d226bdd",
+  "hash_algorithm": "SHA-256 of raw file bytes; canonical sorted manifest as documented in Markdown",
+  "frozen_artifacts": [
+    {
+      "path": "docs/optimization/BASELINE.md",
+      "bytes": 9464,
+      "sha256": "c37384631b58aed03ad04abdfb379951488ef218c9cbf7f0d0df424b22de788a"
+    },
+    {
+      "path": "docs/optimization/BENCHMARK.md",
+      "bytes": 12221,
+      "sha256": "2b6bd2636c417f6e74aa277075a406b8746dea2275a4dc8ccce9c5e8e369ea89"
+    },
+    {
+      "path": "docs/optimization/CONTRACT.md",
+      "bytes": 13202,
+      "sha256": "ca9eceb0fd0c2662a3310c5ba3d1c2445d2b139e53b8b80bf226b7558f5e8221"
+    },
+    {
+      "path": "docs/optimization/DIAGNOSIS.md",
+      "bytes": 16223,
+      "sha256": "bdc6837c3eb2da56d284f6508a674e6eed8904a0aa6e28099ba4d0396e5b7936"
+    },
+    {
+      "path": "docs/optimization/IMPLEMENTATION_PLAN.md",
+      "bytes": 11996,
+      "sha256": "425312e214b2867e76f4099185a553d5c128b06e9c80fc16b31323c3a2c54c46"
+    },
+    {
+      "path": "docs/optimization/README.md",
+      "bytes": 2773,
+      "sha256": "6c35033fd19beb9d1d262e971ff3444eeb5540d5ee3e11ac79a7c2dfa2adc293"
+    },
+    {
+      "path": "docs/optimization/characterize_excerpts.py",
+      "bytes": 5791,
+      "sha256": "a5c393f4fe043396b4e8bd6c32c048015d3d2929b7837732517b1c819b47adb8"
+    },
+    {
+      "path": "docs/optimization/collect_baseline.py",
+      "bytes": 14366,
+      "sha256": "6dfc7b57f74626c51ae2ab79311ae8517ea8907a45c12c4ff9d435e022c7e96f"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/assets.json",
+      "bytes": 52947,
+      "sha256": "5b39984fecab66ed3f2b1ffe7d357b5fe4e6633911ebee1a89afe636b36876a4"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/compatibility-surfaces.json",
+      "bytes": 75056,
+      "sha256": "3585c8099936cbc252dab26e87101733c2482ce6af9e349a58a9d5a6a13c0d7b"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/contract-witnesses.json",
+      "bytes": 5837,
+      "sha256": "be41b2a0945bc8bb575d055cc8b901245087dcf62208ad68b552e097653ddb12"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/duplicate-condition-candidates.json",
+      "bytes": 2176216,
+      "sha256": "f9542daff5c45296c322a6f9be3678e98d85dca1915f77cc81f02149e4638bb3"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/existing-checks.json",
+      "bytes": 12606,
+      "sha256": "4c4da55c4f8b97c90b65b71f915a41f05908757e03c16cbc624af6e37a0ff10e"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/git-tree.json",
+      "bytes": 1121869,
+      "sha256": "230b3a8bf5caacd700b193917fa5f27987c7e9553adf6da2d5f2efc0d05dad34"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/remote-public.json",
+      "bytes": 4069,
+      "sha256": "bf81825218bc96c07f02981187e0ad4924bf13cb54d0d763541172c5db4d54e1"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/source-metrics.json",
+      "bytes": 3081685,
+      "sha256": "1d3aa08dc9b364d328884a21cca34cdf3c4d70c61039cec88b6eb32c049b4840"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/starting-tracked.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/summary.json",
+      "bytes": 399394,
+      "sha256": "b3c8dedc09b093dee6aa250ed0679648b2b1d31fddd78aa7ceab54e9b6f21fea"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/t1-validation.json",
+      "bytes": 9689,
+      "sha256": "ee484498b0eab6361669b897e15e551227bdf42b1c62f150243cb59d51b68e9e"
+    },
+    {
+      "path": "docs/optimization/evidence/baseline/untracked-preserved.json",
+      "bytes": 6182,
+      "sha256": "7cf855855f87afabe1579e1d4ae9427ce64fde862736a8a785f9ddf61bf79586"
+    },
+    {
+      "path": "docs/optimization/freeze_surfaces.py",
+      "bytes": 2526,
+      "sha256": "a7b4130b5b8c8a6358f36c6b31928600d00c77894f0f472e85188c64cb8d8319"
+    },
+    {
+      "path": "docs/optimization/read_public_metadata.py",
+      "bytes": 1919,
+      "sha256": "a608eaadab3c033944c65b7ebfa01d68d273c954bbfaeca59126c1b1e5ee0bc2"
+    },
+    {
+      "path": "docs/optimization/run_existing_checks.py",
+      "bytes": 1670,
+      "sha256": "e63812eb63352478cfbd0bf0c5d6dd6e5f63bf8c38f67ba14ab20e66fd690159"
+    },
+    {
+      "path": "docs/optimization/validate_t1.py",
+      "bytes": 9459,
+      "sha256": "6dd308d489b04263bfc1f59b5d5534c55ab32273ce4de3ea7a6deac317db967b"
+    },
+    {
+      "path": "docs/optimization/workloads.json",
+      "bytes": 5521,
+      "sha256": "d6e5187914a9c22f24b520a56681ba2a6cde741a8837714277d3dfc074e4bca4"
+    }
+  ],
+  "source_terminal": {
+    "id": "t1",
+    "status": "completed",
+    "verdict": "pass",
+    "attempt": 1,
+    "attemptId": "65bcd913-29a4-491f-9a5c-15bf6a1cba84",
+    "updatedAt": 1797072931333,
+    "changedPaths": [
+      "q8b_publish_20261211/repo/docs/optimization/README.md",
+      "q8b_publish_20261211/repo/docs/optimization/BASELINE.md",
+      "q8b_publish_20261211/repo/docs/optimization/CONTRACT.md",
+      "q8b_publish_20261211/repo/docs/optimization/BENCHMARK.md",
+      "q8b_publish_20261211/repo/docs/optimization/DIAGNOSIS.md",
+      "q8b_publish_20261211/repo/docs/optimization/IMPLEMENTATION_PLAN.md",
+      "q8b_publish_20261211/repo/docs/optimization/workloads.json",
+      "q8b_publish_20261211/repo/docs/optimization/collect_baseline.py",
+      "q8b_publish_20261211/repo/docs/optimization/read_public_metadata.py",
+      "q8b_publish_20261211/repo/docs/optimization/run_existing_checks.py",
+      "q8b_publish_20261211/repo/docs/optimization/characterize_excerpts.py",
+      "q8b_publish_20261211/repo/docs/optimization/freeze_surfaces.py",
+      "q8b_publish_20261211/repo/docs/optimization/validate_t1.py",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/summary.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/git-tree.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/assets.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/untracked-preserved.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/source-metrics.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/duplicate-condition-candidates.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/starting-tracked.patch",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/remote-public.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/existing-checks.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/contract-witnesses.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/compatibility-surfaces.json",
+      "q8b_publish_20261211/repo/docs/optimization/evidence/baseline/t1-validation.json"
+    ],
+    "acceptanceResults": [
+      {
+        "criterion": "确认仓库HEAD、远端、tracked/untracked与122个运行资产身份；保存基线与可回滚差异，在独立优化分支开展后续工作，保持原tag/Release和用户文件不变。",
+        "status": "passed",
+        "evidence": "本地HEAD/main与公开main/tag均339dc5db481594ba7e08dede8b62255c0f727ffc；分支optimization/339dc5d-contract-baseline。Git tree4035条目、tracked/staged起始diff空，30原untracked全部asset，122/122资产长度/hash匹配。Release只GET：id478476688 draft=false/prerelease=true。BASELINE.md及evidence/baseline身份清单/起始空patch/最终t1-validation保存证据；所有原文件终检无漂移。"
+      },
+      {
+        "criterion": "完成现有功能矩阵与风险诊断：导航/App/盲区/灯态/模型选择/预检安装/安全链，逐项区分已实现、缺实现、已验证和未知；变更前建立输入域、兼容接口、命令顺序、新鲜度/超时与失败策略，未知车辆语义不得擅定。",
+        "status": "passed",
+        "evidence": "CONTRACT.md冻结导航/App/BSD/转向灯/交通灯态/模型/参数/预检安装/安全链矩阵、顺序和0.6/1/2/3秒边界/失败现状；compatibility-surfaces.json冻结255参数定义、9模型目录、15个amapNavi ordinal/type字段、86服务。13项AST摘录已执行，仅synthetic局部；实际App/固件/物理授权/推理/车辆失效策略均明确unknown。未迁移其他CP结论。"
+      },
+      {
+        "criterion": "冻结可重复基准：全局/第一方/目标模块有效逻辑行、重复决策与复杂度分别统计；同机同输入下RSS/PSS/峰值、CPU时间/占用、线程、吞吐、P95/P99、磁盘和下载大小分别定义并记录版本、环境、输入哈希、运行次数与测量误差。不得用模拟/局部结果冒充整机或全局结果。",
+        "status": "passed",
+        "evidence": "BENCHMARK.md/workloads.json固定四视图；Python AST实际336287/54042/45125/6879，CC/重复条件候选另列，全语言语义业务量/语义重复unknown。源输入SHA a7334ec5783c0199a527688ff6d6ed37634fd5a243fee610729edfc9fb0fca38。RSS/PSS/峰值/CPU/线程/吞吐/P95/P99/allocated disk/端到端下载unknown；7paired×1200s、预热60s、采样周期/误差/95%CI/原始样本要求明确。W1-W4 planned synthetic，W5缺匹配输入/环境blocked。"
+      },
+      {
+        "criterion": "保留代码简化20倍（所约定可比较业务逻辑量≤基线1/20）及内存/CPU/存储各10倍（≤基线1/10）的目标，另列数学/模型/第三方依赖下界与可行性；不得删功能、降低质量、删除注释、安全检查或更改分母来达标。阈值无法验证或明显受限时明确标出，不自改目标。",
+        "status": "passed",
+        "evidence": "BENCHMARK.md/workloads.json保留0.05/0.1目标和无质量退化。固定payload745828214B、模型333265287B、全部122资产599228061B；模型已超10%阈值74582821.4B，保全部字节的该逻辑磁盘目标不可达，仍列未达不降标。CPU/内存数学/模型/native下界unknown；压缩/下载和全局性能独立，不删模型/功能/第三方/注释/安全检查、不外移分母。"
+      },
+      {
+        "criterion": "给安全、性能、功能组冻结有限且具体的本轮实现清单与验收反例，按brooks-sweep的review→test→debt→audit完成基线账本，未知项保留；确认隔离Linux/CI执行方式及既有测试失败，不连接或改变生产设备。",
+        "status": "passed",
+        "evidence": "IMPLEMENTATION_PLAN.md给S1构建/原样测试、S2边界characterization、P1测量/P2纯几何候选/P3证据支持映射序列化、F1模型handoff/F2只读诊断/F3独立aarch64安装证据及反例。captain已amend t2/下游：生产安全策略和原test_neta.py不可改，原失败保留。DIAGNOSIS.md四pass去重D01-D05，最多3轮/不评分。WSL仅查Linux x86_64/Python3.12.3；CI脚本已读；Windows23链接失败及历史safety/fresh-venv失败保留。无设备连接/manager/Panda/CAN/安装/刷写。"
+      }
+    ],
+    "commandsRun": [
+      {
+        "command": "git log -1 --format='%H%n%D%n%aI%n%s'; git status --porcelain=v1 --untracked-files=all; git remote -v (separate calls)",
+        "status": "passed",
+        "exitCode": 0,
+        "evidence": "各exit0；HEAD339dc5d/main、tracked无改、30原untracked、指定origin。"
+      },
+      {
+        "command": "git ls-remote --heads --tags origin",
+        "status": "failed",
+        "exitCode": 128,
+        "evidence": "既有127.0.0.1代理拒连128；未改proxy/TLS，随后公共API核实远端。"
+      },
+      {
+        "command": "git switch -c optimization/339dc5d-contract-baseline",
+        "status": "passed",
+        "exitCode": 0,
+        "evidence": "独立分支建立，main未移动。"
+      },
+      {
+        "command": "python -I -B docs/optimization/collect_baseline.py",
+        "status": "passed",
+        "exitCode": 0,
+        "evidence": "4035 tree/4156 manifest；122/122资产、30原untracked匹配；四视图计数和完整指纹落盘；第三方SyntaxWarning保留。"
+      },
+      {
+        "command": "python -I -B docs/optimization/read_public_metadata.py",
+        "status": "passed",
+        "exitCode": 0,
+        "evidence": "3个公开HTTPS GET全部200，main/tag精确SHA，Release/4附件元数据，无凭证/写操作。"
+      },
+      {
+        "command": "python -I -B docs/optimization/run_existing_checks.py",
+        "status": "failed",
+        "exitCode": 1,
+        "evidence": "正确返回1；source/full各exit1且仅23项Windows链接占位；bash -n两项exit0。完整失败保留existing-checks.json，未修改使绿。"
+      },
+      {
+        "command": "python -I -B docs/optimization/characterize_excerpts.py",
+        "status": "passed",
+        "exitCode": 0,
+        "evidence": "13项synthetic AST摘录通过，无工程导入/socket/硬件/pickle。"
+      },
+      {
+        "command": "python -I -B docs/optimization/freeze_surfaces.py",
+        "status": "passed",
+        "exitCode": 0,
+        "evidence": "最终255参数/9模型/15字段/86服务；初次仅文档工具将AnnAssign错作Assign失败，修正工具后复验通过。"
+      },
+      {
+        "command": "wsl.exe --list --quiet; wsl.exe --distribution Ubuntu-24.04 --exec uname -srmo; wsl.exe --distribution Ubuntu-24.04 --exec python3 --version (separate calls)",
+        "status": "passed",
+        "exitCode": 0,
+        "evidence": "各exit0；WSL Ubuntu-24.04/Linux6.18.58.1 x86_64/Python3.12.3，只读身份，未运行工程或冒充aarch64。"
+      },
+      {
+        "command": "python -I -B docs/optimization/validate_t1.py",
+        "status": "passed",
+        "exitCode": 0,
+        "evidence": "21/21检查通过：全部原tracked/链接文本/122资产/30原untracked无漂移；Python语法/JSON/本地链接/计数/20-10目标及unknown一致；24文件清单加validation自身共25新增文件全在inScope。"
+      }
+    ],
+    "output": "t1 requirements pass：339dc5d本地/公开main/tag一致，独立优化分支，122资产/30原untracked保留核验；冻结功能安全协议/时序失败策略、兼容面、静态四视图和同负载资源口径、有限三组实施与反例。D01-D05及未知项保留，t2安全策略边界经captain正式amend。全语言语义业务量/整机性能unknown，保全部模型的固定payload逻辑磁盘10倍不可达且目标未降。Windows原预检失败完整保留，21项t1终检通过。仅新增docs/optimization25文件，无生产/资产/设备改动，未commit/push。"
+  },
+  "formal_contract_snapshots": [
+    {
+      "task_id": "t2",
+      "canonical_sha256": "5f402da15424c5a64829f4c9e13f7ce98675b9aee5c96a621fc425d9bfe8ed95",
+      "contract": {
+        "id": "t2",
+        "objective": "在不改变NETA生产授权、TX/RX/FWD和控制协议的条件下，核实并解决可证明的离线构建工具问题，建立当前行为与源码/测试冲突的可复现证据；不擅选未知安全策略。",
+        "inScope": [
+          "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/board/fake_stm.h",
+          "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/tests/libsafety",
+          "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/tests/optimization",
+          "q8b_publish_20261211/repo/docs/optimization/safety-results.md",
+          "q8b_publish_20261211/repo/docs/optimization/safety-results.json"
+        ],
+        "outOfScope": [
+          "最终版",
+          "q8b_publish_20261211/artifacts",
+          "q8b_publish_20261211/repo/selfdrive",
+          "q8b_publish_20261211/repo/opendbc_repo/opendbc/car",
+          "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/safety.h",
+          "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/safety_declarations.h",
+          "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/safety",
+          "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/tests/test_neta.py",
+          "q8b_publish_20261211/repo/panda",
+          "q8b_publish_20261211/repo/release_support"
+        ],
+        "acceptance": [
+          "从精确339dc5d及当前候选分别在无硬件的隔离Linux重新构建libsafety，记录输入SHA、编译器/命令、stdout/stderr、产物SHA和是否实际重建；核实当前fake_stm.h已有putui定义与旧构建失败的差别，不因旧报告强行制造修复。需有源码匹配的成功重建证据，不能使用快照自带.so作为新结果。",
+          "仅在复现了构建/测试工具缺陷且能证明不改变控制决策时修改测试桩、声明或构建配置；对生产授权、TX/RX/FWD、限幅、车型注册、报文协议和固件源码保持字节不变。没有构建缺陷则交付诊断与有意义的测试，不作无依据代码修改。",
+          "新建离线characterization/边界测试，按当前源码实际行为观测初始授权、0x193、bus0/2与FWD，以及helpers调用/返回传播等证据；名称与报告明确这是现状描述，不是安全策略正确或可上车认证。未测项保持unknown。",
+          "执行原test_neta.py并保留完整退出码/失败与源码-测试矛盾表；不得删除/弱化该原测试、添加xfail掩盖失败或为匹配一侧而改控制策略。物理授权来源、固件、总线和193真实语义列为待单独需求确认的阻断。",
+          "注释与中文说明明确测试桩用途、报文单位/来源、被测版本和无行为变化边界；完整diff证明未触及生产策略，未做设备、固件或车辆操作。"
+        ],
+        "verify": [
+          "cd q8b_publish_20261211/repo/opendbc_repo && python -m scons -B opendbc/safety/tests/libsafety/libsafety.so",
+          "cd q8b_publish_20261211/repo/opendbc_repo && python -m unittest discover -s opendbc/safety/tests/optimization -p 'test_*.py'",
+          "git -C q8b_publish_20261211/repo diff --check"
+        ],
+        "revisions": [
+          {
+            "at": 1797072363619,
+            "by": "captain",
+            "reason": "t1现场诊断证实当前NETA源码与test_neta的初始授权/193/TX/FWD契约冲突，缺物理授权与固件/总线语义，原合同要求消除冲突并把原测试跑绿会迫使擅改控制策略或弱化测试，无法诚实完成。现场fake_stm.h已有putui定义，旧构建失败也必须重现验证，故收窄为不改变生产行为的构建工具修复及诊断测试。原始策略测试继续执行并保留失败，但不再作为必须为零的verify命令。",
+            "fields": [
+              "objective",
+              "acceptance",
+              "verify",
+              "inScope",
+              "outOfScope"
+            ],
+            "previous": {
+              "objective": "在同一版本的NETA控制器与原生safety中完成契约明确的P0修复及拒发/退出测试，先取得可信离线构建证据。",
+              "acceptance": [
+                "仅实施t1明确且有因果证据的安全修复；当前真实libsafety从对应源码在隔离Linux重新编译成功，记录编译器/命令/产物SHA，不能复用快照已有.so冒充重建。",
+                "NETA授权、限幅helper结果、非法/超时输入和最终TX/FWD决策按t1契约测试；TX请求不得自行创造授权。0x193与bus0/2等仍有歧义的规则明确保留阻断，不以历史PASS或另一个车型目录代替证据。",
+                "控制器与safety的实际消息ID/DLC/总线/授权/退出规则一致；缺模板/过期/非有限数/刹车与退出等已冻结情景具有行为测试，相关测试不得被删除、弱化或用allOutput绕过。",
+                "若触及公共safety helper/头文件，验证受影响公共测试，记录原有与新增失败；不为编译通过修改未相关品牌策略或stub掉安全检查。",
+                "代码与中文说明对单位、位域、总线、来源、状态转换、失败关闭和未知项有明确注释；保留前后差异，未做固件或车辆验收。"
+              ],
+              "verify": [
+                "cd q8b_publish_20261211/repo/opendbc_repo && python -m scons opendbc/safety/tests/libsafety/libsafety.so",
+                "cd q8b_publish_20261211/repo/opendbc_repo && python -m pytest -o addopts='' -q opendbc/safety/tests/test_neta.py",
+                "git -C q8b_publish_20261211/repo diff --check"
+              ],
+              "inScope": [
+                "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/safety.h",
+                "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/safety_declarations.h",
+                "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/safety/safety_neta.h",
+                "q8b_publish_20261211/repo/opendbc_repo/opendbc/safety/tests",
+                "q8b_publish_20261211/repo/opendbc_repo/opendbc/car/neta",
+                "q8b_publish_20261211/repo/docs/optimization/safety-results.md"
+              ],
+              "outOfScope": [
+                "最终版",
+                "q8b_publish_20261211/artifacts",
+                "q8b_publish_20261211/repo/selfdrive/carrot",
+                "q8b_publish_20261211/repo/selfdrive/modeld",
+                "q8b_publish_20261211/repo/release_support",
+                "q8b_publish_20261211/repo/panda/board/obj"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t3",
+      "canonical_sha256": "850a469fdc5bb22ed4a1594f621641aee70f7f7313f8953842e25854facee9d8",
+      "contract": {
+        "id": "t3",
+        "objective": "按t1 P1-P3范围建立同负载测量基座，对有证据的纯算法和最多一个映射/序列化热点实施保持行为的局部精简，保留20倍/10倍全局目标及未达/未知差距。",
+        "inScope": [
+          "q8b_publish_20261211/repo/selfdrive/carrot",
+          "q8b_publish_20261211/repo/tools/optimization",
+          "q8b_publish_20261211/repo/docs/optimization/runtime-results.json",
+          "q8b_publish_20261211/repo/docs/optimization/runtime-results.md"
+        ],
+        "outOfScope": [
+          "最终版",
+          "q8b_publish_20261211/artifacts",
+          "q8b_publish_20261211/repo/opendbc_repo",
+          "q8b_publish_20261211/repo/selfdrive/modeld",
+          "q8b_publish_20261211/repo/system/manager",
+          "q8b_publish_20261211/repo/release_support",
+          "q8b_publish_20261211/repo/setup_python.sh",
+          "q8b_publish_20261211/repo/run_q8b.sh",
+          "q8b_publish_20261211/repo/docs/optimization/CONTRACT.md",
+          "q8b_publish_20261211/repo/docs/optimization/BENCHMARK.md",
+          "q8b_publish_20261211/repo/docs/optimization/IMPLEMENTATION_PLAN.md"
+        ],
+        "acceptance": [
+          "在精确基线与候选上按t1 P1-P3/W1-W4冻结输入建立可复测测量工具与行为特征，保持导航/App/盲区的已冻结接口、输出、顺序、时间及异常语义；无真实W5或全语言证据时对应全局指标保持unknown。",
+          "只实施profile/反例支持的P2纯雷达几何算法候选，及最多一个P3私有映射/同帧只读序列化候选；没有可复现收益则保留原实现并交反证。队列、线程、缓存边界进行诊断与残余报告，本轮不改变容量/丢弃/回压/worker策略，不将未知协议规则自定为新行为。",
+          "去重复决策和无效扫描/分配必须保持全部合法输入与错误语义；不得minify、eval、移走未统计规则、降频、删功能/模型/安全检查、降低质量或增延迟换低CPU。注释解释单位、纯函数边界、并发所有权和失败路径。",
+          "benchmark.py可以针对精确基线与候选运行并固定输入/seed/事件数，原始样本记录环境、SHA、版本、次数与采集误差；适用的Linux进程RSS/PSS/CPU/线程等按t1协议测量，不可测项显式unknown。微基准标签始终为局部synthetic，全局与局部的20倍/10倍达标、未达和未知均如实报告。",
+          "相关离线行为/边界测试通过，覆盖空/阈值/负值/点分布/缺失和冻结协议反例；测量工具或harness不得导入manager/native设备链或访问生产参数/网络，新增工具不计入业务精简收益，转移出的业务逻辑仍计入。"
+        ],
+        "verify": [
+          "cd q8b_publish_20261211/repo && python -m unittest discover -s selfdrive/carrot/tests -p 'test_*.py'",
+          "cd q8b_publish_20261211/repo && python tools/optimization/benchmark.py --baseline-ref 339dc5db481594ba7e08dede8b62255c0f727ffc --candidate-root . --output docs/optimization/runtime-results.json",
+          "git -C q8b_publish_20261211/repo diff --check"
+        ],
+        "revisions": [
+          {
+            "at": 1797073091703,
+            "by": "captain",
+            "reason": "t1已通过并冻结P1-P3有限范围，明确队列丢弃/回压/线程策略缺协议契约，W5及跨语言全局语义量unknown。原t3要求建立队列/客户端/线程有界生命周期且所有RSS/PSS等证据齐全，与冻结范围及可用环境冲突，可能迫使未经证明的行为改变。收窄为已证纯算法/映射候选与可测指标，保留数值目标不降。",
+            "fields": [
+              "objective",
+              "acceptance",
+              "verify",
+              "inScope",
+              "outOfScope"
+            ],
+            "previous": {
+              "objective": "在冻结功能契约下重构Carrot导航/App桥，追求业务逻辑量20倍及资源10倍缩减，并交付真实前后基准、可维护注释和行为回归。",
+              "acceptance": [
+                "先在改前提交上记录t1所定基线和行为特征，随后优化已证实热点；导航、App、盲区和命令的接口、顺序、freshness/timeout、正常及错误输出符合冻结契约。",
+                "对队列、客户端、线程、缓存及后台任务建立有界生命周期/清理行为；容量满或慢消费者时明确区分可覆盖状态与不可随意丢弃的命令，具有压力与并发反例，资源不随断连重连持续增长。",
+                "通过去重复决策、合适数据结构、减少无效分配/复制/轮询等改善结构和占用；不引入代码混淆、minify、eval或将复杂度转移到未统计模块，不减少功能/采样质量或用更高延迟换低CPU。",
+                "基准可同时针对精确基线与候选运行，固定输入哈希/速率/持续时间，记录多轮RSS/PSS/峰值、CPU、线程、吞吐、P95/P99和代码指标；全局与局部结果各自报告，20倍/10倍是否达到有实数证据，未达明确说明。",
+                "有意义的离线行为/错误/并发测试通过；注释解释单位、线程所有权、锁、容量/溢出策略及超时，而非逐行复述代码。"
+              ],
+              "verify": [
+                "cd q8b_publish_20261211/repo && python -m unittest discover -s selfdrive/carrot/tests -p 'test_*.py'",
+                "cd q8b_publish_20261211/repo && python tools/optimization/benchmark.py --baseline-ref 339dc5db481594ba7e08dede8b62255c0f727ffc --candidate-root . --output docs/optimization/runtime-results.json",
+                "git -C q8b_publish_20261211/repo diff --check"
+              ],
+              "inScope": [
+                "q8b_publish_20261211/repo/selfdrive/carrot",
+                "q8b_publish_20261211/repo/tools/optimization",
+                "q8b_publish_20261211/repo/docs/optimization/runtime-results.json",
+                "q8b_publish_20261211/repo/docs/optimization/runtime-results.md"
+              ],
+              "outOfScope": [
+                "最终版",
+                "q8b_publish_20261211/artifacts",
+                "q8b_publish_20261211/repo/opendbc_repo",
+                "q8b_publish_20261211/repo/selfdrive/modeld",
+                "q8b_publish_20261211/repo/system/manager",
+                "q8b_publish_20261211/repo/release_support",
+                "q8b_publish_20261211/repo/setup_python.sh",
+                "q8b_publish_20261211/repo/run_q8b.sh"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t4",
+      "canonical_sha256": "be63ea614f2f36c648c7be3a85978b8e4ce0b191ede8f9f4a9c59170c07fee76",
+      "contract": {
+        "id": "t4",
+        "objective": "按t1 F1-F3修复模型四路径handoff、完善只读兼容性诊断并记录独立aarch64安装证据或真实缺口，保持后端、资产和启动策略不变。",
+        "inScope": [
+          "q8b_publish_20261211/repo/selfdrive/modeld/modeld.py",
+          "q8b_publish_20261211/repo/selfdrive/modeld/tests",
+          "q8b_publish_20261211/repo/setup_python.sh",
+          "q8b_publish_20261211/repo/run_q8b.sh",
+          "q8b_publish_20261211/repo/release_support/verify.py",
+          "q8b_publish_20261211/repo/release_support/tests",
+          "q8b_publish_20261211/repo/docs/optimization/feature-results.md",
+          "q8b_publish_20261211/repo/docs/optimization/feature-results.json"
+        ],
+        "outOfScope": [
+          "最终版",
+          "q8b_publish_20261211/artifacts",
+          "q8b_publish_20261211/repo/selfdrive/carrot",
+          "q8b_publish_20261211/repo/opendbc_repo",
+          "q8b_publish_20261211/repo/system/manager/process_config.py",
+          "q8b_publish_20261211/repo/selfdrive/modeld/models",
+          "q8b_publish_20261211/repo/release_support/requirements-device.txt",
+          "q8b_publish_20261211/repo/release_support/files.json",
+          "q8b_publish_20261211/repo/release_support/assets.json",
+          "q8b_publish_20261211/repo/release_support/source-identity.json",
+          "q8b_publish_20261211/repo/release_support/validation.json",
+          "q8b_publish_20261211/repo/docs/optimization/CONTRACT.md",
+          "q8b_publish_20261211/repo/docs/optimization/BENCHMARK.md",
+          "q8b_publish_20261211/repo/docs/optimization/IMPLEMENTATION_PLAN.md"
+        ],
+        "acceptance": [
+          "按t1 F1将get_model_paths选中的四文件原子地显式传入ModelState/loader；默认调用兼容，覆盖-1/0..8及bytes/str/int/空/None/非法/越界和缺任一文件，fake loader实际收到所选路径，不能只测resolver或mock掉被测handoff。",
+          "按t1 F2扩展标准库只读诊断，明确source-only、文件/ABI前提、缺SONAME/ICD提示与未实测项，默认运行入口从任意cwd仅调用verifier并原样返回码；保留现有CFIF/进程/相机有限冲突预检，不改变manager进程归属或启动策略。",
+          "按t1 F3只有在独立无生产挂载的Linux aarch64/CPython3.12环境存在时才执行新venv现有141 pins安装和pip check，记录命令/结果/下载量。无该环境如实unknown并交精确复测前置条件，不借原venv/x86/PyPI版本存在认证安装成功，不改pins/apt/uv sync/生产设备。",
+          "模型、native资产、GPU后端、schema、车型、隐私禁用入口和参数优先级保持；t1未明确验证的后端/metadata语义不得新增不兼容拒绝或假回退。通过假文件/加载器测试诊断边界，不反序列化真实pickle/创建GPU上下文，不声称DSP或真实模型质量验收。",
+          "相关行为和诊断测试及Bash语法通过，注释说明四路径一致性、单位/来源、只读检查与手动启动副作用及unknown；全部新文件在合同inScope，不修改候选/旧版本发布清单以绕过完整性。"
+        ],
+        "verify": [
+          "cd q8b_publish_20261211/repo && python -m unittest discover -s selfdrive/modeld/tests -p 'test_model_selection.py'",
+          "cd q8b_publish_20261211/repo && python -m unittest discover -s release_support/tests -p 'test_*.py'",
+          "cd q8b_publish_20261211/repo && bash -n setup_python.sh && bash -n run_q8b.sh",
+          "git -C q8b_publish_20261211/repo diff --check"
+        ],
+        "revisions": [
+          {
+            "at": 1797073137699,
+            "by": "captain",
+            "reason": "t1已冻结F1-F3且当前独立aarch64环境unknown，原合同较宽的backend/metadata回退和CFIF归属修复没有完整输入域/行为契约，要求fresh install成功会迫使借用生产设备/旧venv。收窄为显式四路径handoff、只读诊断和真实安装缺口；不降低兼容要求或数值目标。",
+            "fields": [
+              "objective",
+              "acceptance",
+              "verify",
+              "inScope",
+              "outOfScope"
+            ],
+            "previous": {
+              "objective": "补齐模型选择、兼容性预检及安装可靠性的明确缺口，保持原有功能并形成可维护、可复现的无硬件验证。",
+              "acceptance": [
+                "模型选择实际传入消费者的模型/metadata路径，已冻结的有效modelid、缺失资产、损坏/错误metadata、后端不匹配和回退情景均由独立输入输出测试保护；不能只验证界面参数写入或mock掉ModelState。",
+                "补齐明确的可安装性和运行前诊断：Python3.12/aarch64、资产、native SONAME/后端、摄像头路径及CFIF所有权/冲突有可读错误；默认入口仍仅预检，不安装系统包、不启停生产服务、不自动刷Panda。",
+                "安装依赖在全新隔离虚拟环境中实际解析/安装及依赖一致性得到可追溯证据；若平台/驱动使某一项无法验证，准确保留unknown/失败，不能用原venv或PyPI版本存在代替fresh install。",
+                "隐私禁用入口保持关闭；接口与原功能兼容，新增功能按t1清单逐项有测试和注释，未知DSP/实车识别效果不得伪造成功。",
+                "变更有明确中文使用说明，模型来源/ABI、预检与手动启动副作用边界和失败回退写清楚；无需用户复制私有参数才能完成默认文件预检。"
+              ],
+              "verify": [
+                "cd q8b_publish_20261211/repo && python -m unittest discover -s selfdrive/modeld/tests -p 'test_model_selection.py'",
+                "cd q8b_publish_20261211/repo && python -m unittest discover -s release_support/tests -p 'test_*.py'",
+                "cd q8b_publish_20261211/repo && bash -n setup_python.sh && bash -n run_q8b.sh",
+                "git -C q8b_publish_20261211/repo diff --check"
+              ],
+              "inScope": [
+                "q8b_publish_20261211/repo/selfdrive/modeld/modeld.py",
+                "q8b_publish_20261211/repo/selfdrive/modeld/tests",
+                "q8b_publish_20261211/repo/system/manager/process_config.py",
+                "q8b_publish_20261211/repo/setup_python.sh",
+                "q8b_publish_20261211/repo/run_q8b.sh",
+                "q8b_publish_20261211/repo/release_support/verify.py",
+                "q8b_publish_20261211/repo/release_support/requirements-device.txt",
+                "q8b_publish_20261211/repo/release_support/tests",
+                "q8b_publish_20261211/repo/docs/optimization/feature-results.md"
+              ],
+              "outOfScope": [
+                "最终版",
+                "q8b_publish_20261211/artifacts",
+                "q8b_publish_20261211/repo/selfdrive/carrot",
+                "q8b_publish_20261211/repo/opendbc_repo",
+                "q8b_publish_20261211/repo/selfdrive/modeld/models",
+                "q8b_publish_20261211/repo/release_support/files.json",
+                "q8b_publish_20261211/repo/release_support/assets.json",
+                "q8b_publish_20261211/repo/release_support/source-identity.json",
+                "q8b_publish_20261211/repo/release_support/validation.json"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "review_report": {
+    "path": "docs/optimization/requirements-identity-review.md",
+    "bytes": 31032,
+    "sha256": "d6f5650f60de9767781943da7be0e4ab47f983156a4f41726c5998ea0a8f709a"
+  },
+  "observed_post_t1_artifacts": [],
+  "post_t1_policy": "observation only; never added to t1 freeze or denominator; later group verdicts remain separate",
+  "t10_artifact_paths": [
+    "docs/optimization/requirements-identity-review.md",
+    "docs/optimization/requirements-identity.json"
+  ],
+  "independent_checks": [
+    {
+      "criterion": "t1 validation bytes independently pinned",
+      "status": "passed",
+      "evidence": {
+        "sha256": "ee484498b0eab6361669b897e15e551227bdf42b1c62f150243cb59d51b68e9e",
+        "bytes": 9689
+      }
+    },
+    {
+      "criterion": "all 24 manifest entries retain exact bytes",
+      "status": "passed",
+      "evidence": {
+        "count": 24,
+        "drift": []
+      }
+    },
+    {
+      "criterion": "25-file frozen set complete",
+      "status": "passed",
+      "evidence": {
+        "count": 25,
+        "bytes": 7052681,
+        "frozen_set_sha256": "6be713c8339fc3e69a70c09d0964773dcd347d1dbe833800a0b792ba8d226bdd"
+      }
+    },
+    {
+      "criterion": "original terminal check receipt remains 21 passed",
+      "status": "passed",
+      "evidence": {
+        "count": 21,
+        "meaning": "historical requirements check, not safety sign-off"
+      }
+    },
+    {
+      "criterion": "all frozen JSON parses and authored Python syntax parses",
+      "status": "passed",
+      "evidence": {
+        "json": 12,
+        "python": 6
+      }
+    },
+    {
+      "criterion": "immutable baseline commit matches all specifications",
+      "status": "passed",
+      "evidence": "339dc5db481594ba7e08dede8b62255c0f727ffc"
+    },
+    {
+      "criterion": "git tree paths modes and oids match frozen ledger",
+      "status": "passed",
+      "evidence": {
+        "entries": 4035
+      }
+    },
+    {
+      "criterion": "all immutable baseline blobs match frozen sha256 and sizes",
+      "status": "passed",
+      "evidence": {
+        "blobs": 4035,
+        "symlinks": 23
+      }
+    },
+    {
+      "criterion": "source input fingerprint matches immutable metric inputs",
+      "status": "passed",
+      "evidence": {
+        "source_files": 2833,
+        "sha256": "a7334ec5783c0199a527688ff6d6ed37634fd5a243fee610729edfc9fb0fca38"
+      }
+    },
+    {
+      "criterion": "collector and release manifest input hashes match",
+      "status": "passed",
+      "evidence": {
+        "collector_sha256": "6dfc7b57f74626c51ae2ab79311ae8517ea8907a45c12c4ff9d435e022c7e96f",
+        "manifest_sha256": "b2b4b3bd35e35b53185d43b37676b57abd9ae328029dbd6de0b95d8c2a8a3590"
+      }
+    },
+    {
+      "criterion": "Python statement proxy independently reparsed and four views consistent",
+      "status": "passed",
+      "evidence": {
+        "views": {
+          "global_all_tracked_python": {
+            "files": 1525,
+            "ast_statements_excluding_docstrings": 336287,
+            "functions": 19364,
+            "cc_proxy_sum": 51956,
+            "cc_proxy_max": 203
+          },
+          "first_party_all_python": {
+            "files": 570,
+            "ast_statements_excluding_docstrings": 54042,
+            "functions": 3510,
+            "cc_proxy_sum": 16410,
+            "cc_proxy_max": 148
+          },
+          "first_party_authored_business_candidate_python": {
+            "files": 444,
+            "ast_statements_excluding_docstrings": 45125,
+            "functions": 2675,
+            "cc_proxy_sum": 14089,
+            "cc_proxy_max": 148
+          },
+          "target_all_python": {
+            "files": 13,
+            "ast_statements_excluding_docstrings": 6879,
+            "functions": 271,
+            "cc_proxy_sum": 2455,
+            "cc_proxy_max": 148
+          }
+        },
+        "cc_note": "CC is aggregated from pinned per-function evidence, not independently recomputed",
+        "multi_language_semantics": "unknown"
+      }
+    },
+    {
+      "criterion": "122 retained runtime assets independently rehashed",
+      "status": "passed",
+      "evidence": {
+        "assets": 122,
+        "bytes": 599228061
+      }
+    },
+    {
+      "criterion": "30 original untracked identities retained",
+      "status": "passed",
+      "evidence": {
+        "count": 30,
+        "new_candidate_files": "excluded from original-file equality test"
+      }
+    },
+    {
+      "criterion": "fixed logical payload and preserved-model lower bound recomputed",
+      "status": "passed",
+      "evidence": {
+        "regular_bytes": 146600153,
+        "asset_bytes": 599228061,
+        "model_bytes": 333265287,
+        "payload_bytes": 745828214,
+        "disk_target_bytes": 74582821.4,
+        "maximum_model_floor_factor": 2.2379414931384676,
+        "actual_install_allocated_disk_and_cold_download": "unknown"
+      }
+    },
+    {
+      "criterion": "compatibility and witness input hashes bind exact baseline literals",
+      "status": "passed",
+      "evidence": {
+        "parameters": 255,
+        "model_directories": 9,
+        "fields": 15,
+        "services": 86
+      }
+    },
+    {
+      "criterion": "existing Windows failure receipts remain failures",
+      "status": "passed",
+      "evidence": {
+        "exit_codes": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "error_counts": [
+          23,
+          23
+        ],
+        "rerun": false
+      }
+    },
+    {
+      "criterion": "AST witnesses remain explicitly synthetic and limited",
+      "status": "passed",
+      "evidence": {
+        "traces": 13,
+        "meaning": "historical excerpts only; not native, integration or safety certification"
+      }
+    },
+    {
+      "criterion": "historical public GET snapshot matches baseline without new network calls",
+      "status": "passed",
+      "evidence": {
+        "captured_at_utc": "2026-12-12T10:35:49.125480+00:00",
+        "release_id": 478476688,
+        "new_network_calls": 0
+      }
+    },
+    {
+      "criterion": "20/10 targets and unknown runtime results remain frozen",
+      "status": "passed",
+      "evidence": {
+        "ratios": {
+          "business_effective_logic": 0.05,
+          "memory": 0.1,
+          "cpu": 0.1,
+          "disk": 0.1,
+          "download": 0.1
+        },
+        "W1_W4": "planned synthetic",
+        "W5": "blocked/unknown"
+      }
+    },
+    {
+      "criterion": "original t1 terminal pass and exact 25-path ownership preserved",
+      "status": "passed",
+      "evidence": {
+        "attempt_id": "65bcd913-29a4-491f-9a5c-15bf6a1cba84",
+        "original_verdict": "pass",
+        "acceptance_results": 5,
+        "canonical_terminal_sha256": "734f862280782d03955ff97628acdd5bcf445be166bac5af94d91e6f909be27d",
+        "task_state_written": false
+      }
+    },
+    {
+      "criterion": "formal t2/t3/t4 revision provenance captured",
+      "status": "passed",
+      "evidence": [
+        {
+          "task_id": "t2",
+          "sha256": "5f402da15424c5a64829f4c9e13f7ce98675b9aee5c96a621fc425d9bfe8ed95"
+        },
+        {
+          "task_id": "t3",
+          "sha256": "850a469fdc5bb22ed4a1594f621641aee70f7f7313f8953842e25854facee9d8"
+        },
+        {
+          "task_id": "t4",
+          "sha256": "be63ea614f2f36c648c7be3a85978b8e4ce0b191ede8f9f4a9c59170c07fee76"
+        }
+      ]
+    }
+  ],
+  "production_logic_executed": false,
+  "project_imported": false,
+  "network_or_device_calls": 0,
+  "t1_artifacts_written": false,
+  "team_state_written": false,
+  "capture_command": "CPython -I -B: extract identity-verifier-v1 Python block from requirements-identity-review.md; identity_mode=capture; cwd=repository root"
+}

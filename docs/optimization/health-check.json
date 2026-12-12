@@ -1,0 +1,1 @@
+﻿{"valid":true,"scope":"canonical block and score-free prose surface checks","ledgerSha256":"cf7bf3b11ad49bc9675b6457b189dab8da2e152cb4bac41d61c41d2fb0271b94","reportSha256":"f4716d331445c90af10d235400184c2dc97e11c0fad99740a606d7ad3890b589","limitation":"Does not validate diagnoses or detect every natural-language score paraphrase."}

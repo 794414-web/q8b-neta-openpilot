@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "contract_version": "q8b-optimization-v1",
+  "baseline_sha": "339dc5db481594ba7e08dede8b62255c0f727ffc",
+  "seed": 339,
+  "status": "planned",
+  "classification": "synthetic specification; not an executed benchmark",
+  "schedule": {
+    "warmup_seconds": 60,
+    "measured_seconds": 1200,
+    "paired_runs": 7,
+    "order": "alternate A-B and B-A",
+    "clock": "fake monotonic nanoseconds for functional replay; real monotonic_ns for wall latency",
+    "client_counts": [1, 8, 64],
+    "base_hz": 20,
+    "command_hz": 2,
+    "heartbeat_hz": 2,
+    "point_counts": [0, 16, 256]
+  },
+  "isolation": {
+    "project_constructors": false,
+    "manager": false,
+    "pandad": false,
+    "panda_handles": false,
+    "camera_handles": false,
+    "can_socket": false,
+    "network_send": false,
+    "params": "fresh temporary fake adapter, no production fallback",
+    "messages": "in-memory fake adapter, no shared production namespace",
+    "power_action": "spy only",
+    "pickle_load": false
+  },
+  "workloads": [
+    {
+      "id": "W0",
+      "scope": "static full Git tree plus 122 runtime asset identity",
+      "input_sha256": "a7334ec5783c0199a527688ff6d6ed37634fd5a243fee610729edfc9fb0fca38",
+      "input_hash_meaning": "recognized source paths and SHA-256 at baseline; excludes docs/optimization",
+      "status": "static census executed; see evidence/baseline/summary.json"
+    },
+    {
+      "id": "W1",
+      "scope": "navigation command/heartbeat/update mapping only",
+      "classification": "synthetic",
+      "status": "planned",
+      "expanded_input_sha256": "unknown: complete event stream not generated",
+      "source_addresses": ["192.0.2.10", "192.0.2.11"],
+      "sequence": [
+        {"t_ms": 0, "packet": {"cmd": "TURN", "arg": "LEFT_TURN", "index": 11}},
+        {"t_ms": 50, "packet": {"resp": "heartbeat", "index": 12}},
+        {"t_ms": 100, "packet": {"cmd": "TURN", "arg": "KEEP", "index": 13}},
+        {"t_ms": 150, "packet": {"cmd": "TURN", "arg": "LEFT_TURN", "index": 11}},
+        {"t_ms": 200, "packet": {"cmd": "LANECHANGE", "arg": "RIGHT", "index": 10}},
+        {"t_ms": 250, "packet": {"cmd": "TURN", "arg": "RIGHT"}},
+        {"t_ms": 300, "packet": {"cmd": "TURN", "arg": "BOGUS", "index": 14}},
+        {"t_ms": 350, "packet": {"cmd": "OVERTAKE", "arg": "RIGHT_TURN", "index": 15}},
+        {"t_ms": 400, "packet": {"cmd": "OVERTAKE", "arg": "KEEP", "index": 16}},
+        {"t_ms": 450, "packet": {"cmd": "DETECT", "arg": "Red Light,0.1,0.1,0.9", "index": 17}}
+      ],
+      "invalid_json_shapes": [null, [], true, 3, "text"],
+      "ordering_policy": "capture existing equality-based behavior; epoch/monotonic/multi-source policy unresolved"
+    },
+    {
+      "id": "W2",
+      "scope": "BSD/lane/SR pure geometry, bitmaps and timeout state",
+      "classification": "synthetic",
+      "status": "planned",
+      "expanded_input_sha256": "unknown: complete event stream not generated",
+      "distance_units": {"radar_points": "m", "amap_internal_distance": "mm", "amap_output_distance": "round(mm/100)", "relative_speed": "m/s"},
+      "boundary_times_seconds": [0.599, 0.6, 0.601, 0.999, 1.0, 1.001, 1.999, 2.0, 2.001, 2.999, 3.0, 3.001],
+      "bitmaps": [0, 1, 2, 4, 7, 8, 15, 16, 32, 63],
+      "line_valid": [false, true],
+      "radar_switch": [false, true],
+      "sr_switch": [false, true],
+      "sr_vehicle_types": [4, 5, 6, 7, 9],
+      "sr_non_vehicle_types": [1, 2],
+      "frame_cases": ["no frame", "fresh", "boundary age", "stale", "partial/malformed", "out-of-order", "disconnect/reconnect"]
+    },
+    {
+      "id": "W3",
+      "scope": "cfif normalization, HTML/JSON shape and isolated file writes",
+      "classification": "synthetic",
+      "status": "planned",
+      "expanded_input_sha256": "unknown: complete event stream not generated",
+      "definitions": "all CONFIG_DEFS plus APILOT_DEFS entries at exact baseline source hash",
+      "cases": ["empty params", "every enum value", "integer min/max and one beyond", "bool aliases", "unknown/traversal key", "control characters", "64/65-char value", "32KiB body boundary", "short write", "fsync/open failure", "symlink destination", "concurrent reader/writer", "GET first-key behavior", "POST CSRF missing/mismatch/match", "power action spy only"]
+    },
+    {
+      "id": "W4",
+      "scope": "model path resolution and path handoff only",
+      "classification": "synthetic",
+      "status": "planned",
+      "expanded_input_sha256": "unknown: complete event stream not generated",
+      "modelids": [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, -2],
+      "representations": ["bytes", "str", "int", "None", "empty", "invalid utf8/text"],
+      "file_cases": ["all four present", "vision pkl absent", "policy pkl absent", "vision metadata absent", "policy metadata absent", "default missing"],
+      "assertion": "same selected four paths reach fake loader; default/fallback contract preserved; no pickle deserialization or GPU"
+    },
+    {
+      "id": "W5",
+      "scope": "full-system same-load Q8B runtime",
+      "classification": "unknown",
+      "status": "blocked",
+      "input_sha256": "unknown",
+      "reason": "no same-version sanitized recording, independent matching Q8B/GPU environment or authorized device-free full-stack entry; manager/pandad forbidden in current task"
+    }
+  ],
+  "global_runtime_result": "unknown",
+  "target_ratios": {"business_effective_logic": 0.05, "memory": 0.1, "cpu": 0.1, "disk": 0.1, "download": 0.1},
+  "quality_regression_allowed": false
+}

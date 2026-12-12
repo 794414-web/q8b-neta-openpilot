@@ -5,6 +5,9 @@ permissions:
   contents: read
 jobs:
   published-archives:
+    # This job validates the historical tag only. Candidate archives have their
+    # own workflow and must never borrow the old download's successful result.
+    if: github.ref == 'refs/tags/q8b-snapshot-20261211'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

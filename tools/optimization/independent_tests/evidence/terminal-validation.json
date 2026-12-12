@@ -1,0 +1,1771 @@
+{
+  "task": "t5",
+  "attempt_id": "3d635cbf-8003-446d-b332-21be0e92e4a8",
+  "at_utc": "2026-12-12T12:31:28.499672+00:00",
+  "checks": [
+    {
+      "name": "all micro sources bound",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "snapshot original source bytes bound",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original S/P/F and frozen evidence unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all retained artifacts bound",
+      "passed": true,
+      "detail": 157
+    },
+    {
+      "name": "25 frozen requirements exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "production/control frozen outside 6 exact candidate files",
+      "passed": true,
+      "detail": [
+        "opendbc_repo/opendbc/safety/tests/libsafety/SConscript",
+        "release_support/verify.py",
+        "run_q8b.sh",
+        "selfdrive/carrot/blindspot_radar_lib.py",
+        "selfdrive/modeld/modeld.py",
+        "setup_python.sh"
+      ]
+    },
+    {
+      "name": "122 assets and 30 original untracked preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:cereal/libcereal.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:cereal/libsocketmaster.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:cereal/messaging/bridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:common/libcommon.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:common/params_pyx.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:common/transformations/libtransformations.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:common/transformations/transformations.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:msgq_repo/libmsgq.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:msgq_repo/libvisionipc.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:msgq_repo/msgq/ipc_pyx.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:msgq_repo/msgq/visionipc/visionipc_pyx.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so.new",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so.old-0320",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so.precheck",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:opendbc_repo/opendbc/safety/tests/libsafety/libsafety.so.rebuild",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/bootstub.panda_jungle.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/bootstub.panda_jungle.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/bootstub.panda_jungle_h7.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/bootstub.panda_jungle_h7.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/panda_jungle.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/panda_jungle.bin.signed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/panda_jungle.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/panda_jungle_h7.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/panda_jungle_h7.bin.signed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/jungle/obj/panda_jungle_h7.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/bootstub.panda.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/bootstub.panda.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/bootstub.panda_h7.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/bootstub.panda_h7.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/panda.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/panda.bin.signed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/panda.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/panda_h7.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/panda_h7.bin.signed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/board/obj/panda_h7.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/tests/hitl/known_bootstub/bootstub.panda_h7.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/tests/hitl/known_bootstub/bootstub_f4_first_dos_production.panda.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:panda/tests/hitl/known_bootstub/bootstub_f4_only_bcd.panda.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:rednose_repo/rednose/helpers/ekf_sym_pyx.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:rednose_repo/rednose/helpers/libekf_sym.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/acados_ocp_solver_pyx.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/controls/lib/lateral_mpc_lib/c_generated_code/libacados_ocp_solver_lat.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/acados_ocp_solver_pyx.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/controls/lib/longitudinal_mpc_lib/c_generated_code/libacados_ocp_solver_long.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/locationd/models/generated/libcar.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/locationd/models/generated/libpose.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/libcommonmodel.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/1-dtr/driving_policy_metadata.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/1-dtr/driving_policy_tinygrad.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/1-dtr/driving_vision_metadata.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/1-dtr/driving_vision_tinygrad.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/commonmodel_pyx.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/dmonitoring_model.onnx",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/dmonitoring_model_metadata.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/dmonitoring_model_tinygrad.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/driving_policy.onnx",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/driving_policy_metadata.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/driving_policy_tinygrad.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/driving_vision.onnx",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/driving_vision_metadata.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/modeld/models/driving_vision_tinygrad.pkl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/navd/libmaprender.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/pandad/libcan_list_to_can_capnp.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/pandad/libpanda.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/pandad/pandad",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/pandad/pandad_api_impl.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/pandad/tests/bootstub.panda.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/pandad/tests/bootstub.panda_h7.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/pandad/tests/bootstub.panda_h7_spiv0.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/libqt_util.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/libqt_widgets.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/qt/spinner_larch64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/qt/text_larch64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_ar.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_de.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_en.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_es.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_fr.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_ja.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_ko.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_pt-BR.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_th.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_tr.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_zh-CHS.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:selfdrive/ui/translations/main_zh-CHT.qm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:system/hardware/tici/updater",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:system/loggerd/bootlog",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:system/loggerd/encoderd",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:system/loggerd/liblogger.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:system/loggerd/loggerd",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:system/sensord/ch347t",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:system/sensord/sensord_jy62",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/Darwin/lib/libacados.dylib",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/Darwin/lib/libblasfeo.dylib",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/Darwin/lib/libhpipm.dylib",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/Darwin/lib/libqpOASES_e.3.1.dylib",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/larch64/lib/libacados.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/larch64/lib/libblasfeo.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/larch64/lib/libhpipm.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/larch64/lib/libqpOASES_e.so.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/larch64/t_renderer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/x86_64/lib/libacados.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/x86_64/lib/libblasfeo.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/x86_64/lib/libhpipm.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/x86_64/lib/libqpOASES_e.so.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/acados/x86_64/t_renderer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/libjson11.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/libyuv/Darwin/lib/libyuv.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/libyuv/larch64/lib/libyuv.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/libyuv/x86_64/lib/libyuv.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/maplibre-native-qt/larch64/lib/libQMapLibre.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/maplibre-native-qt/larch64/lib/libQMapLibre.so.3.0.0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/maplibre-native-qt/x86_64/lib/libQMapLibre.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/maplibre-native-qt/x86_64/lib/libQMapLibre.so.3.0.0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/qt5/larch64/bin/lrelease",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/qt5/larch64/bin/lupdate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/raylib/Darwin/libraylib.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/raylib/larch64/libraylib.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:third_party/raylib/x86_64/libraylib.a",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:tools/camerastream/best.onnx",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "asset:tools/webcam/camerad",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/BASELINE.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/BENCHMARK.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/CONTRACT.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/DIAGNOSIS.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/IMPLEMENTATION_PLAN.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/README.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/characterize_excerpts.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/collect_baseline.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/assets.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/compatibility-surfaces.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/contract-witnesses.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/duplicate-condition-candidates.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/existing-checks.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/git-tree.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/remote-public.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/source-metrics.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/starting-tracked.patch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/summary.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/t1-validation.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/evidence/baseline/untracked-preserved.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/freeze_surfaces.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/read_public_metadata.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/run_existing_checks.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/validate_t1.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "requirement:docs/optimization/workloads.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "baseline new library absent before compilation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "baseline library matches expected new source binary",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "baseline original complete suite failure preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "baseline actual loaded library SHA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate new library absent before compilation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate library matches expected new source binary",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate original complete suite failure preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate actual loaded library SHA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate double -B compile/link",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "13 actual characterization tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seven original methods remain failing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command:candidate-environment",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "6 actual old-manifest mismatches:candidate-environment",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command:candidate-source-only",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "6 actual old-manifest mismatches:candidate-source-only",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command:feature-tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command:independent-tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command:launcher-syntax",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command:model-tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command:runtime-tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "command:setup-syntax",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "V-T3-001 unresolved original worker exit1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "independent collector explicitly supplementary",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "30 pairs/60 raw files complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no local CPU falsely 10x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "72000 fake clock schedule equal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "additional timeout probes equal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen denominator and model lower bound",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "W5/fresh install unknown",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "own verification scripts parse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "report local links resolve",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "report includes residuals and failure",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "git diff --check",
+      "passed": true,
+      "detail": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    }
+  ],
+  "passed": true,
+  "command_contract": "git -C q8b_publish_20261211/repo diff --check",
+  "actual_command": [
+    "git",
+    "-C",
+    "/mnt/e/Downloads/OP (1)/q8b_publish_20261211/repo",
+    "diff",
+    "--check"
+  ],
+  "diff_exit_code": 0,
+  "files": [
+    {
+      "path": "docs/optimization/independent-metrics.json",
+      "bytes": 1375030,
+      "sha256": "9182afbb6153e402e004d9c9080713046b972463c788a4fb76616670298be6c4"
+    },
+    {
+      "path": "docs/optimization/verification.md",
+      "bytes": 17686,
+      "sha256": "56fe66d579cc40b6abe0c5b3d5fb25dd9ef1ff4996ef7c15426995ec6b90a270"
+    },
+    {
+      "path": "tools/optimization/independent_tests/README.md",
+      "bytes": 3394,
+      "sha256": "448f73a7a18d8ddbedf1bd9e4872edc2f8d31b52921844ecc9844a43703bcf8e"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/clone-command.json",
+      "bytes": 413,
+      "sha256": "60d76cbeb7755386e50770509cbf246fdac9a0047333ddf18f164a61a9507223"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/initial-summary-checks-scope-error.json",
+      "bytes": 43926,
+      "sha256": "257572cae627a5c75e267f3f0780b12378bb0fcf884b4dde1c6aafacfe0316af"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/initial-summary-scope-error.json",
+      "bytes": 1371554,
+      "sha256": "b7edcac180731282b728c3b5dbc21b4046b69f25dd1359cb1a020e940a802f49"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/00-baseline-failure.json",
+      "bytes": 1580,
+      "sha256": "42b885b0400491227a0cb5f2ebaec9aec6d87c3d6bd9b2a29bb1d0d8860b6185"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/00-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/baseline-schedule.jsonl.gz",
+      "bytes": 415768,
+      "sha256": "333d9b0fe9d178c31f7c5afd2aa5e6c1e271d678f6cdbd1ce95589789aa13c38"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/candidate-environment-command.json",
+      "bytes": 8321,
+      "sha256": "610950fc2b26f99f9ccf36ae5a6241f7061748d3e1b795958fa29f70635ce7de"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/candidate-schedule.jsonl.gz",
+      "bytes": 415769,
+      "sha256": "5926a697faf1d1d925c978cdee126fe78452763f3a2ecd0d230e10518948b3be"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/candidate-source-only-command.json",
+      "bytes": 3294,
+      "sha256": "c8b99a7e40377ac0b4b5d3699b5fdc20f33988addae8498b380d91e2fd6e3089"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/feature-tests-command.json",
+      "bytes": 3485,
+      "sha256": "a4ed2823b709f185bce20066a2fd02957c33129197ee0704c403eff2d8f8f51b"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/independent-observations.jsonl",
+      "bytes": 1807,
+      "sha256": "129956df63ca09a175bcb2cb0b4e81b371c29600812bb1742bb8d42bb918c0e7"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/independent-tests-command.json",
+      "bytes": 1226,
+      "sha256": "a902005e0f896b26cb8e9e1224bbbdd621d8519edf948d2a9e38a59866e9ab64"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/isolation.json",
+      "bytes": 1133,
+      "sha256": "b7362c7c924c7c850995025377a1cfe5a1144860f97f782248ec3169c10b2ae2"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/launcher-syntax-command.json",
+      "bytes": 206,
+      "sha256": "98cbeec9f444926bb20251f8ea6c764b19ca629d090c6b8cd8f59e103dcadc95"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/model-tests-command.json",
+      "bytes": 1733,
+      "sha256": "97f149dc5b07c5614a72a87d30fc04c5a2e46576d58bdb89f45b6d1af03f8b08"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/runtime-tests-command.json",
+      "bytes": 2930,
+      "sha256": "5723a82c2395e72e2211d412b33397abfa24c3536ba856dd7202e7299f90fc77"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/schedule.json",
+      "bytes": 4370,
+      "sha256": "53b124ac1a25c23add013b8e90e1c31ac4244d805233ba4f42fc063c5ace54f8"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/linux/setup-syntax-command.json",
+      "bytes": 211,
+      "sha256": "fa868d619a654965446b96c0138253ef740b5f4685f7322e57ea2f2824c0e42b"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/namespace-command.json",
+      "bytes": 1708,
+      "sha256": "61aca5f8c7eb37fd0cec3e5e2b68e9f802033b7fe5b4ce7c35faeb5b8e53ffef"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/native-baseline-command.json",
+      "bytes": 1701,
+      "sha256": "c5af0606c277423f505e16bf44628ae73edb19a2197642d08620b3a353cc91c9"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/native-baseline.json",
+      "bytes": 94923,
+      "sha256": "3d9c3ecb701433e18df8d1d048b407865a8f958f064bca3f5a9cca99f1964fd9"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/native-candidate-command.json",
+      "bytes": 1645,
+      "sha256": "9ee1dfae972d650a935d1d69aad5fecc10b868e5cf68466b4b6301a3e6f6250d"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/native-candidate.json",
+      "bytes": 125944,
+      "sha256": "d0d19eeb888958f8e027278504c9a8e818b5843464d56c093c7a824096d57f42"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/private-deps.json",
+      "bytes": 473490,
+      "sha256": "99ed57431e13a7be567a7464919f4ba020f0f0f54ec2d77a65f7a2a375e64404"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/snapshot.json",
+      "bytes": 936917,
+      "sha256": "6037cf384a4c56fea7290d8fe114f55ed4d4e267503e380d2b2b5ff239a6c0b6"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5a/summary-checks.json",
+      "bytes": 45193,
+      "sha256": "746d24e6a5c8cfd1f9e1c300c071deba5a4203b42055cde40a040d39df9e639d"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/identity.json",
+      "bytes": 1709,
+      "sha256": "1d4adf47f7396d35e27450ade66ea44b81c63e296afe3fabc45eff407d605895"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/00-baseline-latencies.json.gz",
+      "bytes": 42622,
+      "sha256": "0ff49237e93fceff296de9df909a9e9b399d290f4137afe8b41922dd4d55ee5c"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/00-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/00-candidate-latencies.json.gz",
+      "bytes": 37534,
+      "sha256": "ddc7aa29c3d2e494fec0ddc821506cb3c4ac2aeff355404fab2d3bc4cb4e3845"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/00-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/01-baseline-latencies.json.gz",
+      "bytes": 40501,
+      "sha256": "8719cb498587305d9c85203c91f76ddd8298a2945bbd032a0a41ab0f0c755757"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/01-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/01-candidate-latencies.json.gz",
+      "bytes": 37308,
+      "sha256": "eb4fcc4b4923ed5316595e9aaf00de3b945e49848a6ac6209c8f28fbe727232c"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/01-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/02-baseline-latencies.json.gz",
+      "bytes": 38407,
+      "sha256": "98cb1f0755ea34d3cebbe775ddc6916c218df22b1b3a9f8649cc4245b8bf9ab5"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/02-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/02-candidate-latencies.json.gz",
+      "bytes": 36740,
+      "sha256": "aa530429e866ee8ef018bbb9fa25516bc79ef74bafedd1b523341072bf40ca1f"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/02-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/03-baseline-latencies.json.gz",
+      "bytes": 51920,
+      "sha256": "d39b2538a5db08be8ef7030949ca90cb5bfdeac99af657b9d923fcad2d0a5d9b"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/03-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/03-candidate-latencies.json.gz",
+      "bytes": 43883,
+      "sha256": "cdd21c2890796020f48f6469daa12bfa970f3ee85566e4a0071599910f34b7e5"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/03-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/04-baseline-latencies.json.gz",
+      "bytes": 39952,
+      "sha256": "d22493a69748fda8fa3ba9f0b4fa39ad6caa4b9d2eeef95d20201be22ed3a053"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/04-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/04-candidate-latencies.json.gz",
+      "bytes": 39033,
+      "sha256": "91f85ad08369e8af4a06e6fda011bc1dd72a25a138f6e684cefb412dd850d6a4"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/04-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/05-baseline-latencies.json.gz",
+      "bytes": 51891,
+      "sha256": "958d62cb28bd01b91c8b7cc2586f4046c94f7e9ae4c2a1e30b001a7adc7f63d4"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/05-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/05-candidate-latencies.json.gz",
+      "bytes": 42415,
+      "sha256": "7f7881111e3649359f88ec0e4610f6d1cff81237e2c80838ac8fe9524c4c2a19"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/05-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/06-baseline-latencies.json.gz",
+      "bytes": 44895,
+      "sha256": "59b800c0067568c17d6f9a149bc03fb3283b26cba528c28dab78ea5a074b06ba"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/06-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/06-candidate-latencies.json.gz",
+      "bytes": 40166,
+      "sha256": "71e23a2d46e137dfc74702e856993dde8b9f344d83c7fa087c83717d51a6908d"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/06-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/07-baseline-latencies.json.gz",
+      "bytes": 40561,
+      "sha256": "56cd0b32fd07d80b27c426cd240cde2d75b18d8c19758aedd8d84f680b5a9822"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/07-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/07-candidate-latencies.json.gz",
+      "bytes": 41305,
+      "sha256": "06ff81f434f021b4b2ae0c51c1c2aa22032af527280bf883d2fe7eab309b0fc6"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/07-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/08-baseline-latencies.json.gz",
+      "bytes": 37244,
+      "sha256": "1bd4655ad7280bdd68d1bbd6fc1a1fb7e953dbbd7a5a64c5cd4a4acacc9aa654"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/08-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/08-candidate-latencies.json.gz",
+      "bytes": 43427,
+      "sha256": "6d0140eb07bf4d49e57285a790909171662cbae6648aac3b41376c970d323931"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/08-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/09-baseline-latencies.json.gz",
+      "bytes": 47355,
+      "sha256": "04368911767ca9520c518cce77855c2eda3321f78f0ddb7c748e200b8b0a4de0"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/09-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/09-candidate-latencies.json.gz",
+      "bytes": 43111,
+      "sha256": "f52496cdf6422f59121619458eed3b18c609cc8e02315638f47232d77c224e18"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/09-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/10-baseline-latencies.json.gz",
+      "bytes": 46685,
+      "sha256": "af824fa7939762390d8193f209e338d85c168ca6fde38dc5a9d01fbc115e2d75"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/10-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/10-candidate-latencies.json.gz",
+      "bytes": 38860,
+      "sha256": "c2b0e4635771caec804dfcca660e205c0720bd5512e4aeda54565b5e1ff0f694"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/10-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/11-baseline-latencies.json.gz",
+      "bytes": 40402,
+      "sha256": "ce16fc65ef5a61d14c39d09cbdd5c92ac400ec18f5f311cfce11a3f654a7e2ad"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/11-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/11-candidate-latencies.json.gz",
+      "bytes": 38053,
+      "sha256": "fa4de329b9727b59bd4dcd96d98c1025262286664642b0ef60281091b1de384a"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/11-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/12-baseline-latencies.json.gz",
+      "bytes": 39601,
+      "sha256": "052e09eb5ff65e36e7fa3bade5b57576e6915cb16900ebb8c75e68f233cfd755"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/12-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/12-candidate-latencies.json.gz",
+      "bytes": 40627,
+      "sha256": "f6cf271e73f822cb50db114a39b93d70dc5cc9e67d0e490bdd4d7aca6b81ebed"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/12-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/13-baseline-latencies.json.gz",
+      "bytes": 44924,
+      "sha256": "ba36bcef8a20b3ac368cbf7a1602dec3d0555eef0debf70be6e8e603805ef880"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/13-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/13-candidate-latencies.json.gz",
+      "bytes": 39745,
+      "sha256": "37c8e86b5d2d1f48e26ddbf26bf7c855768dd8ac308998d8ef68d309b8a88927"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/13-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/14-baseline-latencies.json.gz",
+      "bytes": 45170,
+      "sha256": "c5d561488c105f382ae827b3d72480e10a182a498ee8d27d5c004e6018bd1dbf"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/14-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/14-candidate-latencies.json.gz",
+      "bytes": 38066,
+      "sha256": "14d1d019db36a910d2c95f0c51c178bdb88ef99a7849fc8052d79ea31018666b"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/14-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/15-baseline-latencies.json.gz",
+      "bytes": 45188,
+      "sha256": "9bb79d7f8b10f3f00ef221a2ee6a3f6df0cc003712a8bee39ad2cc504348589d"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/15-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/15-candidate-latencies.json.gz",
+      "bytes": 46126,
+      "sha256": "88e2ea2e4e9fd548c893f4d36e6652bd41700d9b7434f8d68d36902fbe6b8d9a"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/15-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/16-baseline-latencies.json.gz",
+      "bytes": 45418,
+      "sha256": "014b13af60cde7bba8adedd26ab10196a2218bdd217d72ef4b32c0aeb61e91fa"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/16-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/16-candidate-latencies.json.gz",
+      "bytes": 43899,
+      "sha256": "aecb2751f4b3b2fe0829807bfbe97a1d09013f6d63376afcc2e5234f8b644c87"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/16-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/17-baseline-latencies.json.gz",
+      "bytes": 45486,
+      "sha256": "33c4018831f32c8964d28d329c1117cace634fc74f6f9faa5eed974ae249684e"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/17-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/17-candidate-latencies.json.gz",
+      "bytes": 42260,
+      "sha256": "674594283ddb9d626b7cc42ed00d11782b362b452dd00c3b3a3b9d38cb659c24"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/17-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/18-baseline-latencies.json.gz",
+      "bytes": 47099,
+      "sha256": "e8b0b52f2a516c5276b42883f3764b60da202d8263bfac424e50f44470f4ce30"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/18-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/18-candidate-latencies.json.gz",
+      "bytes": 44192,
+      "sha256": "379091d437ea3a9b1a6d98177b5afc8e3798991d95c42d2299cbbda4372c71f6"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/18-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/19-baseline-latencies.json.gz",
+      "bytes": 46266,
+      "sha256": "a291881adf0301705069e82f54207a0bc493d83495f258b03f00a3f9759f1c32"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/19-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/19-candidate-latencies.json.gz",
+      "bytes": 42467,
+      "sha256": "498ca4f7720779954d90f9795d1b804ecc9967ad22399c4a9e22f8539f15d57b"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/19-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/20-baseline-latencies.json.gz",
+      "bytes": 44863,
+      "sha256": "3129fffe44925bc87ef4587ae576517e68b02e5c61084c8ed550710013147f07"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/20-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/20-candidate-latencies.json.gz",
+      "bytes": 43068,
+      "sha256": "2cb4552aeef5c3f52706c5c25430a0c966e87a2c268d513ac219f5e33dcbf091"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/20-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/21-baseline-latencies.json.gz",
+      "bytes": 47456,
+      "sha256": "e4cee19e68a8f0e2e99f42b70f825a6bb83014f60e03243cee70f029c1c55947"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/21-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/21-candidate-latencies.json.gz",
+      "bytes": 50371,
+      "sha256": "1c146783d5f9b7432784b8f4ae2e7e88225c27aad942084bcae93e4fbe27f99e"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/21-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/22-baseline-latencies.json.gz",
+      "bytes": 46066,
+      "sha256": "b3a2a8d17e6193195266a527f0e03d4d57cb08de34dd2c09bd75d08d73d2eff1"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/22-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/22-candidate-latencies.json.gz",
+      "bytes": 42432,
+      "sha256": "6c65a3ebe7fe473f2acb63949a74f711f0dff3ec4e830deb67252e65713a8d86"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/22-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/23-baseline-latencies.json.gz",
+      "bytes": 47766,
+      "sha256": "ba29764054c783c11a0ecff060e2714ad05ef36ac868ad689b50f2c501c4e3a1"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/23-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/23-candidate-latencies.json.gz",
+      "bytes": 45502,
+      "sha256": "07dc603438c5d32961bed28f9825c1b3574534d77366e07a0977089e0e586fb3"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/23-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/24-baseline-latencies.json.gz",
+      "bytes": 52856,
+      "sha256": "051f7180595e11ff5e553c6300b2a4db4cdd6d76366e84a7936f83c53e4b3415"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/24-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/24-candidate-latencies.json.gz",
+      "bytes": 50241,
+      "sha256": "f51541b18a2219dfec319a2de1491ed0d7c0c868ece9195541533bafc6b39600"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/24-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/25-baseline-latencies.json.gz",
+      "bytes": 45367,
+      "sha256": "20877b0b27971721da5cf128eb3a0e2478d3299f44db6a1f5af4672945f0eaef"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/25-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/25-candidate-latencies.json.gz",
+      "bytes": 55279,
+      "sha256": "a1e8314a6e8a2fedf0596454a0c8d84055a526df2da89a6b3cbbd55d1795dd06"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/25-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/26-baseline-latencies.json.gz",
+      "bytes": 43859,
+      "sha256": "03607360e55b9f66dc74372735291eade585a6d62ded4d2af43176c1ead8ca70"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/26-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/26-candidate-latencies.json.gz",
+      "bytes": 42656,
+      "sha256": "8588a8fa4a97b6e43544e7df747c08c3d9a7a7ae9533a2f862699fa7fbff3633"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/26-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/27-baseline-latencies.json.gz",
+      "bytes": 39530,
+      "sha256": "6ef9a07e4e3ffe0722d971a7ad4f9e10dc066aa44da5fd5327a749ef09f8d719"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/27-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/27-candidate-latencies.json.gz",
+      "bytes": 40839,
+      "sha256": "d154bb5d075bfbadfcca806117211eaa28d98e1f37790525ba65f3781f4c17a7"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/27-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/28-baseline-latencies.json.gz",
+      "bytes": 42417,
+      "sha256": "d04576200b7a3938a1ef60f0f2169c7bc2066b1cda5b7e42176a9c728c3e795b"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/28-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/28-candidate-latencies.json.gz",
+      "bytes": 48434,
+      "sha256": "c98b7b85a59fa7733f8996d6aab1eb9e093810d6c9e17b5b7b542a2a205f75da"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/28-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/29-baseline-latencies.json.gz",
+      "bytes": 41058,
+      "sha256": "f0fff135eed864660ff8fa3b81bba0b2984a1c5ef3600c7093d92a1a9a5ac6c6"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/29-baseline-request.json",
+      "bytes": 3722406,
+      "sha256": "8379c8b05a48124b718fafb519d2fe1192d6375b66a9f308a02ae7b4aedd6155"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/29-candidate-latencies.json.gz",
+      "bytes": 41909,
+      "sha256": "e3ac625f69137d1e40e11e7d156a75023bed58df2a034965115dc1e1274c8c8d"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/29-candidate-request.json",
+      "bytes": 3723826,
+      "sha256": "4e92181f72957e44b68b4fbb26b2925df4ab308d3c46997b6aa0d04bbc125a69"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/linux/micro.json",
+      "bytes": 820187,
+      "sha256": "73f19fe38c1ad06504e67be8139ef8316d60b6c170502471fb4c1488f1a58070"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5b-micro/namespace-command.json",
+      "bytes": 1423,
+      "sha256": "7fd2aafb6bf9408ae2f735ab4537b859703aa18f3b363b26050f4362a1cf822b"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5c-boundaries/boundaries.json",
+      "bytes": 4917,
+      "sha256": "13301e275ccc52d8301cf0f29d0e2335b91d4cb7f542af7da8475710a45b3adb"
+    },
+    {
+      "path": "tools/optimization/independent_tests/evidence/run-20261212-t5c-boundaries/command.json",
+      "bytes": 404,
+      "sha256": "e29566e522538e1c23231854edc8eef845e9545689dcfeac2330fb5fedade442"
+    },
+    {
+      "path": "tools/optimization/independent_tests/probe_timeouts.py",
+      "bytes": 6947,
+      "sha256": "b6d4eb761c9faa1e510026b7f61faca5ed5150b45775617f1e3a6e53200bf716"
+    },
+    {
+      "path": "tools/optimization/independent_tests/render_report.py",
+      "bytes": 18001,
+      "sha256": "e0082a22f52eb6225d6a4419d95042b5f7290388b05ca1e26b1d06e0d78265e2"
+    },
+    {
+      "path": "tools/optimization/independent_tests/run_isolated.py",
+      "bytes": 17227,
+      "sha256": "d32e857739948bfa865aa0f33dc683338462acb1a6db9489a2425f3d8eeff746"
+    },
+    {
+      "path": "tools/optimization/independent_tests/run_micro.py",
+      "bytes": 8493,
+      "sha256": "ea672a73f0b6a788b9ac5114ae2014ce7d63fe47a4d9bed5052c81fd07a080cf"
+    },
+    {
+      "path": "tools/optimization/independent_tests/summarize_independent.py",
+      "bytes": 22358,
+      "sha256": "fac7a68912ad1353df02f417f5cf902b375a6ade6be245242647f648652e458c"
+    },
+    {
+      "path": "tools/optimization/independent_tests/test_independent.py",
+      "bytes": 10738,
+      "sha256": "a3ec471b072dbe78ae4ec6451b73a90d0bde6a884bd0c151cfd22071c00364e8"
+    },
+    {
+      "path": "tools/optimization/independent_tests/validate_final.py",
+      "bytes": 8866,
+      "sha256": "355a99ea3fe8699cd720b90c4b1e13ad426d70942380c45d4553f9e73839ea89"
+    }
+  ],
+  "completion_scope": "independent evidence collection completed; V-T3-001 unresolved for formal t7 review; no target/safety/release signoff"
+}

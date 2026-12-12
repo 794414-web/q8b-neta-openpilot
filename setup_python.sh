@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Prepare Python dependencies in this release's .venv. Never start openpilot.
+# 安装验收只接受独立 Linux aarch64/CPython3.12、无生产挂载的新副本。
+# 复用已有 .venv 仅是日常维护；不得据此宣称 fresh install 已通过。
+# 全新安装需另记日志、pip check 与下载量；成功安装不认证 GPU/车辆行为。
 if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
   printf '%s\n' 'Run this script with bash; do not source it.' >&2
   return 2

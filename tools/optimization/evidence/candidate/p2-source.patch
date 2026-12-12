@@ -1,0 +1,26 @@
+diff --git a/selfdrive/carrot/blindspot_radar_lib.py b/selfdrive/carrot/blindspot_radar_lib.py
+index e5f77a9..ee4846c 100755
+--- a/selfdrive/carrot/blindspot_radar_lib.py
++++ b/selfdrive/carrot/blindspot_radar_lib.py
+@@ -318,13 +318,18 @@ class RadarBlindspot:
+             return False, n, 0.0, 0
+ 
+         span = max(ds) - min(ds)
+-        bins = sorted({int((d - p['long_min']) // p['bin_size']) for d in ds})
++        # 距离/箱宽单位均为 m。参数由雷达更新线程持有；这里只作本次
++        # 调用的局部读取，不跨帧缓存，也不改变空输入/零箱宽的原异常。
++        # 保留 min/max 的原顺序，空输入仍在分箱前抛出同一异常。
++        long_min, bin_size = p['long_min'], p['bin_size']
++        bins = sorted({int((d - long_min) // bin_size) for d in ds})
+ 
+-        # 最长连续箱
++        # 最长连续箱；整数比较避免每箱再调用一次通用 max。
+         best = cur = 1
+         for i in range(1, len(bins)):
+             cur = cur + 1 if bins[i] == bins[i - 1] + 1 else 1
+-            best = max(best, cur)
++            if cur > best:
++                best = cur
+ 
+         hit = span >= p['min_span']
+         if hit and p['use_continuous_bins']:

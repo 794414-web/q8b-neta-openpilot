@@ -1,0 +1,881 @@
+--- /dev/null
++++ b/opendbc_repo/opendbc/safety/tests/libsafety/scons.py
+@@ -0,0 +1,16 @@
++"""Test-only adapter for ``python -m scons -B`` on case-sensitive Linux.
++
++SCons 4.9.1 installs module ``SCons`` and has no make-style -B switch. For the
++standalone opendbc-root invocation, this adapter maps -B to AlwaysBuild on BOTH
++libsafety's object and shared library, then forwards all other arguments to the
++standard SCons main. Only build scheduling changes; compiler flags and safety
++inputs remain under the existing SConscript. Never used by vehicle firmware.
++"""
++import sys
++from SCons.Script import AlwaysBuild, main
++
++if __name__ == "__main__":
++  if "-B" in sys.argv[1:]:
++    sys.argv = [arg for arg in sys.argv if arg != "-B"]
++    AlwaysBuild("opendbc/safety/tests/libsafety/safety.os", "opendbc/safety/tests/libsafety/libsafety.so")
++  main()
+--- a/opendbc_repo/opendbc/safety/tests/libsafety/SConscript
++++ b/opendbc_repo/opendbc/safety/tests/libsafety/SConscript
+@@ -1,4 +1,13 @@
+ import platform
++
++# The standalone opendbc SConstruct does not register --coverage. A parent
++# openpilot build may already provide it; preserve that value when present.
++# Default false keeps native compiler/linker inputs identical without coverage.
++try:
++  GetOption('coverage')
++except AttributeError:
++  AddOption('--coverage', action='store_true', default=False,
++            help='instrument the offline libsafety test library for coverage')
+ 
+ CC = 'gcc'
+ system = platform.system()
+--- /dev/null
++++ b/opendbc_repo/opendbc/safety/tests/optimization/neta_observer.c
+@@ -0,0 +1,60 @@
++/* Offline characterization fixture; NEVER link this into firmware.
++ * The production NETA header is included unchanged. Only its two helper call
++ * names are rebound to observers, which call the real helpers and return their
++ * exact bool results. No checks/limits/state updates are removed or replaced.
++ * tests also exercise the independently rebuilt, UNINSTRUMENTED libsafety.so.
++ */
++#include <stdbool.h>
++#include "fake_stm.h"
++#include "can.h"
++#include "faults.h"
++#include "safety_declarations.h"
++
++static bool observed_angle(int angle, bool enabled, AngleSteeringLimits limits);
++static bool observed_accel(int accel, LongitudinalLimits limits);
++#define steer_angle_cmd_checks observed_angle
++#define longitudinal_accel_checks observed_accel
++#include "../../safety/safety_neta.h"
++#undef steer_angle_cmd_checks
++#undef longitudinal_accel_checks
++
++#include "safety.h"
++#include "drivers/can_common.h"
++#include "../libsafety/safety_helpers.h"
++
++static unsigned int angle_calls;
++static unsigned int accel_calls;
++static bool angle_violation;
++static bool accel_violation;
++
++static bool observed_angle(int angle, bool enabled, AngleSteeringLimits limits) {
++  angle_calls++;
++  angle_violation = steer_angle_cmd_checks(angle, enabled, limits);
++  return angle_violation;
++}
++
++static bool observed_accel(int accel, LongitudinalLimits limits) {
++  accel_calls++;
++  accel_violation = longitudinal_accel_checks(accel, limits);
++  return accel_violation;
++}
++
++void characterization_reset_observers(void) {
++  angle_calls = 0U;
++  accel_calls = 0U;
++  angle_violation = false;
++  accel_violation = false;
++}
++unsigned int characterization_angle_calls(void) { return angle_calls; }
++unsigned int characterization_accel_calls(void) { return accel_calls; }
++bool characterization_angle_violation(void) { return angle_violation; }
++bool characterization_accel_violation(void) { return accel_violation; }
++int characterization_rx_checks_len(void) { return current_safety_config.rx_checks_len; }
++int characterization_tx_msgs_len(void) { return current_safety_config.tx_msgs_len; }
++bool characterization_canfd(void) {
++#ifdef CANFD
++  return true;
++#else
++  return false;
++#endif
++}
+--- /dev/null
++++ b/opendbc_repo/opendbc/safety/tests/optimization/README.md
+@@ -0,0 +1,33 @@
++# NETA 离线现状诊断（不是车辆安全认证）
++
++本目录只刻画 `339dc5db481594ba7e08dede8b62255c0f727ffc` 与当前候选的实际行为。NETA 授权、TX/RX/FWD、限幅、车型、固件、原始测试均不在修改范围。通过现状测试只表示复现了现状，不能声明策略正确或可上车。
++
++## 复现条件
++
++需要可创建 mount/network/PID namespace 和 chroot 的独立 Linux 实验环境；本次使用 WSL Ubuntu 24.04 x86_64、CPython 3.12.3、GCC 13.3。父进程需要本机 namespace/mount 权限；测试子进程降权为 uid/gid 65534，`/usr` 只读，只有 `null/zero/random/urandom`，没有 `/sys`、`/data`、`/mnt`、生产参数目录及外部网络。不会实例化 Panda、运行 manager/pandad、打开 CAN 或执行刷写。未在 Q8B/aarch64 或车辆上运行。
++
++在 Linux 中运行以下命令，替换 `REPO` 为仓库绝对路径，`DEPS` 为新建的专用依赖目录。`--prepare-deps` 只用于独立下载准备阶段，写入 DEPS，不写系统 Python 或既有 venv；准备完成后所有构建、导入和测试在断网 namespace 内运行。当前外部基础环境已有 cffi 2.1.1、numpy 2.5.4、pycapnp；实际完整版本记录在 native.json。
++
++```bash
++REPO=/absolute/path/to/repo
++DEPS=/var/tmp/neta-private-test-deps
++RUNNER="$REPO/opendbc_repo/opendbc/safety/tests/optimization/run_native_diagnosis.py"
++python3 "$RUNNER" --source "$REPO" --label baseline --deps "$DEPS" --prepare-deps
++python3 "$RUNNER" --source "$REPO" --label candidate --deps "$DEPS"
++```
++
++`/var/tmp` 用于跨 WSL 停止保留隔离副本；本次 `/tmp` 曾随 WSL 重启消失，首次失败记录仍保存。脚本会为每次执行新建目录，不覆盖既有工作树或旧 `.so`。没有自动清理原始证据。新结果写入 evidence/baseline 或 evidence/candidate；重复执行会保留 previous-* 记录。
++
++原生重建命令是 `python -m scons -B opendbc/safety/tests/libsafety/libsafety.so`。Linux 的 SCons 实际模块名为 `SCons`，且原生 SCons 不支持 make 风格的 `-B`。测试目录新增的小写适配器将 `-B` 映射为对象和共享库两个节点的 `AlwaysBuild`，其余 argv 交给标准 main；需要将 libsafety 目录和 SCons 依赖目录置于 PYTHONPATH，runner 已设置。原 SConscript 另存在未注册 coverage 选项的解析错误；候选仅补默认 false 的注册，并保留父构建已注册的值。默认编译器选项不变。基线的原命令失败完整保留，未改基线 C/头文件，另按原 SConscript 的相同 flags 直接 gcc 编译/链接取得源码匹配的参照产物。
++
++## 结果边界
++
++- `test_neta_characterization.py`：本次新构建的、未经插桩的 libsafety，以及独立 observer 副本。observer 原样 include 生产 NETA 头文件，只将两个 helper 调用名接到计数/返回值观察函数；观察函数继续执行真实 helper 并原样返回，不是 firmware。测试比较两份库在同一输入下的输出及状态。
++- 角度单位来自本版 C：0.1 度/count、bias 7200；加速度只使用偏移 1023 的原始整数和本版 [-350, 200] 检查边界。原测试的 0.01 m/s²/count 没有在本轮物理标定，不能据此认定真实加速度。bus 是本地 harness 索引，不认证线束。2,000,001 µs 是合成计时器，RX 表为空时的现状不等于有消息新鲜度保护。
++- `test_receive_characterization.py`：只编译本版 Amap 两个接收方法的原始 AST；socket、时间及容器均为 fake。非对象 JSON 导致 AttributeError 且后续有效包未处理，是当前缺陷的证据；坏 UTF8/坏 JSON 后有效包仍处理。没有打开真实 socket 或调用服务构造器。
++- 原 `python -m unittest -v opendbc.safety.tests.test_neta` 始终单独运行，保留真实失败。当前最先阻断于 CANPacker → Hyundai → openpilot.common.params 导入依赖；未借 fake Params 声称原套件通过。
++- `replay_original_assertions.py` 额外执行原类七个显式方法的原始 AST，保留真实非零退出码和原始断言，不带 PandaSafetyTest 继承项。它用于把源码/测试冲突逐项动态化，不能替代上条原始套件。两者在报告中分开。
++
++每次编译前确保 `.so` 和对象不存在，再执行构建。候选额外在已有产物上连续 `-B`，记录实际 compile/link stdout、mtime 和 SHA，证明不是复用旧库。测试的 manifest 检查绑定加载路径和本次构建 SHA；脱离 runner 使用旧快照库不能生成可接受结果。
++
++这些仍是阻断项：物理驾驶员授权来源、0x193 同车型同固件真实语义、总线/线束身份、mode35 与实际板端固件、RX 新鲜度/校验策略、继承测试的完整原生执行、真实车辆响应。必须由独立需求确认和后续验证解决。
+--- /dev/null
++++ b/opendbc_repo/opendbc/safety/tests/optimization/replay_original_assertions.py
+@@ -0,0 +1,32 @@
++#!/usr/bin/env python3
++"""Replay only the original NETA class's seven explicit assertion methods.
++
++This is ADDITIONAL evidence, never a replacement for running test_neta.py. The
++unmodified full command is separately retained, including its import failure.
++We compile the unchanged method AST with unittest.TestCase as the isolated base
++so unrelated CANPacker -> Hyundai -> native Params imports are unnecessary.
++Inherited PandaSafetyTest methods are NOT covered by this replay. Assertion
++failures keep their real nonzero exit code; there are no xfail/skip conversions.
++"""
++import ast
++import hashlib
++import json
++from pathlib import Path
++import unittest
++
++from opendbc.car.structs import CarParams
++from opendbc.safety.tests.libsafety import libsafety_py
++
++source = Path(__file__).resolve().parents[1] / "test_neta.py"
++tree = ast.parse(source.read_text(encoding="utf-8"))
++original = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "TestNetaSafety")
++methods = [node for node in original.body if isinstance(node, ast.FunctionDef)]
++constants = [node for node in tree.body if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "ACCEL_ENC_BIAS" for t in node.targets)]
++scope = {"CarParams": CarParams, "libsafety_py": libsafety_py}
++exec(compile(ast.Module(body=constants + methods, type_ignores=[]), str(source), "exec"), scope)
++replay = type("TestOriginalNetaExplicitAssertionReplay", (unittest.TestCase,), {node.name: scope[node.name] for node in methods})
++print(json.dumps({"scope": "explicit-method-AST-replay-only", "original_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
++                  "methods": [node.name for node in methods if node.name.startswith("test_")],
++                  "inherited_test_coverage": "unknown; see separate full-suite import failure"}), flush=True)
++result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(replay))
++raise SystemExit(not result.wasSuccessful())
+--- /dev/null
++++ b/opendbc_repo/opendbc/safety/tests/optimization/run_native_diagnosis.py
+@@ -0,0 +1,225 @@
++#!/usr/bin/env python3
++"""Offline native evidence runner. Never starts openpilot or instantiates Panda.
++
++Run on a disposable Linux host (WSL is sufficient for this x86_64 diagnostic).
++The parent only snapshots sources/dependencies. All builds/imports/tests run as
++nobody in new mount/network/PID namespaces and a chroot with four harmless
++pseudo devices, no /sys, /data, /mnt, home directory or host network.
++--prepare-deps is an explicit, separate package-download step into private deps;
++subsequent runs reuse it and the build/test namespace itself stays offline.
++"""
++import argparse
++import hashlib
++import importlib.metadata
++import io
++import json
++import os
++from pathlib import Path
++import shutil
++import stat
++import subprocess
++import sys
++import tarfile
++import tempfile
++import time
++
++BASE = "339dc5db481594ba7e08dede8b62255c0f727ffc"
++REL = Path("opendbc_repo/opendbc/safety/tests/optimization")
++ARCHIVE_PATHS = ["opendbc_repo", "panda/__init__.py", "panda/python", "panda/board/jungle", "selfdrive/carrot/amap_navi.py"]
++
++
++def sha(path):
++  return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def run(argv, cwd=None, env=None):
++  started = time.time_ns()
++  p = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True, errors="replace")
++  return {"argv": argv, "cwd": str(cwd), "exit_code": p.returncode, "started_ns": started,
++          "duration_seconds": (time.time_ns() - started) / 1e9, "stdout": p.stdout, "stderr": p.stderr}
++
++
++def require(argv):
++  result = run(argv)
++  if result["exit_code"]:
++    raise RuntimeError(json.dumps(result))
++  return result
++
++
++def namespace(root):
++  root = Path(root).resolve()
++  require(["mount", "--make-rprivate", "/"])
++  (root / "usr").mkdir()
++  require(["mount", "--bind", "/usr", str(root / "usr")])
++  require(["mount", "-o", "remount,bind,ro", str(root / "usr")])
++  for name in ("bin", "sbin", "lib", "lib64"):
++    (root / name).symlink_to("usr/" + name)
++  (root / "proc").mkdir()
++  require(["mount", "-t", "proc", "proc", str(root / "proc")])
++  (root / "dev").mkdir()
++  for name, minor in (("null", 3), ("zero", 5), ("random", 8), ("urandom", 9)):
++    os.mknod(root / "dev" / name, stat.S_IFCHR | 0o666, os.makedev(1, minor))
++    (root / "dev" / name).chmod(0o666)
++  (root / "etc").mkdir()
++  shutil.copy2("/etc/ld.so.cache", root / "etc/ld.so.cache")
++  for name in ("tmp", "home"):
++    (root / name).mkdir(mode=0o777)
++    (root / name).chmod(0o777)
++  for path in (root / "work", *(root / "work").rglob("*")):
++    if not path.is_symlink():
++      os.chown(path, 65534, 65534)
++  os.chroot(root)
++  os.chdir("/work/source/opendbc_repo")
++  os.setgroups([])
++  os.setgid(65534)
++  os.setuid(65534)
++  env = {"PATH": "/work/bin:/usr/local/bin:/usr/bin:/bin", "HOME": "/home/nobody", "LC_ALL": "C.UTF-8",
++         "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1", "PYTHONPATH": "/work/source/opendbc_repo/opendbc/safety/tests/libsafety:/work/deps:/work/source/opendbc_repo:/work/source",
++         "NETA_CHARACTERIZATION_MANIFEST": "/work/manifest.json", "NETA_CHARACTERIZATION_OBSERVATIONS": "/work/observations.jsonl"}
++  os.execve("/usr/bin/python3", ["python", "/work/runner.py", "--inside"], env)
++
++
++def inside():
++  source = Path("/work/source")
++  repo = source / "opendbc_repo"
++  lib = repo / "opendbc/safety/tests/libsafety/libsafety.so"
++  result = {"environment": {"uname": list(os.uname()), "python": sys.version, "uid": os.getuid(),
++            "network_interfaces": sorted(p.name for p in Path("/proc/net").glob("*")),
++            "net_dev": Path("/proc/net/dev").read_text(), "mounts": Path("/proc/mounts").read_text(),
++            "device_entries": sorted(p.name for p in Path("/dev").iterdir()),
++            "absent_paths": {p: not Path(p).exists() for p in ("/sys", "/data", "/mnt", "/root")},
++            "packages": {k: importlib.metadata.version(k) for k in ("scons", "cffi", "numpy", "pycapnp", "parameterized", "libusb1", "pycryptodome", "crcmod")}},
++            "compiler": run(["gcc", "--version"]), "commands": []}
++  # The archived .so is evidence only. Removing it and the object makes reuse
++  # impossible; -B then forces SCons through compile AND link on this source.
++  result["archived_library_sha256"] = sha(lib) if lib.exists() else None
++  for p in (lib, lib.with_name("safety.os")):
++    if p.exists():
++      p.unlink()
++  result["library_absent_before_build"] = not lib.exists()
++  build = run(["python", "-m", "scons", "-B", "opendbc/safety/tests/libsafety/libsafety.so"], repo)
++  result["commands"].append(build)
++  if build["exit_code"] and "No module named scons" in build["stderr"]:
++    # Preserve the documented-command failure, then use the installed package's
++    # canonical case to distinguish invocation trouble from C compilation.
++    build = run(["python", "-m", "SCons", "-B", "opendbc/safety/tests/libsafety/libsafety.so"], repo)
++    result["commands"].append(build)
++  if build["exit_code"] and "has no attribute 'coverage'" in build["stderr"] and json.loads(Path("/work/manifest.json").read_text())["label"] == "baseline":
++    # Exact baseline SCons configuration cannot finish parsing. Build those
++    # UNMODIFIED C/header bytes with its own SConscript's flags for a native
++    # reference; keep the failing SCons logs rather than patching the baseline.
++    result["baseline_scons_blocked"] = "unregistered coverage option"
++    flags = ["-Wall", "-Werror", "-nostdlib", "-fno-builtin", "-std=gnu11", "-Wfatal-errors", "-Wno-pointer-to-int-cast", "-fPIC", "-I.", "-I../../board", "-I../.."]
++    build = run(["gcc", "-o", "safety.os", "-c", *flags, "safety.c"], lib.parent)
++    result["commands"].append(build)
++    if build["exit_code"] == 0:
++      build = run(["gcc", "-o", "libsafety.so", "-shared", "safety.os"], lib.parent)
++      result["commands"].append(build)
++  if build["exit_code"] == 0 and json.loads(Path("/work/manifest.json").read_text())["label"] == "candidate":
++    # Verify -B really recompiles/relinks even when both outputs already exist.
++    before = {"sha256": sha(lib), "mtime_ns": lib.stat().st_mtime_ns}
++    build = run(["python", "-m", "scons", "-B", "opendbc/safety/tests/libsafety/libsafety.so"], repo)
++    result["commands"].append(build)
++    result["force_rebuild_probe"] = {"before": before, "after": {"sha256": sha(lib), "mtime_ns": lib.stat().st_mtime_ns},
++                                     "compile_and_link_seen": " -c " in build["stdout"] and " -shared " in build["stdout"]}
++  result["built_library"] = {"path": str(lib), "exists": lib.exists(), "sha256": sha(lib) if lib.exists() else None,
++                              "size": lib.stat().st_size if lib.exists() else None}
++  if build["exit_code"] == 0:
++    manifest_path = Path("/work/manifest.json")
++    manifest = json.loads(manifest_path.read_text())
++    manifest["built_library_sha256"] = sha(lib)
++    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
++    # Run the ORIGINAL suite exactly, including inherited tests and failures.
++    result["commands"].append(run(["python", "-m", "unittest", "-v", "opendbc.safety.tests.test_neta"], repo))
++    if (repo / "opendbc/safety/tests/optimization/test_neta_characterization.py").exists():
++      result["commands"].append(run(["python", "-m", "unittest", "discover", "-s", "opendbc/safety/tests/optimization", "-p", "test_*.py", "-v"], repo))
++    replay = repo / "opendbc/safety/tests/optimization/replay_original_assertions.py"
++    if replay.exists():
++      result["commands"].append(run(["python", str(replay)], repo))
++    result["commands"].append(run(["python", "-c", "import hashlib,json; from opendbc.safety.tests.libsafety import libsafety_py as l; print(json.dumps({'loaded_path':l.libsafety_fn,'sha256':hashlib.sha256(open(l.libsafety_fn,'rb').read()).hexdigest()}))"], repo))
++  observations = Path("/work/observations.jsonl")
++  result["observations"] = [json.loads(line) for line in observations.read_text().splitlines()] if observations.exists() else []
++  Path("/work/result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
++  required = [build] + [item for item in result["commands"] if "discover" in item["argv"] or "-c" in item["argv"] and item["argv"][0] == "python"]
++  return int(any(item["exit_code"] for item in required))
++
++
++def main():
++  parser = argparse.ArgumentParser(description=__doc__)
++  parser.add_argument("--source", type=Path)
++  parser.add_argument("--label", choices=("baseline", "candidate"))
++  parser.add_argument("--deps", type=Path)
++  parser.add_argument("--prepare-deps", action="store_true")
++  parser.add_argument("--namespace", type=Path)
++  parser.add_argument("--inside", action="store_true")
++  args = parser.parse_args()
++  if args.namespace:
++    namespace(args.namespace)
++  if args.inside:
++    return inside()
++  if not (args.source and args.deps and args.label):
++    parser.error("--source, --deps and --label are required")
++  source = args.source.resolve()
++  deps = args.deps.resolve()
++  if args.prepare_deps:
++    deps.mkdir(parents=True, exist_ok=False)
++    # Existing base packages remain read-only; missing test dependencies go ONLY
++    # into this new private directory, not the system or any production venv.
++    install = run(["python3", "-m", "pip", "install", "--target", str(deps), "--no-deps", "scons==4.9.1", "parameterized==0.8.1", "libusb1==3.3.1", "crcmod==1.7", "pycryptodome==3.23.0"])
++    (deps / "setup-result.json").write_text(json.dumps(install, indent=2) + "\n")
++    if install["exit_code"]:
++      print(json.dumps(install))
++      return install["exit_code"]
++  if not (deps / "SCons").exists():
++    parser.error("private deps missing: use --prepare-deps once, or supply a prepared directory")
++  scratch = Path(tempfile.mkdtemp(prefix="neta-opt-t2-", dir="/var/tmp"))
++  root = scratch / "root"
++  work = root / "work"
++  tree = work / "source"
++  tree.mkdir(parents=True)
++  data = subprocess.check_output(["git", "-C", str(source), "archive", BASE, *ARCHIVE_PATHS])
++  with tarfile.open(fileobj=io.BytesIO(data)) as archive:
++    archive.extractall(tree, filter="data")
++  # Candidate is a byte-for-byte current working-tree snapshot of the archived
++  # tracked inputs, plus new in-scope tests. No historical .so.new is copied.
++  if args.label == "candidate":
++    for p in list(tree.rglob("*")):
++      rel = p.relative_to(tree)
++      original = source / rel
++      if p.is_file() and not p.is_symlink() and original.is_file():
++        shutil.copyfile(original, p)
++    adapter = Path("opendbc_repo/opendbc/safety/tests/libsafety/scons.py")
++    if (source / adapter).exists():
++      shutil.copyfile(source / adapter, tree / adapter)
++    shutil.copytree(source / REL, tree / REL, dirs_exist_ok=True,
++                    ignore=shutil.ignore_patterns("evidence", "__pycache__", "*.pyc"))
++  manifest = {}
++  for p in sorted(tree.rglob("*")):
++    if p.is_file() and not p.is_symlink():
++      manifest[p.relative_to(tree).as_posix()] = sha(p)
++  metadata = {"baseline_commit": BASE, "candidate_head": require(["git", "-C", str(source), "rev-parse", "HEAD"])["stdout"].strip(),
++              "label": args.label, "source_files": manifest, "archive_sha256": hashlib.sha256(data).hexdigest(),
++              "source_manifest_sha256": hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest(),
++              "starting_tracked_diff": require(["git", "-C", str(source), "diff", "--", "opendbc_repo/opendbc/safety", "panda"])["stdout"],
++              "scratch": str(scratch), "runner_sha256": sha(__file__)}
++  (work / "bin").mkdir()
++  (work / "bin/python").symlink_to("/usr/bin/python3")
++  (work / "manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
++  shutil.copyfile(__file__, work / "runner.py")
++  shutil.copytree(deps, work / "deps")
++  result = run(["unshare", "--mount", "--net", "--pid", "--fork", "python3", str(work / "runner.py"), "--namespace", str(root)])
++  metadata["namespace_command"] = result
++  if (work / "result.json").exists():
++    metadata.update(json.loads((work / "result.json").read_text()))
++  out = source / REL / "evidence" / args.label
++  out.mkdir(parents=True, exist_ok=True)
++  if (out / "native.json").exists():
++    shutil.copyfile(out / "native.json", out / f"previous-{time.time_ns()}.json")
++  (out / "native.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n")
++  print(json.dumps({"label": args.label, "exit_code": result["exit_code"], "evidence": str(out / "native.json"),
++                    "scratch": str(scratch), "commands": [{"argv": x["argv"], "exit_code": x["exit_code"]} for x in metadata.get("commands", [])]}))
++  return result["exit_code"]
++
++
++if __name__ == "__main__":
++  raise SystemExit(main())
+--- /dev/null
++++ b/opendbc_repo/opendbc/safety/tests/optimization/summarize_native.py
+@@ -0,0 +1,101 @@
++#!/usr/bin/env python3
++"""Produce the t2 JSON summary and source diff from retained native evidence."""
++import difflib
++import hashlib
++import json
++from pathlib import Path
++import re
++import subprocess
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[4]
++BASE = "339dc5db481594ba7e08dede8b62255c0f727ffc"
++LIBDIR = Path("opendbc_repo/opendbc/safety/tests/libsafety")
++
++
++def digest(path):
++  return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def command_summary(item):
++  text = item["stderr"]
++  count = re.search(r"Ran (\d+) tests?", text)
++  return {"argv": item["argv"], "exit_code": item["exit_code"], "test_count": int(count[1]) if count else None,
++          "failure_names": re.findall(r"^FAIL: ([^\n]+)", text, re.M),
++          "error_names": re.findall(r"^ERROR: ([^\n]+)", text, re.M),
++          "stdout_sha256": hashlib.sha256(item["stdout"].encode()).hexdigest(),
++          "stderr_sha256": hashlib.sha256(item["stderr"].encode()).hexdigest()}
++
++
++def main():
++  reports = {label: json.loads((HERE / "evidence" / label / "native.json").read_text(encoding="utf-8")) for label in ("baseline", "candidate")}
++  baseline, candidate = reports["baseline"], reports["candidate"]
++  allowed = (LIBDIR / "SConscript").as_posix()
++  protected = [{"path": path, "baseline_sha256": sha, "candidate_sha256": candidate["source_files"].get(path),
++                "current_sha256": digest(ROOT / path), "match": sha == candidate["source_files"].get(path) == digest(ROOT / path)}
++               for path, sha in baseline["source_files"].items() if path != allowed]
++  source_paths = [ROOT / LIBDIR / "SConscript", ROOT / LIBDIR / "scons.py"] + [p for p in HERE.iterdir() if p.is_file()]
++  patch = []
++  code_manifest = {}
++  for path in sorted(source_paths):
++    rel = path.relative_to(ROOT).as_posix()
++    old = subprocess.run(["git", "-C", str(ROOT), "show", BASE + ":" + rel], capture_output=True)
++    # Normalize line endings in the REVIEW diff only; exact byte hashes remain
++    # separately available. SConscript was normalized to LF for diff --check.
++    old_text = old.stdout.decode("utf-8").splitlines(keepends=True) if old.returncode == 0 else []
++    new_text = path.read_text(encoding="utf-8").splitlines(keepends=True)
++    old_text = [s.replace("\r\n", "\n") for s in old_text]
++    patch.extend(difflib.unified_diff(old_text, new_text, fromfile="a/" + rel if old_text else "/dev/null", tofile="b/" + rel))
++    code_manifest[rel] = {"current_sha256": digest(path), "baseline_git_blob_exists": old.returncode == 0}
++  evidence = HERE / "evidence"
++  (evidence / "source-changes.patch").write_text("".join(patch), encoding="utf-8", newline="\n")
++  old_assets = json.loads((ROOT / "docs/optimization/evidence/baseline/assets.json").read_text())
++  preserved = []
++  for row in old_assets:
++    if row["path"].startswith(LIBDIR.as_posix() + "/libsafety.so"):
++      actual = digest(ROOT / row["path"])
++      preserved.append({"path": row["path"], "baseline_sha256": row["sha256"], "current_sha256": actual, "match": actual == row["sha256"]})
++  verify = subprocess.run(["git", "-C", str(ROOT), "diff", "--check"], capture_output=True, text=True)
++  violations = []
++  for path in source_paths:
++    for line, value in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
++      if value.rstrip() != value:
++        violations.append({"path": path.relative_to(ROOT).as_posix(), "line": line})
++  summary = {"kind": "offline-characterization-not-safety-certification", "baseline_commit": BASE,
++             "candidate_head": candidate["candidate_head"], "uncommitted_candidate": True,
++             "production_policy_modified": False, "hardware_or_vehicle_operations": False,
++             "reports": {label: {"path": (HERE / "evidence" / label / "native.json").relative_to(ROOT).as_posix(),
++                                  "sha256": digest(HERE / "evidence" / label / "native.json"),
++                                  "source_manifest_sha256": report["source_manifest_sha256"],
++                                  "runner_sha256": report["runner_sha256"], "environment": report["environment"],
++                                  "library": report["built_library"], "library_absent_before_build": report["library_absent_before_build"],
++                                  "commands": [command_summary(item) for item in report["commands"]]}
++                         for label, report in reports.items()},
++             "baseline_library_equals_candidate": baseline["built_library"]["sha256"] == candidate["built_library"]["sha256"],
++             "candidate_force_rebuild": candidate["force_rebuild_probe"], "protected_inputs": protected,
++             "protected_inputs_all_match": all(row["match"] for row in protected), "preserved_snapshot_libraries": preserved,
++             "source_changes": code_manifest, "source_diff": "opendbc_repo/opendbc/safety/tests/optimization/evidence/source-changes.patch",
++             "source_diff_sha256": digest(evidence / "source-changes.patch"),
++             "observations": candidate["observations"],
++             "verify_diff_check": {"exit_code": verify.returncode, "stdout": verify.stdout, "stderr": verify.stderr,
++                                   "new_source_trailing_whitespace": violations},
++             "residual_blockers": ["原完整test_neta.py导入链依赖openpilot.common.params，本隔离包未提供，原命令exit1保留；继承测试完整执行unknown",
++                                   "初始controls_allowed、物理驾驶员授权来源未有获批车辆契约",
++                                   "0x193真实语义、同车型同软件版本、接收方行为unknown",
++                                   "bus0/2本地索引与真实线束映射、生产板端firmware/mode35身份unknown",
++                                   "RX新鲜度/checksum/counter目标策略未确认；当前空RX表不提供这些保证",
++                                   "D05生产接收循环仍会因非对象JSON退出；本任务只characterization",
++                                   "未进行aarch64/Q8B/台架/停车/车辆或全局性能测试"]}
++  (ROOT / "docs/optimization/safety-results.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
++  checks = {"protected_inputs_all_match": summary["protected_inputs_all_match"],
++            "same_native_library_bytes": summary["baseline_library_equals_candidate"],
++            "force_compile_and_link": candidate["force_rebuild_probe"]["compile_and_link_seen"],
++            "force_mtime_advanced": candidate["force_rebuild_probe"]["after"]["mtime_ns"] > candidate["force_rebuild_probe"]["before"]["mtime_ns"],
++            "preserved_libraries": bool(preserved) and all(row["match"] for row in preserved),
++            "diff_check": verify.returncode == 0, "new_source_whitespace": not violations}
++  print(json.dumps({"checks": checks, "protected_count": len(protected), "commands": {label: [command_summary(x) for x in report["commands"]] for label, report in reports.items()}}, ensure_ascii=False))
++  return int(not all(checks.values()))
++
++
++if __name__ == "__main__":
++  raise SystemExit(main())
+--- /dev/null
++++ b/opendbc_repo/opendbc/safety/tests/optimization/test_neta_characterization.py
+@@ -0,0 +1,234 @@
++"""Characterization of 339dc5d NETA behavior, NOT a safety certification.
++
++Packets are synthetic byte arrays in host memory. Raw accel counts and 0.1-deg
++angle encoding come from this source, not physical calibration or firmware
++identity. Tests never instantiate Panda, open CAN, or use vehicle parameters.
++Use run_native_diagnosis.py so the .so is forced-built from the matching input.
++"""
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++if not os.environ.get("NETA_CHARACTERIZATION_MANIFEST"):
++  raise RuntimeError("Use run_native_diagnosis.py before loading any libsafety artifact")
++
++from opendbc.safety.tests.libsafety import libsafety_py as native
++
++HERE = Path(__file__).resolve().parent
++MODE_NETA = 35  # safety.h and car.capnp both register this value in this baseline.
++
++
++def record(name, value):
++  target = os.environ.get("NETA_CHARACTERIZATION_OBSERVATIONS")
++  if target:
++    with open(target, "a", encoding="utf-8") as stream:
++      stream.write(json.dumps({"name": name, "value": value}, sort_keys=True) + "\n")
++
++
++def packet(angle_raw=0, accel_raw=0, lat_req=False, bus=0, addr=0x08E, length=16):
++  """Raw fields only: angle 0.1 degree/count with 7200 bias; accel bias 1023.
++
++  The 0.01 m/s^2/count used by the old Python test is not independently
++  calibrated here. We exercise the C source's integer limits [-350, 200].
++  Packet DLC and bus are local harness indices, not a verified wiring map.
++  """
++  data = bytearray(length)
++  if addr == 0x08E and length >= 16:
++    encoded_angle = angle_raw + 7200
++    encoded_accel = accel_raw + 1023
++    assert 0 <= encoded_angle <= 0x3FFF
++    assert 0 <= encoded_accel <= 0x7FF
++    data[0] = int(lat_req)
++    data[3], data[4] = (encoded_angle >> 8) & 0x3F, encoded_angle & 0xFF
++    data[13], data[14] = encoded_accel >> 3, (encoded_accel & 7) << 5
++  return native.make_CANPacket(addr, bus, data)
++
++
++class TestNetaCurrentBehaviorCharacterization(unittest.TestCase):
++  @classmethod
++  def setUpClass(cls):
++    manifest_path = os.environ.get("NETA_CHARACTERIZATION_MANIFEST")
++    if not manifest_path:
++      raise RuntimeError("Run with run_native_diagnosis.py; old snapshot .so is not admissible evidence")
++    cls.manifest = json.loads(Path(manifest_path).read_text())
++    actual = hashlib.sha256(Path(native.libsafety_fn).read_bytes()).hexdigest()
++    if actual != cls.manifest["built_library_sha256"]:
++      raise RuntimeError("Loaded libsafety.so differs from this run's freshly built artifact")
++    cls.temp = tempfile.TemporaryDirectory(prefix="neta-observer-")
++    lib = Path(cls.temp.name) / "neta_observer.so"
++    argv = ["gcc", "-shared", "-fPIC", "-Wall", "-Werror", "-nostdlib", "-fno-builtin", "-std=gnu11",
++            "-Wfatal-errors", "-Wno-pointer-to-int-cast", "-I", str(HERE.parent / "libsafety"),
++            "-I", str(HERE.parents[1] / "board"), "-I", str(HERE.parents[1]), str(HERE / "neta_observer.c"), "-o", str(lib)]
++    compiled = subprocess.run(argv, capture_output=True, text=True)
++    record("observer_build", {"argv": argv, "exit_code": compiled.returncode,
++                              "stdout": compiled.stdout, "stderr": compiled.stderr})
++    if compiled.returncode:
++      raise RuntimeError(compiled.stderr)
++    native.ffi.cdef("""
++      void characterization_reset_observers(void);
++      unsigned int characterization_angle_calls(void);
++      unsigned int characterization_accel_calls(void);
++      bool characterization_angle_violation(void);
++      bool characterization_accel_violation(void);
++      int characterization_rx_checks_len(void);
++      int characterization_tx_msgs_len(void);
++      bool characterization_canfd(void);
++    """)
++    cls.probe = native.ffi.dlopen(str(lib))
++    record("identity", {"commit": cls.manifest["baseline_commit"], "source_manifest_sha256": cls.manifest["source_manifest_sha256"],
++                        "native_path": native.libsafety_fn, "native_sha256": actual,
++                        "observer_sha256": hashlib.sha256(lib.read_bytes()).hexdigest()})
++
++  @classmethod
++  def tearDownClass(cls):
++    native.ffi.dlclose(cls.probe)
++    cls.temp.cleanup()
++
++  def reset(self, lib, param=0, controls=None):
++    self.assertEqual(lib.set_safety_hooks(MODE_NETA, param), 0)
++    lib.init_tests()
++    if controls is not None:
++      lib.set_controls_allowed(controls)
++
++  def setUp(self):
++    self.reset(native.libsafety)
++    self.reset(self.probe)
++    self.probe.characterization_reset_observers()
++
++  def test_initial_authorization_is_true_for_both_param_bits(self):
++    rows = []
++    for param in (0, 1):
++      for lib in (native.libsafety, self.probe):
++        self.reset(lib, param)
++        self.assertTrue(lib.get_controls_allowed())
++        self.assertEqual(lib.get_current_safety_mode(), MODE_NETA)
++      rows.append({"param": param, "controls_allowed": True})
++    self.assertEqual(self.probe.characterization_rx_checks_len(), 0)
++    self.assertEqual(self.probe.characterization_tx_msgs_len(), 11)
++    self.assertFalse(native.libsafety.safety_config_valid())
++    record("initial_authorization_and_checks", {"cases": rows, "rx_checks_len": 0, "tx_msgs_len": 11, "config_valid": False})
++
++  def test_tx_bus_dlc_and_193_current_whitelist(self):
++    cases = [(0x08E, 0, 16, True), (0x08E, 2, 16, True), (0x08E, 1, 16, False), (0x08E, 0, 8, False),
++             (0x193, 0, 64, True), (0x193, 2, 64, False), (0x193, 0, 48, False), (0x08F, 0, 16, False),
++             (0x15B, 0, 8, True), (0x15B, 2, 8, True), (0x114, 0, 8, True), (0x114, 2, 8, True),
++             (0x136, 0, 16, True), (0x110, 0, 8, True), (0x110, 2, 8, True), (0x0B1, 2, 8, True)]
++    rows = []
++    for controls in (False, True):
++      for addr, bus, dlc_bytes, expected in cases:
++        with self.subTest(controls=controls, addr=addr, bus=bus, length=dlc_bytes):
++          self.reset(native.libsafety, controls=controls)
++          actual = bool(native.libsafety.safety_tx_hook(packet(addr=addr, bus=bus, length=dlc_bytes)))
++          self.assertEqual(actual, expected)
++          rows.append({"controls_before": controls, "addr": hex(addr), "bus": bus, "bytes": dlc_bytes, "tx": actual})
++    record("tx_bus_length_matrix", rows)
++
++  def test_fwd_current_default_and_relay_fault(self):
++    rows = []
++    for relay in (False, True):
++      native.libsafety.set_relay_malfunction(relay)
++      for bus in (0, 1, 2):
++        for addr in (0x08E, 0x193, 0x15B, 0x114, 0, 0x0B1, 0x0C5, 0x08F):
++          expected = -1 if relay or bus == 1 or (bus == 2 and addr in (0x08E, 0x193)) else {0: 2, 2: 0}[bus]
++          actual = native.libsafety.safety_fwd_hook(bus, addr)
++          self.assertEqual(actual, expected, (relay, bus, hex(addr)))
++          rows.append({"relay_fault": relay, "bus": bus, "addr": hex(addr), "fwd_bus": actual})
++      if relay:
++        self.assertFalse(native.libsafety.safety_tx_hook(packet()))
++    record("fwd_default_macro_matrix", rows)
++
++  def test_helper_accel_boundary_return_is_discarded(self):
++    self.assertTrue(self.probe.characterization_canfd())
++    rows = []
++    for accel in (-351, -350, -349, -1, 0, 1, 199, 200, 201):
++      with self.subTest(raw_accel=accel):
++        self.reset(self.probe, controls=False)
++        self.probe.characterization_reset_observers()
++        tx = bool(self.probe.safety_tx_hook(packet(accel_raw=accel)))
++        self.assertEqual(self.probe.characterization_angle_calls(), 1)
++        self.assertEqual(self.probe.characterization_accel_calls(), 1)
++        violation = bool(self.probe.characterization_accel_violation())
++        self.assertEqual(violation, accel < -350 or accel > 200)
++        self.assertTrue(tx)
++        controls = bool(self.probe.get_controls_allowed())
++        self.assertEqual(controls, accel != 0)
++        self.reset(native.libsafety, controls=False)
++        self.assertEqual(bool(native.libsafety.safety_tx_hook(packet(accel_raw=accel))), tx)
++        self.assertEqual(bool(native.libsafety.get_controls_allowed()), controls)
++        rows.append({"raw_accel": accel, "helper_violation": violation, "hook_tx": tx, "controls_after": controls,
++                     "angle_calls": 1, "accel_calls": 1})
++    record("helper_accel_raw_boundaries", rows)
++
++  def test_helper_angle_rate_boundary_return_is_discarded(self):
++    rows = []
++    # At zero sampled speed, the helper computes 5 deg * 10 + 1 = 51 counts.
++    # No real speed sample, sensor age or physical driver permission is implied.
++    for angle in (-52, -51, -50, 0, 50, 51, 52, 3551):
++      self.reset(self.probe, controls=False)
++      self.probe.characterization_reset_observers()
++      tx = bool(self.probe.safety_tx_hook(packet(angle_raw=angle, lat_req=True)))
++      violation = bool(self.probe.characterization_angle_violation())
++      self.assertEqual(violation, abs(angle) > 51)
++      self.assertEqual(self.probe.characterization_angle_calls(), 1)
++      self.assertEqual(self.probe.characterization_accel_calls(), 1)
++      self.assertTrue(tx)
++      self.assertEqual(self.probe.get_desired_angle_last(), angle)
++      self.assertFalse(self.probe.get_controls_allowed())
++      self.reset(native.libsafety, controls=False)
++      self.assertTrue(native.libsafety.safety_tx_hook(packet(angle_raw=angle, lat_req=True)))
++      self.assertEqual(native.libsafety.get_desired_angle_last(), angle)
++      self.assertFalse(native.libsafety.get_controls_allowed())
++      rows.append({"angle_0p1_deg_counts": angle, "helper_violation": violation, "hook_tx": tx, "controls_after": False})
++    record("helper_angle_rate_boundaries", rows)
++
++  def test_193_does_not_call_08e_helpers(self):
++    for lib in (native.libsafety, self.probe):
++      self.reset(lib, controls=False)
++      self.assertTrue(lib.safety_tx_hook(packet(addr=0x193, length=64)))
++      self.assertFalse(lib.get_controls_allowed())
++    self.assertEqual(self.probe.characterization_angle_calls(), 0)
++    self.assertEqual(self.probe.characterization_accel_calls(), 0)
++    record("193_helpers", {"angle_calls": 0, "accel_calls": 0, "tx": True, "controls_after": False})
++
++  def test_rx_eps_ready_bit_only_raises_on_bus0_and_does_not_revoke(self):
++    rows = []
++    for bus in (0, 2):
++      self.reset(native.libsafety, controls=False)
++      for value, expected in zip((0, 1, 0), ((False, True, True) if bus == 0 else (False, False, False)), strict=True):
++        data = bytes([value]) + bytes(7)
++        self.assertTrue(native.libsafety.safety_rx_hook(native.make_CANPacket(0xB2, bus, data)))
++        actual = bool(native.libsafety.get_controls_allowed())
++        self.assertEqual(actual, expected)
++        rows.append({"bus": bus, "ready_bit": value, "controls_after": actual})
++    record("rx_eps_ready_sequence", rows)
++
++  def test_rx_speed_raw_threshold_and_bus_scope(self):
++    rows = []
++    for bus in (0, 2):
++      for raw in (15, 16, 17):
++        self.reset(native.libsafety, controls=False)
++        data = bytearray(8)
++        data[0], data[1], data[2] = (raw >> 11) & 7, (raw >> 3) & 0xFF, (raw & 7) << 5
++        self.assertTrue(native.libsafety.safety_rx_hook(native.make_CANPacket(0xC5, bus, data)))
++        moving = bool(native.libsafety.get_vehicle_moving())
++        self.assertEqual(moving, bus == 0 and raw > 16)
++        rows.append({"bus": bus, "raw_speed": raw, "source_kph": raw / 32, "vehicle_moving": moving})
++    record("rx_speed_boundary_source_units", rows)
++
++  def test_empty_rx_table_does_not_revoke_after_elapsed_timer(self):
++    # Synthetic microsecond counter; tests no received-frame age policy because
++    # this baseline has zero registered RX checks. Real freshness is unknown.
++    native.libsafety.set_controls_allowed(True)
++    native.libsafety.set_timer(2_000_001)
++    native.libsafety.safety_tick_current_safety_config()
++    self.assertTrue(native.libsafety.get_controls_allowed())
++    self.assertFalse(native.libsafety.safety_config_valid())
++    record("rx_empty_table_tick", {"elapsed_us": 2_000_001, "controls_after": True, "config_valid": False})
++
++
++if __name__ == "__main__":
++  unittest.main()
+--- /dev/null
++++ b/opendbc_repo/opendbc/safety/tests/optimization/test_receive_characterization.py
+@@ -0,0 +1,140 @@
++"""AST-isolated current receive-loop behavior; no actual socket is created.
++
++This describes D05 in the precise source copied by run_native_diagnosis.py.
++A passing test that observes AttributeError means the defect is present;
++passing these characterization tests is NOT approval of that behavior.
++"""
++import ast
++from collections import deque
++import json
++import os
++from pathlib import Path
++from types import SimpleNamespace
++import unittest
++
++SOURCE = Path(__file__).resolve().parents[5] / "selfdrive/carrot/amap_navi.py"
++
++
++class EndOfSyntheticInput(BaseException):
++  """Escape the production infinite loop without its Exception handlers."""
++
++
++class FakeSocket:
++  def __init__(self, payloads):
++    self.pending = deque(payloads)
++    self.sent = []
++
++  def __enter__(self):
++    return self
++
++  def __exit__(self, *_args):
++    return False
++
++  def settimeout(self, _value):
++    pass
++
++  def setsockopt(self, *_args):
++    pass
++
++  def recvfrom(self, _size):
++    if not self.pending:
++      raise EndOfSyntheticInput
++    return self.pending.popleft(), ("192.0.2.10", 50123)
++
++  def sendto(self, data, target):
++    self.sent.append((json.loads(data), target))
++
++
++def extract_loop(name, sock):
++  """Compile unchanged method AST only; never import the service constructor."""
++  module = ast.parse(SOURCE.read_text(encoding="utf-8"))
++  cls = next(node for node in module.body if isinstance(node, ast.ClassDef) and node.name == "AmapNaviServ")
++  method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == name)
++  code = ast.Module(body=[method], type_ignores=[])
++  fake_module = SimpleNamespace(socket=lambda *_args: sock, timeout=TimeoutError,
++                                AF_INET=2, SOCK_DGRAM=2, SOL_SOCKET=1, SO_REUSEADDR=2, SO_BROADCAST=6)
++  scope = {"socket": fake_module, "json": json, "NAVI_PUSH_PORT": 7705, "print": lambda *_a, **_kw: None,
++           "time": SimpleNamespace(sleep=lambda *_a: (_ for _ in ()).throw(AssertionError("unexpected retry sleep")))}
++  exec(compile(code, str(SOURCE), "exec"), scope)
++  return scope[name]
++
++
++def container():
++  commands = []
++  return SimpleNamespace(_bind_udp=lambda *_args: None, broadcast_port=4210,
++                         local_ip_address="192.0.2.20", navi_port=7706,
++                         navi_get_local_ip=lambda: "192.0.2.20",
++                         _update_command=lambda obj, ip: commands.append((obj, ip))), commands
++
++
++def record(name, value):
++  target = os.environ.get("NETA_CHARACTERIZATION_OBSERVATIONS")
++  if target:
++    with open(target, "a", encoding="utf-8") as stream:
++      stream.write(json.dumps({"name": name, "value": value}, sort_keys=True) + "\n")
++
++
++class TestAmapCurrentReceiveBoundaryCharacterization(unittest.TestCase):
++  def valid(self, method):
++    return {"cmd": "getinfo", "index": 7, "ip": "198.51.100.8", "port": 5510} if method == "_discovery_thread" else {"cmd": "TURN", "arg": "LEFT", "index": 7}
++
++  def test_nonobject_json_terminates_before_following_valid_packet(self):
++    rows = []
++    for method in ("_cmd_recv_thread", "_discovery_thread"):
++      for invalid in (None, [], True, 42, "text"):
++        valid = self.valid(method)
++        sock = FakeSocket([json.dumps(invalid).encode(), json.dumps(valid).encode()])
++        service, commands = container()
++        with self.subTest(method=method, json_top_type=type(invalid).__name__):
++          with self.assertRaises(AttributeError):
++            extract_loop(method, sock)(service)
++          self.assertEqual(len(sock.pending), 1)
++          self.assertEqual(commands, [])
++          self.assertEqual(sock.sent, [])
++        rows.append({"method": method, "invalid_json": invalid, "exception": "AttributeError", "remaining_valid_packets": 1})
++    record("D05_nonobject_loop_termination", rows)
++
++  def test_bad_utf8_and_bad_json_continue_to_valid_packet(self):
++    rows = []
++    for method in ("_cmd_recv_thread", "_discovery_thread"):
++      for invalid in (b"\xff", b"{"):
++        sock = FakeSocket([invalid, json.dumps(self.valid(method)).encode()])
++        service, commands = container()
++        with self.subTest(method=method, invalid_hex=invalid.hex()):
++          with self.assertRaises(EndOfSyntheticInput):
++            extract_loop(method, sock)(service)
++          self.assertEqual(len(sock.pending), 0)
++          if method == "_cmd_recv_thread":
++            self.assertEqual(commands, [(self.valid(method), "192.0.2.10")])
++          else:
++            self.assertEqual(len(sock.sent), 2)
++            self.assertEqual([target for _, target in sock.sent], [("192.0.2.10", 5510), ("198.51.100.8", 5510)])
++            self.assertTrue(all(reply["index"] == 7 and reply["port"] == 7706 for reply, _ in sock.sent))
++        rows.append({"method": method, "invalid_hex": invalid.hex(), "following_valid_packet_processed": True})
++    record("D05_decode_errors_are_caught", rows)
++
++  def test_command_whitelist_and_status_packet_filter_are_preserved(self):
++    packets = [{"cmd": cmd, "arg": "LEFT", "index": i} for i, cmd in enumerate(("TURN", "OVERTAKE", "LANECHANGE", "getinfo", "status"))]
++    sock = FakeSocket([json.dumps(obj).encode() for obj in packets])
++    service, commands = container()
++    with self.assertRaises(EndOfSyntheticInput):
++      extract_loop("_cmd_recv_thread", sock)(service)
++    self.assertEqual(commands, [(p, "192.0.2.10") for p in packets[:3]])
++    self.assertEqual(sock.sent, [])
++    record("D05_valid_command_gate", {"input_commands": [p["cmd"] for p in packets], "forwarded_commands": [p["cmd"] for p, _ in commands]})
++
++  def test_discovery_echoes_index_and_deduplicates_same_target(self):
++    request = {"cmd": "getinfo", "index": 123, "ip": "192.0.2.10", "port": 5510}
++    sock = FakeSocket([json.dumps(request).encode()])
++    service, commands = container()
++    with self.assertRaises(EndOfSyntheticInput):
++      extract_loop("_discovery_thread", sock)(service)
++    self.assertEqual(commands, [])
++    self.assertEqual(sock.sent, [({"cmd": "getinfo", "index": 123, "ip": "192.0.2.20", "port": 7706,
++                                  "device": "op", "device_id": "openpilot-neta", "version": "0.9.7", "board": "neta",
++                                  "registered": True, "detect_side": 3}, ("192.0.2.10", 5510))])
++    record("D05_valid_discovery_echo", {"index": 123, "target_count": 1, "reply_port": 7706})
++
++
++if __name__ == "__main__":
++  unittest.main()

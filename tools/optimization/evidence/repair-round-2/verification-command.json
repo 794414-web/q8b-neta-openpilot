@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "historical_bytes_unchanged": true,
+  "namespace_command_sha256": "605ecd858d22f4e4c0a5eff29fad774f605bd8881d4ec9cc152f9339451f8de7",
+  "identity_sha256": "997d9238b1da81a52828330cf7ffcdb605cf0296ff9664186bf003586b5e2738",
+  "scratch": "/var/tmp/q8b-t11-original-w0mwoykf",
+  "collector_replacement": false
+}

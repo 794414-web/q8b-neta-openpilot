@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "release_support/tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/work/source",
+  "exit_code": 0,
+  "started_ns": 1797075666605373812,
+  "duration_seconds": 0.186030453,
+  "stdout": "",
+  "stderr": "test_camera_arguments_without_start_fail_before_verifier (test_entrypoints.TestDefaultLauncher.test_camera_arguments_without_start_fail_before_verifier) ... ok\ntest_default_from_another_cwd_only_execs_verifier_and_preserves_exit (test_entrypoints.TestDefaultLauncher.test_default_from_another_cwd_only_execs_verifier_and_preserves_exit) ... ok\ntest_explicit_root_with_spaces_and_unrelated_cwd (test_entrypoints.TestDefaultLauncher.test_explicit_root_with_spaces_and_unrelated_cwd) ... ok\ntest_help_and_bad_option_never_run_verifier (test_entrypoints.TestDefaultLauncher.test_help_and_bad_option_never_run_verifier) ... ok\ntest_filtered_pins_and_pip_check_use_fake_installer_in_temp_env (test_entrypoints.TestInstallerContract.test_filtered_pins_and_pip_check_use_fake_installer_in_temp_env) ... ok\ntest_installer_does_not_delete_reuse_or_change_pins (test_entrypoints.TestInstallerContract.test_installer_does_not_delete_reuse_or_change_pins) ... ok\ntest_camera_and_local_cfif_checks_are_before_manager_and_unchanged (test_entrypoints.TestManualPrecheckContract.test_camera_and_local_cfif_checks_are_before_manager_and_unchanged) ... ok\ntest_camera_parser_acceptance_and_failures_use_fake_nodes_only (test_entrypoints.TestManualPrecheckContract.test_camera_parser_acceptance_and_failures_use_fake_nodes_only) ... ok\ntest_disabled_heartbeat_coroutine_does_not_call_or_await_anything (test_privacy_contract.TestPrivacySentinels.test_disabled_heartbeat_coroutine_does_not_call_or_await_anything) ... ok\ntest_legacy_capture_upload_remote_shell_and_heartbeat_stay_constant_stubs (test_privacy_contract.TestPrivacySentinels.test_legacy_capture_upload_remote_shell_and_heartbeat_stay_constant_stubs) ... ok\ntest_found_library_and_icd_never_imply_runtime_acceptance (test_verify.TestEnvironment.test_found_library_and_icd_never_imply_runtime_acceptance) ... ok\ntest_missing_inventory_is_not_reported_as_runtime_success (test_verify.TestEnvironment.test_missing_inventory_is_not_reported_as_runtime_success) ... ok\ntest_missing_soname_icd_and_native_are_readable_unknowns (test_verify.TestEnvironment.test_missing_soname_icd_and_native_are_readable_unknowns) ... ok\ntest_verifier_has_only_standard_library_imports_and_no_execution_probes (test_verify.TestEnvironment.test_verifier_has_only_standard_library_imports_and_no_execution_probes) ... ok\ntest_wrong_elf_machine_empty_and_missing_icd_library (test_verify.TestEnvironment.test_wrong_elf_machine_empty_and_missing_icd_library) ... ok\ntest_wrong_os_arch_and_python_are_existing_hard_errors (test_verify.TestEnvironment.test_wrong_os_arch_and_python_are_existing_hard_errors) ... ok\ntest_corruption_fails_without_rewriting_asset (test_verify.TestIntegrity.test_corruption_fails_without_rewriting_asset) ... ok\ntest_source_only_needs_no_assets_or_private_params (test_verify.TestIntegrity.test_source_only_needs_no_assets_or_private_params) ... ok\ntest_syntax_error_and_windows_link_placeholder_remain_failures (test_verify.TestIntegrity.test_syntax_error_and_windows_link_placeholder_remain_failures) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.105s\n\nOK\n"
+}
